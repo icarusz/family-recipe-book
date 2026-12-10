@@ -1,0 +1,24 @@
+---
+title: "Tomato Butter Sauce with Spaghetti"
+date: 2026-12-10
+source:
+  name: Sample recipe
+time: 50 min
+servings: 4
+categories: [Pasta, Vegetarian]
+ingredients:
+  - { qty: "1 can", item: "whole peeled tomatoes (28 oz)" }
+  - { qty: "5 tbsp", item: "unsalted butter" }
+  - { qty: "1", item: "yellow onion", note: "peeled and halved" }
+  - { qty: "1 lb", item: "spaghetti" }
+  - { item: "grated Parmesan", note: "to serve" }
+  - { item: "salt", staple: true }
+steps:
+  - "Put the tomatoes with their juice, the butter and the onion halves in a medium saucepan over medium heat."
+  - "Bring to a simmer, then lower the heat to keep it at a slow, steady simmer. Cook uncovered for 45 minutes, stirring now and then and crushing the tomatoes with a wooden spoon."
+  - "When the sauce is thick and the fat has separated from the tomatoes, discard the onion and season with salt."
+  - "While the sauce simmers, boil the spaghetti in well-salted water until al dente. Drain, reserving ½ cup of the pasta water."
+  - "Toss the pasta with the sauce, loosening it with a splash of the pasta water. Serve with Parmesan."
+---
+
+Save the cooked onion; it's great on toast.

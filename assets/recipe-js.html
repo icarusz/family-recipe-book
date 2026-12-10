@@ -1,0 +1,55 @@
+<script>
+// Recipe page behaviour: remember checked ingredients per recipe, and the
+// "Keep screen on" toggle (Screen Wake Lock API: iOS/iPadOS 16.4+, Chrome).
+(function () {
+  var page = document.querySelector(".rb-recipe");
+  if (!page) return;
+
+  // ---- Checkable ingredients, saved for 12 hours so a refresh mid-cook keeps them
+  var key = "rb-checks:" + location.pathname;
+  var boxes = Array.prototype.slice.call(page.querySelectorAll(".rb-ing input[type=checkbox]"));
+  var reset = page.querySelector(".rb-reset");
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(key) || "null");
+      if (s && Date.now() - s.t < 12 * 3600 * 1000) return s.ids || [];
+    } catch (e) {}
+    return [];
+  }
+  function save() {
+    var ids = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.id; });
+    try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), ids: ids })); } catch (e) {}
+    if (reset) reset.hidden = ids.length === 0;
+  }
+  var saved = load();
+  boxes.forEach(function (b) {
+    b.checked = saved.indexOf(b.id) !== -1;
+    b.addEventListener("change", save);
+  });
+  if (reset) {
+    reset.hidden = saved.length === 0;
+    reset.addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); });
+  }
+
+  // ---- Keep screen on
+  var btn = page.querySelector(".rb-wake");
+  if (!btn || !("wakeLock" in navigator)) return;
+  btn.hidden = false;
+  var lock = null, wanted = false;
+  function setUI() { btn.setAttribute("aria-pressed", String(!!lock)); }
+  function acquire() {
+    navigator.wakeLock.request("screen").then(function (l) {
+      lock = l; setUI();
+      l.addEventListener("release", function () { lock = null; setUI(); });
+    }).catch(function () { lock = null; wanted = false; setUI(); });
+  }
+  btn.addEventListener("click", function () {
+    wanted = !lock;
+    if (lock) { lock.release(); lock = null; setUI(); } else { acquire(); }
+  });
+  // The lock drops when the tab is hidden; take it back when the cook returns.
+  document.addEventListener("visibilitychange", function () {
+    if (wanted && !lock && document.visibilityState === "visible") acquire();
+  });
+})();
+</script>
