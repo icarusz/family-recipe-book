@@ -5,6 +5,8 @@ source:
   name: Food Network (Alton Brown)
   url: https://www.foodnetwork.com/recipes/alton-brown/refrigerator-pie-recipe-1938041
   pinterest: https://www.pinterest.com/pin/258253359861984668/
+image: photo.jpg
+image-alt: "Golden quiche cut into wedges"
 time: 1 hr 15 min
 servings: One 9-inch pie
 categories: [Brunch, Eggs]
@@ -34,4 +36,4 @@ steps:
 
 A template for using up leftovers: any cooked vegetable, meat or cheese works, as long as it isn't wet. Alton's original list also includes Port Salut and Spam.
 
-No photo yet: the original page and pin only have a generic Food Network banner. Add one the next time we make it.
+Stand-in photo of a quiche by [Taylor Walling](https://unsplash.com/photos/t_cbBvwE3aQ) on Unsplash. Swap in our own the next time we make it.
