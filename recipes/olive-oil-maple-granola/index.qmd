@@ -1,0 +1,30 @@
+---
+title: "Olive Oil and Maple Granola"
+date: 2026-12-14
+source:
+  name: Food52 (Nekisia Davis)
+  url: https://food52.com/recipes/15831-nekisia-davis-olive-oil-maple-granola
+  pinterest: https://www.pinterest.com/pin/258253359881614363/
+image: photo.jpg
+image-alt: "Granola with pecans, seeds and coconut chips"
+time: 55 min
+servings: About 7 cups
+categories: [Breakfast]
+ingredients:
+  - { qty: "3 cups", item: "old-fashioned rolled oats" }
+  - { qty: "1¼ cups", item: "raw pecans", note: "whole or coarsely chopped" }
+  - { qty: "1 cup", item: "raw pumpkin seeds", note: "hulled" }
+  - { qty: "1 cup", item: "raw sunflower seeds", note: "hulled" }
+  - { qty: "1 cup", item: "unsweetened coconut chips" }
+  - { qty: "¾ cup", item: "pure maple syrup" }
+  - { qty: "½ cup", item: "extra-virgin olive oil", staple: true }
+  - { qty: "½ cup", item: "light brown sugar", note: "packed" }
+  - { qty: "1 tsp", item: "kosher salt", note: "plus more to taste", staple: true }
+steps:
+  - "Heat the oven to 300°F."
+  - "In a large bowl, mix the oats, pecans, pumpkin seeds, sunflower seeds, coconut, maple syrup, olive oil, brown sugar and 1 tsp salt until everything is evenly coated."
+  - "Spread in an even layer on a rimmed baking sheet. Bake until deep golden and toasted, about 45 min, stirring every 10–15 min."
+  - "Sprinkle with a little more salt to taste and let cool completely on the pan. It crisps as it cools."
+---
+
+Keeps up to 1 month in an airtight container at room temperature.
