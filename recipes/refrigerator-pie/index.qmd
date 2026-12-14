@@ -1,0 +1,35 @@
+---
+title: "Refrigerator Pie"
+date: 2026-12-14
+source:
+  name: Food Network (Alton Brown)
+  url: https://www.foodnetwork.com/recipes/alton-brown/refrigerator-pie-recipe-1938041
+  pinterest: https://www.pinterest.com/pin/258253359861984668/
+time: 1 hr 15 min
+servings: One 9-inch pie
+categories: [Brunch, Eggs]
+ingredients:
+  - group: For the custard
+    items:
+      - { qty: "1 cup", item: "heavy cream", note: "or half-and-half" }
+      - { qty: "2", item: "eggs" }
+      - { qty: "2 pinches", item: "kosher salt", staple: true }
+      - { item: "nutmeg", note: "freshly grated" }
+      - { qty: "1", item: "frozen 9-inch pie crust" }
+  - group: Filling (pick one combo, use leftovers)
+    items:
+      - { item: "spinach, cheddar and ham", note: "spinach cooked, ham cubed" }
+      - { item: "bacon, leeks and Gruyère", note: "leeks sautéed" }
+      - { item: "spinach, artichoke hearts and Parmesan", note: "spinach cooked, artichokes canned" }
+      - { item: "roast chicken, goat cheese and sun-dried tomatoes" }
+      - { item: "asparagus and smoked salmon", note: "asparagus blanched" }
+steps:
+  - "Heat the oven to 350°F."
+  - "In a stainless steel bowl, whisk the cream and eggs until completely combined. Whisk in the salt and a little nutmeg."
+  - "Spread your chosen filling evenly in the pie crust. Don't overfill it."
+  - "Pour in the custard, leaving room at the top. The eggs puff as they bake, so don't add too much."
+  - "Bake until set and firm to the touch, like set Jell-O, about 45 min."
+  - "Cool at least 15 min before slicing."
+---
+
+A template for using up leftovers: any cooked vegetable, meat or cheese works, as long as it isn't wet. Alton's original list also includes Port Salut and Spam.
