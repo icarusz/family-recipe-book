@@ -5,6 +5,8 @@ source:
   name: Food52 (Nekisia Davis)
   url: https://food52.com/recipes/15831-nekisia-davis-olive-oil-maple-granola
   pinterest: https://www.pinterest.com/pin/258253359881614363/
+image: photo.jpg
+image-alt: "Granola with pecans, seeds and coconut chips"
 time: 55 min
 servings: About 7 cups
 categories: [Breakfast]
