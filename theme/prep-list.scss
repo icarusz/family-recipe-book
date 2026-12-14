@@ -1,0 +1,202 @@
+/*-- scss:defaults --*/
+// "Prep List" design (option B): Swiss grid, graphite, tomato-red accent,
+// monospace quantities. Spec: see CLAUDE.md.
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+$rb-bg: #ffffff !default;
+$rb-surface: #f2f2f0 !default;
+$rb-fg: #151515 !default;
+$rb-muted: #6e6e6a !default;
+$rb-line: #e6e6e3 !default;
+$rb-accent: #d4442a !default;
+$rb-on-accent: #ffffff !default;
+
+$body-bg: $rb-bg;
+$body-color: $rb-fg;
+$primary: $rb-accent;
+$link-color: $rb-accent;
+$text-muted: $rb-muted;
+$border-color: $rb-line;
+$navbar-bg: $rb-bg;
+$navbar-fg: $rb-fg;
+$navbar-hl: $rb-accent;
+$footer-bg: $rb-bg;
+
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+$headings-font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+$headings-font-weight: 800;
+$border-radius: 2px;
+$border-radius-sm: 2px;
+$border-radius-lg: 2px;
+$font-size-root: 16px;
+
+/*-- scss:rules --*/
+:root {
+  --rb-bg: #{$rb-bg};
+  --rb-surface: #{$rb-surface};
+  --rb-fg: #{$rb-fg};
+  --rb-muted: #{$rb-muted};
+  --rb-line: #{$rb-line};
+  --rb-accent: #{$rb-accent};
+  --rb-on-accent: #{$rb-on-accent};
+  --rb-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --rb-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+body { -webkit-text-size-adjust: 100%; }
+
+// ---------- Navbar ----------
+.navbar {
+  border-bottom: 1px solid var(--rb-line);
+  box-shadow: none;
+  .navbar-title { font-family: var(--rb-display); font-weight: 700; letter-spacing: -0.02em; }
+}
+
+// ---------- Recipe index ----------
+.rb-index-head {
+  margin: 0.5rem 0 1.5rem;
+  h1 { font-family: var(--rb-display); font-weight: 800; letter-spacing: -0.03em; font-size: 2.2rem; margin: 0 0 .25rem; }
+  p { color: var(--rb-muted); margin: 0; }
+}
+// Our own headers replace Quarto's title block on every page.
+#title-block-header { display: none; }
+
+.rb-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 28px 20px;
+}
+.rb-card {
+  display: flex; flex-direction: column; gap: 10px;
+  color: var(--rb-fg); text-decoration: none;
+  &:hover .rb-card-title { color: var(--rb-accent); }
+  &:focus-visible { outline: 2px solid var(--rb-accent); outline-offset: 4px; }
+}
+.rb-card-photo {
+  aspect-ratio: 4 / 3; width: 100%; object-fit: cover;
+  border-radius: 2px; background: var(--rb-surface); display: block;
+}
+.rb-card-title {
+  font-family: var(--rb-display); font-weight: 700; letter-spacing: -0.02em;
+  font-size: 1.15rem; line-height: 1.2; margin: 0;
+}
+.rb-card-meta {
+  display: flex; flex-wrap: wrap; gap: 4px 12px;
+  font-family: var(--rb-mono); font-size: .75rem; color: var(--rb-muted);
+}
+.rb-card-cats { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; color: var(--rb-muted); }
+
+// Quarto listing chrome (category filter, sort, search box)
+.quarto-listing-category {
+  .category { font-size: .85rem; border-radius: 0; }
+  .category.active { color: var(--rb-accent); font-weight: 600; }
+}
+#quarto-margin-sidebar .quarto-listing-category-title,
+.quarto-listing-category-title {
+  font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; color: var(--rb-muted);
+}
+.listing-actions-group { margin-bottom: 1.25rem; }
+.quarto-listing-filter input { border-radius: 2px; }
+
+// ---------- Recipe page ----------
+.rb-recipe { display: flex; flex-direction: column; gap: 22px; padding-bottom: 3rem; }
+
+.rb-head { display: flex; flex-direction: column; gap: 10px; }
+.rb-title {
+  font-family: var(--rb-display); font-weight: 800; letter-spacing: -0.03em;
+  font-size: clamp(1.95rem, 1.4rem + 2.4vw, 3rem); line-height: 1.06; margin: 0;
+  text-wrap: balance;
+}
+.rb-meta {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px;
+  font-size: .85rem; color: var(--rb-muted);
+  .rb-num { font-family: var(--rb-mono); }
+  a { color: var(--rb-accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+}
+
+.rb-wake {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+  font: 500 .82rem/1 var(--bs-body-font-family); color: var(--rb-muted);
+  background: none; border: 1px solid var(--rb-line); border-radius: 2px; padding: 8px 10px; cursor: pointer;
+  i { width: 28px; height: 16px; border-radius: 9px; background: var(--rb-line); position: relative; display: inline-block; transition: background .15s; }
+  i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--rb-bg); transition: left .15s; }
+  &[aria-pressed="true"] { color: var(--rb-fg); i { background: var(--rb-accent); } i::after { left: 14px; } }
+  &[hidden] { display: none; }
+}
+
+.rb-photo {
+  margin: 0;
+  img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; display: block; background: var(--rb-surface); }
+}
+
+.rb-sec h2 {
+  font-family: var(--bs-body-font-family); font-size: .78rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .1em; color: var(--rb-muted);
+  margin: 0 0 10px; padding: 0; border: 0;
+  display: flex; justify-content: space-between; align-items: baseline;
+  small { text-transform: none; letter-spacing: 0; font-weight: 400; }
+  button { font: inherit; font-size: .78rem; letter-spacing: 0; text-transform: none; font-weight: 500; background: none; border: 0; padding: 0; color: var(--rb-accent); cursor: pointer; }
+}
+.rb-group {
+  font-size: .82rem; font-weight: 600; margin: 16px 0 2px; color: var(--rb-fg);
+  &:first-of-type { margin-top: 0; }
+}
+
+.rb-ing { list-style: none; margin: 0; padding: 0; }
+.rb-ing li { border-bottom: 1px solid var(--rb-line); }
+.rb-ing label {
+  display: flex; gap: 12px; align-items: flex-start; padding: 10px 0;
+  font-size: .98rem; line-height: 1.4; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.rb-ing input {
+  appearance: none; -webkit-appearance: none; flex: none; margin: 2px 0 0;
+  width: 18px; height: 18px; border: 1.5px solid var(--rb-muted); border-radius: 0;
+  display: grid; place-items: center; cursor: pointer;
+  &:checked { background: var(--rb-accent); border-color: var(--rb-accent); }
+  &:checked::after { content: ""; width: 5px; height: 9px; border: solid var(--rb-bg); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
+  &:focus-visible { outline: 2px solid var(--rb-accent); outline-offset: 2px; }
+}
+.rb-q { font-family: var(--rb-mono); font-weight: 500; }
+.rb-ing-note { color: var(--rb-muted); }
+.rb-staple {
+  margin-left: auto; flex: none; align-self: center;
+  font: 500 .66rem/1 var(--bs-body-font-family); padding: 4px 7px;
+  border: 1px solid var(--rb-line); border-radius: 999px; color: var(--rb-muted);
+}
+.rb-ing input:checked ~ .rb-txt { text-decoration: line-through; color: var(--rb-muted); .rb-q { color: var(--rb-muted); } }
+
+.rb-steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.rb-steps li {
+  display: grid; grid-template-columns: 28px 1fr; gap: 10px;
+  padding: 12px 0 14px; border-top: 1px solid var(--rb-line);
+  font-size: 1.02rem; line-height: 1.55; counter-increment: s;
+  &::before { content: counter(s, decimal-leading-zero); font-family: var(--rb-mono); font-size: .85rem; color: var(--rb-accent); padding-top: 4px; }
+  p { margin: 0; }
+}
+.rb-t { font-family: var(--rb-mono); font-size: .92em; color: var(--rb-accent); white-space: nowrap; }
+
+.rb-notes {
+  background: var(--rb-surface); border-radius: 2px; padding: 14px 16px; font-size: .95rem;
+  > :last-child { margin-bottom: 0; }
+}
+
+// iPad and wider: ingredients beside steps
+.rb-top, .rb-body { display: flex; flex-direction: column; gap: 22px; }
+.rb-body { gap: 28px; }
+
+@media (min-width: 768px) {
+  .rb-top.has-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+  .rb-body { display: grid; flex-direction: initial; grid-template-columns: minmax(260px, 2fr) minmax(0, 3fr); gap: 40px; align-items: start; }
+  .rb-body .rb-sec-ing { position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow-y: auto; }
+}
+@media (min-width: 768px) {
+  .rb-top .rb-photo { order: 2; }
+  .rb-top:not(.has-photo) .rb-title { max-width: 22ch; }
+}
+
+@media print {
+  .rb-wake, .navbar, .rb-sec h2 button { display: none !important; }
+}
+
+.rb-recipe, .rb-index { max-width: 1120px; margin-left: auto; margin-right: auto; width: 100%; }

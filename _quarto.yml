@@ -1,0 +1,34 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Family Recipes"
+  site-url: https://icarusz.github.io/family-recipe-book/
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    background: light
+    left:
+      - href: index.qmd
+        text: Recipes
+  page-navigation: false
+  reader-mode: false
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme/prep-list.scss]
+      dark: [cosmo, theme/prep-list.scss, theme/prep-list-dark.scss]
+    respect-user-color-scheme: true
+    toc: false
+    smooth-scroll: false
+    anchor-sections: false
+    include-in-header:
+      - text: |
+          <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+          <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    include-after-body: assets/recipe-js.html

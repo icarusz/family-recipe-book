@@ -1,0 +1,23 @@
+---
+title: "Family Recipes"
+page-layout: full
+listing:
+  id: recipes
+  contents: recipes/*/index.qmd
+  template: assets/recipe-cards.ejs
+  sort: "title"
+  categories: true
+  sort-ui: [title, date]
+  filter-ui: true
+  image-placeholder: assets/placeholder.svg
+  fields: [title, image, categories, date, time, servings]
+---
+
+::: {.rb-index}
+::: {.rb-index-head}
+# Recipes
+:::
+
+::: {#recipes}
+:::
+:::
