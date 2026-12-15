@@ -186,6 +186,36 @@ body { -webkit-text-size-adjust: 100%; }
   > :last-child { margin-bottom: 0; }
 }
 
+// ---------- Recipe / Shopping list tabs ----------
+.rb-tabs {
+  display: flex; gap: 24px; border-bottom: 1px solid var(--rb-line);
+  [role=tab] {
+    font: 600 .82rem/1 var(--bs-body-font-family); text-transform: uppercase; letter-spacing: .1em;
+    color: var(--rb-muted); background: none; border: 0; border-bottom: 2px solid transparent;
+    padding: 12px 0 10px; margin-bottom: -1px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    &[aria-selected="true"] { color: var(--rb-fg); border-bottom-color: var(--rb-accent); }
+    &:focus-visible { outline: 2px solid var(--rb-accent); outline-offset: 2px; }
+  }
+}
+.rb-panel { display: flex; flex-direction: column; gap: 22px; }
+.rb-panel[hidden] { display: none; }
+.rb-panel-shop { display: flex; flex-direction: column; gap: 28px; max-width: 560px; }
+.rb-shop {
+  list-style: none; margin: 0; padding: 0;
+  li {
+    display: flex; gap: 8px; align-items: baseline; padding: 10px 0;
+    border-bottom: 1px solid var(--rb-line); font-size: .98rem; line-height: 1.4;
+  }
+  .rb-q { flex: none; }
+}
+.rb-shop-muted li { color: var(--rb-muted); }
+.rb-shop-empty { color: var(--rb-muted); margin: 0; }
+.rb-tag {
+  margin-left: auto; flex: none; align-self: center;
+  font: 500 .66rem/1 var(--bs-body-font-family); padding: 4px 7px;
+  border: 1px solid var(--rb-accent); border-radius: 999px; color: var(--rb-accent);
+}
+
 // iPad and wider: ingredients beside steps
 .rb-top, .rb-body { display: flex; flex-direction: column; gap: 22px; }
 .rb-body { gap: 28px; }
@@ -201,7 +231,7 @@ body { -webkit-text-size-adjust: 100%; }
 }
 
 @media print {
-  .rb-wake, .navbar, .rb-sec h2 button { display: none !important; }
+  .rb-wake, .navbar, .rb-tabs, .rb-sec h2 button { display: none !important; }
 }
 
 .rb-recipe, .rb-index { max-width: 1120px; margin-left: auto; margin-right: auto; width: 100%; }

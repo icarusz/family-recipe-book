@@ -70,6 +70,8 @@ Ingredient fields:
 - `item`: the thing to buy, without prep words (`"yellow onion"`, not `"diced onion"`). This is what goes on the shopping list.
 - `note`: prep or detail (`"diced"`, `"about 3 lb"`), shown muted after the item.
 - `staple: true`: pantry basics (salt, pepper, cooking oil, sugar, flour, water). Tagged on the page and skipped by the shopping list.
+- `protein: true`: forces an item to the top of the shopping list. Usually not
+  needed: meat, fish, tofu and beans are detected from the `item` text.
 - `match`: extra words the steps use for this ingredient, e.g. `match: [herbs]`
   for "chopped dill or parsley". Only needed when the automatic matching misses.
 
@@ -78,6 +80,15 @@ amount in brackets ("the onion [1]"). It's skipped when the step already gives
 an amount ("2 tbsp oil"). Matching uses the `item` text: its last words
 ("potatoes" from "Yukon Gold potatoes") or its first real word ("chicken" from
 "skin-on chicken thighs"), singular or plural.
+
+Shopping list tab: every recipe page has a "Shopping list" tab (link
+straight to it with `#shopping`). It has a **To buy** list (protein first, with
+a Copy button) and a **Staples** list of things we probably have on hand. An
+item is a staple if it has `staple: true` or its name matches the pantry list in
+`filters/recipe.lua` (salt, pepper, sugar, flour, butter, garlic, oils,
+vinegar, common dried spices...). `staple: false` keeps an item on the To buy
+list. A group whose name says "pick one", "choose one" or "optional" is listed
+on its own so the alternatives aren't all copied.
 
 Steps: one string per step, rewritten concisely in our own words. Markdown is
 allowed. Durations like `5 min`, `40–45 minutes`, `1 hour` are highlighted
