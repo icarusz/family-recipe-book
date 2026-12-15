@@ -257,6 +257,121 @@ local function ingredients_html(list)
   return table.concat(out, "\n")
 end
 
+-- ---------- Shopping list ----------
+-- The "Shopping list" tab splits the ingredients in two: what to buy (protein
+-- first) and staples we probably have on hand. `staple: true` / `staple: false`
+-- on an ingredient always wins; otherwise the item text is matched against the
+-- word lists below. `protein: true` forces an item to the top.
+
+local function has_word(s, w)
+  return s:find("%f[%w]" .. w:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0") .. "%f[^%w]") ~= nil
+end
+local function has_any(s, list)
+  for _, w in ipairs(list) do if has_word(s, w) then return true end end
+  return false
+end
+
+local pantry_words = {
+  "salt", "black pepper", "peppercorns", "sugar", "flour", "butter", "garlic",
+  "oil", "vinegar", "baking soda", "baking powder", "cornstarch", "vanilla",
+  "water", "honey", "soy sauce", "red pepper flakes", "chili flakes",
+  "cumin", "paprika", "cinnamon", "nutmeg", "chili powder", "cayenne",
+  "oregano", "bay leaf", "bay leaves", "garlic powder", "onion powder",
+}
+local not_pantry = { "bell pepper", "peanut butter", "sugar snap" }
+
+local protein_words = {
+  "chicken", "beef", "steak", "pork", "bacon", "ham", "prosciutto", "pancetta",
+  "sausage", "sausages", "chorizo", "turkey", "lamb", "veal", "duck",
+  "ground meat", "meatballs", "salmon", "tuna", "cod", "halibut", "fish",
+  "shrimp", "prawns", "scallops", "mussels", "clams", "crab", "lobster",
+  "tofu", "tempeh", "beans", "chickpeas", "lentils",
+}
+local not_protein = { "broth", "stock", "bouillon", "green beans", "string beans" }
+
+local function is_staple(ing, name)
+  if ing.staple ~= nil then return truthy(ing.staple) end
+  if name == "pepper" then return true end
+  return has_any(name, pantry_words) and not has_any(name, not_pantry)
+end
+
+local function is_protein(ing, name)
+  if ing.protein ~= nil then return truthy(ing.protein) end
+  return has_any(name, protein_words) and not has_any(name, not_protein)
+end
+
+-- Groups named like "Filling (pick one combo)" hold alternatives; they get
+-- their own block so they don't all end up on the grocery list.
+local function is_choice_group(name)
+  name = name:lower()
+  return name:find("pick one") or name:find("choose one") or name:find("optional")
+end
+
+local function shop_li(ing, tag)
+  local qty = str(ing.qty)
+  local item = str(ing.item) or ""
+  local line = (qty and qty ~= "") and (qty .. " " .. item) or item
+  local out = '<li data-line="' .. esc(line) .. '">'
+  if qty and qty ~= "" then out = out .. '<span class="rb-q">' .. esc(qty) .. "</span> " end
+  out = out .. esc(item)
+  if tag then out = out .. '<span class="rb-tag">' .. tag .. "</span>" end
+  return out .. "</li>"
+end
+
+local function shopping_html(list)
+  local protein, other, staples, choices = {}, {}, {}, {}
+  local function sort(ing, choice_group)
+    local name = (str(ing.item) or ""):lower()
+    if is_staple(ing, name) then
+      staples[#staples + 1] = shop_li(ing)
+    elseif choice_group then
+      local c = choices[#choices]
+      c.items[#c.items + 1] = shop_li(ing)
+    elseif is_protein(ing, name) then
+      protein[#protein + 1] = shop_li(ing, "protein")
+    else
+      other[#other + 1] = shop_li(ing)
+    end
+  end
+  for _, entry in ipairs(list or {}) do
+    if entry.group ~= nil and entry.items ~= nil then
+      local gname = str(entry.group) or ""
+      local choice = is_choice_group(gname)
+      if choice then choices[#choices + 1] = { name = gname, items = {} } end
+      for _, ing in ipairs(entry.items) do sort(ing, choice) end
+    else
+      sort(entry, false)
+    end
+  end
+
+  local h = {}
+  local function add(s) h[#h + 1] = s end
+  local buy = {}
+  for _, li in ipairs(protein) do buy[#buy + 1] = li end
+  for _, li in ipairs(other) do buy[#buy + 1] = li end
+  add('<section class="rb-sec rb-shop-buy" aria-label="To buy">')
+  add('<h2>To buy <button type="button" class="rb-copy" data-copy=".rb-shop-buy">Copy list</button></h2>')
+  if #buy > 0 then
+    add('<ul class="rb-shop">' .. table.concat(buy, "\n") .. "</ul>")
+  else
+    add('<p class="rb-shop-empty">Nothing to buy beyond staples.</p>')
+  end
+  add("</section>")
+  for _, c in ipairs(choices) do
+    if #c.items > 0 then
+      add('<section class="rb-sec rb-shop-choice" aria-label="' .. esc(c.name) .. '">')
+      add("<h2>" .. esc(c.name) .. "</h2>")
+      add('<ul class="rb-shop">' .. table.concat(c.items, "\n") .. "</ul></section>")
+    end
+  end
+  if #staples > 0 then
+    add('<section class="rb-sec rb-shop-staples" aria-label="Staples">')
+    add("<h2>Staples <small>probably on hand</small></h2>")
+    add('<ul class="rb-shop rb-shop-muted">' .. table.concat(staples, "\n") .. "</ul></section>")
+  end
+  return table.concat(h, "\n")
+end
+
 function Pandoc(doc)
   local m = doc.meta
   if m.ingredients == nil and m.steps == nil then return doc end
@@ -296,6 +411,18 @@ function Pandoc(doc)
   end
   add("</div>")
 
+  add('<div class="rb-tabs" role="tablist" aria-label="Recipe views">')
+  add('<button type="button" role="tab" id="rb-tab-recipe" aria-controls="rb-panel-recipe" aria-selected="true">Recipe</button>')
+  if m.ingredients then
+    add('<button type="button" role="tab" id="rb-tab-shop" aria-controls="rb-panel-shop" aria-selected="false" tabindex="-1">Shopping list</button>')
+  end
+  add("</div>")
+  if m.ingredients then
+    add('<div class="rb-panel rb-panel-shop" id="rb-panel-shop" role="tabpanel" aria-labelledby="rb-tab-shop" hidden>')
+    add(shopping_html(m.ingredients))
+    add("</div>")
+  end
+  add('<div class="rb-panel" id="rb-panel-recipe" role="tabpanel" aria-labelledby="rb-tab-recipe">')
   add('<div class="rb-body">')
   if m.ingredients then
     add('<section class="rb-sec rb-sec-ing" aria-label="Ingredients">')
@@ -319,7 +446,7 @@ function Pandoc(doc)
     for _, b in ipairs(doc.blocks) do blocks[#blocks + 1] = b end
     blocks[#blocks + 1] = pandoc.RawBlock("html", "</div></section>")
   end
-  blocks[#blocks + 1] = pandoc.RawBlock("html", "</article>")
+  blocks[#blocks + 1] = pandoc.RawBlock("html", "</div></article>") -- closes the recipe panel
 
   doc.blocks = blocks
   return doc
