@@ -21,7 +21,7 @@ ingredients:
       - { qty: "1 cup", item: "plain whole-milk Greek yogurt" }
       - { qty: "1", item: "garlic clove", note: "finely grated" }
       - { qty: "½", item: "lemon", note: "juiced" }
-      - { qty: "¼ cup", item: "chopped dill or parsley" }
+      - { qty: "¼ cup", item: "chopped dill or parsley", match: [herbs] }
 steps:
   - "Heat the oven to 425°F with a rack in the upper third."
   - "On a rimmed sheet pan, toss the potatoes and onion with 2 tbsp oil, half the paprika and cumin, and a big pinch of salt. Spread them out."

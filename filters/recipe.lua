@@ -52,6 +52,166 @@ local function mark_times(html)
   return html
 end
 
+-- ---------- Ingredients inside steps ----------
+-- Each ingredient mentioned in a step is colored, and its first mention gets
+-- the amount from the ingredient list in brackets: "the onion [1]". Names are
+-- matched from the `item` text ("Yukon Gold potatoes" matches "potatoes",
+-- "garlic clove" matches "garlic"). Add `match: [herbs]` to an ingredient for
+-- words the automatic matching misses.
+
+-- Words that are never an ingredient on their own.
+local skip_words = {}
+for w in ([[a an and or of the to for with in each plus about
+  red white black green yellow brown golden gold fresh dried ground smoked
+  plain whole large small medium big chopped minced diced sliced grated
+  kosher sea fine coarse flaky extra virgin extra-virgin bone-in skin-on
+  boneless skinless raw unsalted salted sweet hot cold light dark canned
+  frozen peeled pure old-fashioned rolled all-purpose whole-milk low-fat
+  unsweetened heavy can cans clove cloves bunch pinch pinches]]):gmatch("%S+") do
+  skip_words[w] = true
+end
+
+local fractions = { "½", "¼", "¾", "⅓", "⅔", "⅛" }
+
+local function words(s)
+  local t = {}
+  for w in s:gmatch("%S+") do t[#t + 1] = w end
+  return t
+end
+
+-- set[phrase] = priority; 1 beats 2 when two ingredients match the same words.
+local function add_forms(set, phrase, prio)
+  local function put(k) if not set[k] or set[k] > prio then set[k] = prio end end
+  put(phrase)
+  local w = phrase:match("(%S+)$")
+  local stem = phrase:sub(1, #phrase - #w)
+  if w:match("oes$") or w:match("[sxz]es$") or w:match("[cs]hes$") then
+    set[stem .. w:sub(1, -3)] = true
+  elseif w:match("ies$") then
+    set[stem .. w:sub(1, -4) .. "y"] = true
+  elseif w:match("[^s]s$") then
+    set[stem .. w:sub(1, -2)] = true
+  elseif w:match("y$") and not w:match("[aeiou]y$") then
+    set[stem .. w:sub(1, -2) .. "ies"] = true
+  elseif w:match("[sxz]$") or w:match("[cs]h$") or w:match("o$") then
+    set[stem .. w .. "es"] = true
+  else
+    set[phrase .. "s"] = true
+  end
+end
+
+-- Phrases a step might use for one ingredient. For "Yukon Gold potatoes":
+-- "yukon gold potatoes", "gold potatoes", "potatoes" (priority 1) and
+-- "yukon", "yukon gold" (priority 2, the front of the name).
+local function ingredient_keys(ing)
+  local set = {}
+  if ing.match ~= nil then
+    local t = pandoc.utils.type(ing.match)
+    local list = (t == "List" or type(ing.match) == "table") and ing.match or { ing.match }
+    for _, m in ipairs(list) do
+      local k = str(m):lower():gsub("^%s+", ""):gsub("%s+$", "")
+      if k ~= "" then add_forms(set, k, 1) end
+    end
+  end
+  local item = (str(ing.item) or ""):lower():gsub("%b()", ""):gsub("[^%w%s%-'\128-\255]", " ")
+  -- "dill or parsley", "spinach, cheddar and ham" name several things
+  item = item:gsub("%s+and%s+", ","):gsub("%s+or%s+", ",")
+  for part in item:gmatch("[^,]+") do
+    local w = words(part)
+    local front_ok = true -- every word before i is a skip word
+    for i = 1, #w do
+      if i > 1 and not skip_words[w[i - 1]] then front_ok = false end
+      for j = i, #w do
+        -- keep runs that end at the back of the name ("potatoes") or start
+        -- at its first real word ("chicken" in "skin-on chicken thighs")
+        local front = front_ok
+        if j == #w or front then
+          local phrase = table.concat(w, " ", i, j)
+          if not (i == j and skip_words[w[i]]) and not skip_words[w[j]] and #phrase > 2 then
+            add_forms(set, phrase, j == #w and 1 or 2)
+          end
+        end
+      end
+    end
+  end
+  local keys = {}
+  for k, prio in pairs(set) do keys[#keys + 1] = { key = k, prio = prio } end
+  return keys
+end
+
+local function flat_ingredients(list)
+  local out = {}
+  for _, entry in ipairs(list or {}) do
+    if entry.group ~= nil and entry.items ~= nil then
+      for _, ing in ipairs(entry.items) do out[#out + 1] = ing end
+    else
+      out[#out + 1] = entry
+    end
+  end
+  return out
+end
+
+-- Returns a function that marks ingredients in one step's HTML. It remembers
+-- which amounts were already shown, so only the first mention gets brackets.
+local function ingredient_marker(list)
+  local keys = {}
+  for idx, ing in ipairs(flat_ingredients(list)) do
+    for _, kp in ipairs(ingredient_keys(ing)) do
+      local k = kp.key
+      keys[#keys + 1] = {
+        prio = kp.prio,
+        pat = "%f[%w]" .. k:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0") .. "%f[^%w]",
+        len = #k, idx = idx, qty = str(ing.qty) or "",
+      }
+    end
+  end
+  local shown = {}
+
+  local function mark_text(text)
+    local lower = text:lower()
+    local out, pos = {}, 1
+    while true do
+      local best
+      for _, k in ipairs(keys) do
+        local s, e = lower:find(k.pat, pos)
+        if s and (not best or s < best.s or (s == best.s and (e > best.e or
+            (e == best.e and k.prio < best.k.prio)))) then
+          best = { s = s, e = e, k = k }
+        end
+      end
+      if not best then break end
+      local k = best.k
+      out[#out + 1] = text:sub(pos, best.s - 1)
+      local html = '<span class="rb-i" data-ing="' .. k.idx .. '">' .. text:sub(best.s, best.e)
+      -- skip the amount when the step already gives one ("2 tbsp oil")
+      local before = lower:sub(1, best.s - 1)
+      local tail = before:gsub("%s+$", ""):gsub("%a+$", ""):gsub("%s+$", "")
+      local has_qty = tail:match("%d$") ~= nil
+      for _, f in ipairs(fractions) do
+        if tail:sub(-#f) == f then has_qty = true end
+      end
+      if k.qty ~= "" and not shown[k.idx] and not has_qty then
+        html = html .. ' <span class="rb-iq">[' .. esc(k.qty) .. "]</span>"
+      end
+      shown[k.idx] = true
+      out[#out + 1] = html .. "</span>"
+      pos = best.e + 1
+    end
+    out[#out + 1] = text:sub(pos)
+    return table.concat(out)
+  end
+
+  return function(html)
+    if #keys == 0 then return html end
+    -- only touch text between tags
+    return (html:gsub("()([^<>]+)()", function(s, text, e)
+      local prev = html:sub(1, s - 1)
+      if prev:match("<[^>]*$") then return nil end
+      return mark_text(text)
+    end))
+  end
+end
+
 local function ingredient_li(ing, idx)
   local qty = str(ing.qty)
   local item = to_html(ing.item)
@@ -145,8 +305,9 @@ function Pandoc(doc)
   end
   if m.steps then
     add('<section class="rb-sec rb-sec-steps" aria-label="Steps"><h2>Steps</h2><ol class="rb-steps">')
+    local mark_ingredients = ingredient_marker(m.ingredients)
     for _, step in ipairs(m.steps) do
-      add("<li><span>" .. mark_times(to_html(step)) .. "</span></li>")
+      add("<li><span>" .. mark_times(mark_ingredients(to_html(step))) .. "</span></li>")
     end
     add("</ol></section>")
   end
