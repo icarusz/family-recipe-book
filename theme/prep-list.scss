@@ -10,6 +10,7 @@ $rb-muted: #6e6e6a !default;
 $rb-line: #e6e6e3 !default;
 $rb-accent: #d4442a !default;
 $rb-on-accent: #ffffff !default;
+$rb-ingredient: #2f7a4b !default;
 
 $body-bg: $rb-bg;
 $body-color: $rb-fg;
@@ -39,6 +40,7 @@ $font-size-root: 16px;
   --rb-muted: #{$rb-muted};
   --rb-line: #{$rb-line};
   --rb-accent: #{$rb-accent};
+  --rb-ingredient: #{$rb-ingredient};
   --rb-on-accent: #{$rb-on-accent};
   --rb-display: "Inter Tight", "Inter", system-ui, sans-serif;
   --rb-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -174,6 +176,9 @@ body { -webkit-text-size-adjust: 100%; }
   &::before { content: counter(s, decimal-leading-zero); font-family: var(--rb-mono); font-size: .85rem; color: var(--rb-accent); padding-top: 4px; }
   p { margin: 0; }
 }
+// Ingredients named in a step, with the amount on first mention.
+.rb-i { color: var(--rb-ingredient); font-weight: 600; }
+.rb-iq { font-family: var(--rb-mono); font-size: .86em; font-weight: 500; white-space: nowrap; }
 .rb-t { font-family: var(--rb-mono); font-size: .92em; color: var(--rb-accent); white-space: nowrap; }
 
 .rb-notes {
