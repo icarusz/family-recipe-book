@@ -70,6 +70,14 @@ Ingredient fields:
 - `item`: the thing to buy, without prep words (`"yellow onion"`, not `"diced onion"`). This is what goes on the shopping list.
 - `note`: prep or detail (`"diced"`, `"about 3 lb"`), shown muted after the item.
 - `staple: true`: pantry basics (salt, pepper, cooking oil, sugar, flour, water). Tagged on the page and skipped by the shopping list.
+- `match`: extra words the steps use for this ingredient, e.g. `match: [herbs]`
+  for "chopped dill or parsley". Only needed when the automatic matching misses.
+
+Ingredients named in a step are colored green, and the first mention gets the
+amount in brackets ("the onion [1]"). It's skipped when the step already gives
+an amount ("2 tbsp oil"). Matching uses the `item` text: its last words
+("potatoes" from "Yukon Gold potatoes") or its first real word ("chicken" from
+"skin-on chicken thighs"), singular or plural.
 
 Steps: one string per step, rewritten concisely in our own words. Markdown is
 allowed. Durations like `5 min`, `40–45 minutes`, `1 hour` are highlighted
