@@ -274,7 +274,7 @@ end
 local pantry_words = {
   "salt", "black pepper", "peppercorns", "sugar", "flour", "butter", "garlic",
   "oil", "vinegar", "baking soda", "baking powder", "cornstarch", "vanilla",
-  "water", "honey", "soy sauce", "red pepper flakes", "chili flakes",
+  "water", "eggs", "egg", "honey", "soy sauce", "red pepper flakes", "chili flakes",
   "cumin", "paprika", "cinnamon", "nutmeg", "chili powder", "cayenne",
   "oregano", "bay leaf", "bay leaves", "garlic powder", "onion powder",
 }

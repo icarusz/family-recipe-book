@@ -85,7 +85,7 @@ Shopping list tab: every recipe page has a "Shopping list" tab (link
 straight to it with `#shopping`). It has a **To buy** list (protein first, with
 a Copy button) and a **Staples** list of things we probably have on hand. An
 item is a staple if it has `staple: true` or its name matches the pantry list in
-`filters/recipe.lua` (salt, pepper, sugar, flour, butter, garlic, oils,
+`filters/recipe.lua` (salt, pepper, sugar, flour, butter, eggs, garlic, oils,
 vinegar, common dried spices...). `staple: false` keeps an item on the To buy
 list. A group whose name says "pick one", "choose one" or "optional" is listed
 on its own so the alternatives aren't all copied.
