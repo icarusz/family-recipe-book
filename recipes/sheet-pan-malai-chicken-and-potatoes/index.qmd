@@ -1,0 +1,40 @@
+---
+title: "Sheet-Pan Malai Chicken and Potatoes"
+date: 2026-12-16
+source:
+  name: NYT Cooking (Zaynab Issa)
+  url: https://cooking.nytimes.com/recipes/1026512-sheet-pan-malai-chicken-and-potatoes
+  pinterest: https://www.pinterest.com/pin/258253359882597116/
+image: photo.jpg
+image-alt: "Roasted malai chicken thighs with potatoes and cilantro on a sheet pan"
+time: 45 min
+servings: 4
+categories: [Chicken, Weeknight, Sheet Pan]
+ingredients:
+  - group: For the chicken and potatoes
+    items:
+      - { qty: "1½ lb", item: "fingerling or baby potatoes" }
+      - { qty: "1 medium", item: "yellow onion" }
+      - { qty: "1 tbsp", item: "ghee", note: "melted, or olive oil" }
+      - { item: "kosher salt" }
+      - { qty: "4", item: "bone-in, skin-on chicken thighs", note: "about 1½ lb" }
+      - { qty: "1 tbsp", item: "lemon juice", note: "fresh" }
+      - { qty: "2 tbsp", item: "heavy cream" }
+  - group: For the marinade
+    items:
+      - { qty: "¼ cup", item: "full-fat plain yogurt" }
+      - { qty: "⅓ cup", item: "cilantro", note: "leaves and tender stems, plus more to serve" }
+      - { qty: "5", item: "garlic cloves" }
+      - { qty: "1½-inch", item: "fresh ginger", note: "sliced" }
+      - { qty: "1–2", item: "serrano chiles", note: "to taste" }
+      - { qty: "1 tbsp", item: "ghee", note: "or olive oil", match: [marinade] }
+      - { qty: "1½ tsp", item: "garam masala" }
+      - { item: "kosher salt", match: [marinade] }
+steps:
+  - "Heat the oven to 425°F with a rack in the center."
+  - "Halve the potatoes lengthwise (quarter big ones). Cut the onion into 8 wedges. Toss both on a sheet pan with the melted ghee and 1½ tsp salt and roast 10 min."
+  - "Meanwhile, blend the yogurt, cilantro, garlic, ginger, chiles, ghee, garam masala and 1½ tsp salt until mostly smooth (add a spoonful of water if needed). Massage it into the chicken and let it sit while the potatoes roast."
+  - "Nestle the chicken on the vegetables, skin side up, scraping extra marinade off the skin onto the potatoes. Raise the oven to 450°F and roast until the chicken is cooked through and the skin is browned and crisp, 30–35 min. If the potatoes aren't tender yet, pull the chicken and roast them 5–10 min more."
+  - "Move the chicken to a plate. Add the lemon juice, cream and 3 tbsp hot water to the pan and toss, scraping up the browned bits, until the potatoes are coated in sauce."
+  - "Put the chicken back on top and serve with more cilantro."
+---
