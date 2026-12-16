@@ -1,0 +1,37 @@
+---
+title: "Eggplant Caponata Pasta With Ricotta and Basil"
+date: 2026-12-16
+source:
+  name: NYT Cooking (Alexa Weibel)
+  url: https://cooking.nytimes.com/recipes/1021486-eggplant-caponata-pasta-with-ricotta-and-basil
+  pinterest: https://www.pinterest.com/pin/258253359881323723/
+image: photo.jpg
+image-alt: "Orecchiette with eggplant caponata, ricotta and basil"
+time: 30 min
+servings: 4 to 6
+categories: [Pasta, Vegetarian]
+ingredients:
+  - { item: "kosher salt and black pepper" }
+  - { qty: "⅓ cup", item: "raisins", note: "preferably golden" }
+  - { qty: "2 tbsp", item: "sugar" }
+  - { qty: "½ cup + 2 tbsp", item: "olive oil", note: "plus more to drizzle" }
+  - { qty: "2 small", item: "Italian eggplants", note: "2 lb total, ¾-inch cubes" }
+  - { qty: "12 oz", item: "orecchiette", note: "or other short pasta" }
+  - { qty: "⅓ cup", item: "shallot", note: "finely chopped, about 1 small" }
+  - { qty: "¼ cup", item: "pine nuts" }
+  - { qty: "3 tbsp", item: "capers", note: "drained" }
+  - { qty: "2", item: "garlic cloves", note: "finely chopped" }
+  - { qty: "¼ tsp", item: "red-pepper flakes" }
+  - { qty: "⅓ cup", item: "fresh basil", note: "thinly sliced, plus leaves to garnish" }
+  - { qty: "2 tbsp", item: "red wine vinegar" }
+  - { qty: "1 cup", item: "ricotta or burrata", note: "about 8 oz" }
+steps:
+  - "Bring a large pot of salted water to a boil. In a small saucepan, bring the raisins, sugar, 1 tbsp salt and 1 cup water to a boil, cook 2 min, then cover and set aside."
+  - "In a large nonstick skillet, heat ¼ cup oil over medium-high. Add half the eggplant, season well with salt and pepper and cook, stirring now and then, until tender and browned in spots, 7–8 min. Move to a large bowl. Repeat with another ¼ cup oil and the rest of the eggplant."
+  - "Meanwhile, cook the pasta until al dente. Save 1 cup pasta water and drain."
+  - "Lower the skillet to medium and add the last 2 tbsp oil, the shallot, pine nuts, capers, garlic and pepper flakes. Cook until the shallot is tender, 2–3 min. Add to the eggplant along with the basil and vinegar."
+  - "Drain the raisins and toss them in. Season boldly with salt and pepper; it should taste quite salty and tangy."
+  - "Add the eggplant mixture, pasta and ½ cup pasta water to the pot and toss over medium heat until warm, adding more water if needed. Serve topped with ricotta, torn basil and a drizzle of oil."
+---
+
+The eggplant mixture keeps in the fridge up to 2 days.

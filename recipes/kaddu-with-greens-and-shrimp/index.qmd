@@ -1,0 +1,35 @@
+---
+title: "Kaddu With Greens and Shrimp"
+date: 2026-12-16
+source:
+  name: NYT Cooking (Zainab Shah)
+  url: https://cooking.nytimes.com/recipes/1025222-kaddu-with-greens-and-shrimp
+image: photo.jpg
+image-alt: "Butternut squash and shrimp curry with kale"
+time: 1 hr 10 min
+servings: 4
+categories: [Shrimp, Curry]
+ingredients:
+  - { qty: "1 lb", item: "shrimp", note: "peeled and deveined" }
+  - { item: "salt" }
+  - { qty: "¼ cup", item: "ghee or neutral oil" }
+  - { qty: "1 tsp", item: "cumin seeds" }
+  - { qty: "1 tbsp", item: "ginger paste", note: "or freshly grated ginger" }
+  - { qty: "1 tbsp", item: "garlic paste", note: "or freshly grated garlic" }
+  - { qty: "1 medium", item: "red onion", note: "finely chopped" }
+  - { qty: "¼ tsp", item: "turmeric" }
+  - { qty: "1 tsp", item: "Kashmiri chile powder", note: "or other mild red chile powder" }
+  - { qty: "3", item: "plum tomatoes", note: "finely chopped" }
+  - { qty: "1 medium", item: "butternut squash", note: "about 2 lb, peeled, ½-inch pieces (about 6 cups)" }
+  - { qty: "1 can", item: "coconut milk", note: "13.5 oz" }
+  - { qty: "1 bunch", item: "lacinato kale", note: "about ½ lb, stems removed, roughly chopped; or spinach" }
+  - { qty: "1 tsp", item: "garam masala", note: "optional" }
+  - { item: "lemon wedges and rice", note: "to serve" }
+steps:
+  - "Season the shrimp with salt and set aside."
+  - "Heat the ghee in a large pot over high for 30 seconds. Add the cumin seeds for 30 seconds, then the ginger and garlic. Add the onion and cook, stirring, until soft, about 5 min."
+  - "Stir in the turmeric and chile powder, then the tomatoes and 1 tsp salt. Cook until the tomatoes start to break down, 5–7 min."
+  - "Stir in the squash, lower to medium, cover and cook until almost tender, about 12 min."
+  - "Raise to high, stir in the coconut milk and kale and cook uncovered until the kale wilts, about 10 min."
+  - "Lower to medium, add the shrimp, cover and cook until no longer pink, about 3 min. Salt to taste, sprinkle with garam masala and serve with lemon wedges and rice."
+---

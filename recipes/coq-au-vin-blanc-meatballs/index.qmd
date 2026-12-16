@@ -1,0 +1,36 @@
+---
+title: "Coq au Vin Blanc Meatballs"
+date: 2026-12-16
+source:
+  name: NYT Cooking (Julia Moskin)
+  url: https://cooking.nytimes.com/recipes/1024686-coq-au-vin-blanc-meatballs
+  pinterest: https://www.pinterest.com/pin/258253359881310234/
+image: photo.jpg
+image-alt: "Chicken meatballs with mushrooms in a creamy white wine sauce"
+time: 1 hr
+servings: 4
+categories: [Chicken, Meatballs]
+ingredients:
+  - { qty: "1 lb", item: "ground chicken" }
+  - { qty: "1 large", item: "egg", note: "beaten" }
+  - { qty: "⅓ cup", item: "panko bread crumbs" }
+  - { item: "salt and black pepper" }
+  - { qty: "1 tbsp", item: "olive oil", note: "plus more for your hands" }
+  - { qty: "2 slices", item: "thick-cut bacon", note: "chopped" }
+  - { qty: "8 oz", item: "shiitake or cremini mushrooms", note: "sliced, about 3 cups" }
+  - { qty: "2 tbsp", item: "salted butter" }
+  - { qty: "2", item: "shallots", note: "chopped" }
+  - { qty: "1 tbsp", item: "fresh thyme leaves", note: "plus more to serve" }
+  - { qty: "1 pinch", item: "crushed red pepper" }
+  - { qty: "3", item: "garlic cloves", note: "finely chopped" }
+  - { qty: "1½ cups", item: "dry white wine", note: "pinot grigio or sauvignon blanc" }
+  - { qty: "¾ cup", item: "heavy cream", note: "or milk" }
+  - { qty: "1 tbsp", item: "Dijon mustard" }
+steps:
+  - "Mix the chicken, egg, panko and a pinch each of salt and pepper. With oiled hands, roll into 1-inch balls (15 to 20)."
+  - "Cook the bacon in a large skillet over medium until crisp, about 5 min. Lift it out with a slotted spoon, leaving the fat."
+  - "Brown the meatballs in the fat, turning every couple of minutes, until crisp, 5–8 min. Move to the plate with the bacon."
+  - "Add 1 tbsp oil. When it shimmers, cook the mushrooms until slightly soft, about 3 min. Add the butter, shallots, thyme and a pinch each of salt, pepper and red pepper, and cook until the mushrooms are golden and the shallots soft, 3–5 min. Add the garlic for 1 min, then move everything to the plate."
+  - "Pour in the wine and ½ cup water, scraping up the browned bits, and reduce slightly, about 10 min. Whisk in the cream and mustard."
+  - "Return the bacon, meatballs and mushrooms and simmer over medium until the sauce thickens slightly and the meatballs are cooked through, 8–10 min, adding a splash of water if needed. Serve with more thyme."
+---

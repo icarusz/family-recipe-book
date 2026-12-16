@@ -1,0 +1,32 @@
+---
+title: "One-Pot Chicken Meatballs With Greens"
+date: 2026-12-16
+source:
+  name: NYT Cooking (Yasmin Fahr)
+  url: https://cooking.nytimes.com/recipes/1025342-one-pot-chicken-meatballs-with-greens
+image: photo.jpg
+image-alt: "Chicken meatballs on wilted chard with lemon"
+time: 40 min
+servings: 4
+categories: [Chicken, Meatballs, Weeknight]
+ingredients:
+  - { qty: "½ cup", item: "panko bread crumbs" }
+  - { qty: "⅓ cup", item: "full-fat Greek yogurt" }
+  - { qty: "2", item: "garlic cloves", note: "minced or grated" }
+  - { qty: "2", item: "scallions", note: "white and light green parts, thinly sliced" }
+  - { qty: "2 tsp", item: "dried oregano" }
+  - { qty: "¼ tsp", item: "crushed red pepper" }
+  - { item: "salt" }
+  - { qty: "1 lb", item: "ground chicken" }
+  - { qty: "¼ cup", item: "olive oil", note: "plus more as needed" }
+  - { qty: "1 lb", item: "rainbow or Swiss chard", note: "stalks sliced, leaves in 1-inch ribbons" }
+  - { qty: "1", item: "lemon", note: "halved; thinly slice one half" }
+  - { qty: "1 tsp", item: "ground cumin" }
+steps:
+  - "Mix the panko, yogurt, garlic, scallions, oregano, red pepper and 1 tsp salt. Gently mix in the chicken."
+  - "With oiled palms, shape 14 meatballs about 2 inches across and set them on a sheet pan or parchment."
+  - "Heat a 12-inch Dutch oven (or heavy pot with a lid) over medium for 2 min. Add 2 tbsp oil and the meatballs and cook until golden halfway up the sides, turning when they release, about 7 min. Add oil if needed."
+  - "Meanwhile, toss the chard with the lemon slices, cumin, remaining 2 tbsp oil and a pinch of salt, scrunching the leaves."
+  - "Pile the greens and lemon over the meatballs. Cover, lower to medium and cook until the meatballs are cooked through and the greens tender, 12–13 min."
+  - "Ladle out the meatballs browned side up over the greens with the juices. Serve with the lemon half cut into wedges."
+---
