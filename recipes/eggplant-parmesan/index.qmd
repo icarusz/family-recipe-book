@@ -1,0 +1,35 @@
+---
+title: "Eggplant Parmesan"
+date: 2026-12-16
+source:
+  name: NYT Cooking (Eric Kim)
+  url: https://cooking.nytimes.com/recipes/1024453-eggplant-parmesan
+  pinterest: https://www.pinterest.com/pin/258253359877473694/
+image: photo.jpg
+image-alt: "Baked eggplant Parmesan with melted mozzarella and basil"
+time: 1 hr 35 min
+servings: 6 to 8
+categories: [Vegetarian, Casserole]
+ingredients:
+  - { qty: "2 medium", item: "globe eggplants", note: "about 2½ lb, stems trimmed" }
+  - { item: "salt", staple: true }
+  - { qty: "1 cup", item: "all-purpose flour", staple: true }
+  - { qty: "4 large", item: "eggs", note: "beaten" }
+  - { qty: "4 cups", item: "panko bread crumbs", note: "10½ oz" }
+  - { item: "olive oil", staple: true }
+  - { qty: "2 jars", item: "marinara sauce", note: "24 oz each, store-bought or homemade" }
+  - { qty: "1 bunch", item: "fresh basil" }
+  - { qty: "2 cups", item: "low-moisture mozzarella", note: "shredded, 8 oz" }
+  - { qty: "½ cup", item: "Parmesan", note: "grated, 2 oz" }
+steps:
+  - "Set racks in the top and bottom thirds of the oven. Heat to 425°F."
+  - "Cut the eggplants lengthwise into ½-inch slices. Salt both sides and let them sweat on two sheet pans, 10 min."
+  - "Set up three shallow bowls: flour, beaten eggs, panko. Pat the eggplant dry, then dredge each slice in flour, egg and panko, pressing the crumbs on firmly."
+  - "Oil both sheet pans generously and lay the slices in a single layer. Bake until crisp, about 30 minutes, swapping the pans halfway."
+  - "Meanwhile, warm the marinara with a basil sprig in a large saucepan. Swish ½ cup water through both empty jars and add it to the pot. Simmer, stirring, until hot, about 5 min. Salt to taste."
+  - "Grease a 9-by-13-inch baking dish. Layer half the eggplant (trim to fit), half the sauce (about 2½ cups), half the mozzarella, half the Parmesan and a few basil leaves. Repeat with the rest."
+  - "Bake uncovered on the bottom rack until browned and bubbling at the edges, 25–30 min."
+  - "Let it rest at least 30 minutes so it slices cleanly. Top with more basil to serve."
+---
+
+Set the baking dish on a sheet pan to catch spills.
