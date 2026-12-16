@@ -1,0 +1,30 @@
+---
+title: "Pop's Home Fries"
+date: 2026-12-16
+source:
+  name: Pop's recipe
+  pinterest: https://www.pinterest.com/pin/258253359881732756/
+time: 1 hr 15 min
+servings: 4
+categories: [Side, Breakfast, Family]
+ingredients:
+  - { qty: "4 large", item: "Yukon Gold potatoes" }
+  - { qty: "6 slices", item: "bacon" }
+  - { qty: "⅔ stick", item: "butter", note: "⅓ for the potatoes, ⅓ for the onion" }
+  - { qty: "¼ tsp", item: "salt" }
+  - { qty: "1¼ tsp", item: "smoked paprika", staple: false }
+  - { qty: "½ tsp", item: "sweet paprika", staple: false }
+  - { qty: "¼ tsp", item: "hot paprika", staple: false }
+  - { qty: "1 large", item: "onion" }
+  - { item: "olive oil" }
+steps:
+  - "Peel the potatoes. If not using right away, keep them in cool water so they don't brown."
+  - "Microwave the bacon on a ridged tray in two batches, 3 min each. Save the grease and combine it with ⅓ stick butter."
+  - "Halve the potatoes, then slice ¼ inch thick."
+  - "Put the potatoes in a big nonstick skillet with a tight lid, add the bacon grease and butter, and cook covered on low for at least 45 minutes. Lower heat and longer cooking means more bacon flavor."
+  - "After a couple of minutes, sprinkle in the salt, 1 tsp smoked paprika, the sweet paprika and the hot paprika and stir them in. Stir every 10 minutes (more often if the heat is higher)."
+  - "Meanwhile, chop the onion and cook it in a separate deep skillet with a drizzle of olive oil, ⅓ stick butter and the remaining ¼ tsp smoked paprika, covered, on low until soft and lightly browned."
+  - "Stir the onions and potatoes well, combine them, and take off the heat. Serve warm."
+---
+
+The bacon itself isn't in the fries; it's there for the grease. Eat it on the side.

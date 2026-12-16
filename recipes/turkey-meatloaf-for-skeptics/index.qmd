@@ -1,0 +1,44 @@
+---
+title: "Turkey Meatloaf for Skeptics"
+date: 2026-12-16
+source:
+  name: Smitten Kitchen
+  url: https://smittenkitchen.com/2024/03/turkey-meatloaf-for-skeptics/
+image: photo.jpg
+image-alt: "Sliced glazed turkey meatloaf with crushed potatoes"
+time: 1 hr
+servings: 4
+categories: [Turkey, Weeknight]
+ingredients:
+  - group: For the meatloaf
+    items:
+      - { qty: "1 medium", item: "yellow onion", note: "roughly chopped" }
+      - { qty: "1", item: "garlic clove" }
+      - { qty: "1 slim", item: "carrot", note: "roughly chopped" }
+      - { item: "olive oil" }
+      - { item: "kosher salt and black pepper" }
+      - { qty: "½ cup", item: "panko breadcrumbs" }
+      - { qty: "¼ cup", item: "chicken broth" }
+      - { qty: "1½ tsp", item: "tomato paste" }
+      - { qty: "1 tsp", item: "Dijon mustard" }
+      - { qty: "1 tbsp", item: "Worcestershire sauce" }
+      - { qty: "2 tbsp", item: "flat-leaf parsley", note: "chopped" }
+      - { qty: "1 large", item: "egg" }
+      - { qty: "1 lb", item: "ground turkey", note: "dark meat or a mix" }
+  - group: For the glaze
+    items:
+      - { qty: "1 heaped tbsp", item: "ketchup" }
+      - { qty: "1 tbsp", item: "molasses" }
+      - { qty: "1 tbsp", item: "apple-cider vinegar" }
+      - { qty: "1 tsp", item: "hot sauce", note: "optional" }
+      - { qty: "1 tsp", item: "Worcestershire sauce", match: [glaze] }
+steps:
+  - "Heat the oven to 350°F. Lightly grease a 9-by-13-inch baking dish or small sheet pan."
+  - "Very finely chop the onion, garlic and carrot (a food processor works). Cook them in a hot skillet with a coat of olive oil, seasoned with salt and pepper, stirring often, until they start to brown, 7–10 min. Transfer to a large bowl."
+  - "Stir in the panko, broth, tomato paste, mustard, Worcestershire, parsley, 1 tsp salt and ½ tsp pepper. Beat in the egg, then mix in the turkey just until combined."
+  - "Pat into a roughly 4-by-8-inch loaf in the pan."
+  - "Stir the glaze ingredients together with a pinch of salt and pepper and brush over the loaf."
+  - "Bake until 160°F in the center, 30–35 min. Rest 5 min, then slice 1 inch thick."
+---
+
+Doubles easily: two small loaves bake in the same time, one big freeform loaf takes 60–70 minutes. The original serves it with crushed ranch-y potatoes.
