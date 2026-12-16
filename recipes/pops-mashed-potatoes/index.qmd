@@ -4,6 +4,8 @@ date: 2026-12-16
 source:
   name: Pop's recipe
   pinterest: https://www.pinterest.com/pin/258253359881732759/
+image: photo.jpg
+image-alt: "Illustration of a bowl of buttery mashed potatoes"
 time: 2 hr
 servings: 6
 categories: [Side, Family]
