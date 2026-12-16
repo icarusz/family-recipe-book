@@ -1,0 +1,31 @@
+---
+title: "Banana Chocolate Chip Muffins"
+date: 2026-12-16
+source:
+  name: Epicurious (Bon Appétit)
+  url: https://www.epicurious.com/recipes/food/views/banana-chocolate-chip-muffins-101020
+  pinterest: https://www.pinterest.com/pin/258253359879783574/
+image: photo.jpg
+image-alt: "Banana chocolate chip muffins"
+time: 45 min
+servings: 12 muffins
+categories: [Breakfast, Baking]
+ingredients:
+  - { qty: "1½ cups", item: "all-purpose flour" }
+  - { qty: "⅔ cup", item: "sugar" }
+  - { qty: "1½ tsp", item: "baking powder" }
+  - { qty: "¼ tsp", item: "kosher salt" }
+  - { qty: "2 large", item: "ripe bananas", note: "1 cup mashed" }
+  - { qty: "1 large", item: "egg", note: "room temperature" }
+  - { qty: "1 stick", item: "unsalted butter", note: "melted" }
+  - { qty: "¼ cup", item: "whole milk", note: "room temperature" }
+  - { qty: "¾ cup", item: "semisweet chocolate chips", note: "or a 4½ oz dark chocolate bar, chopped" }
+steps:
+  - "Heat the oven to 350°F with a rack in the center. Line a 12-cup muffin tin with paper liners."
+  - "Whisk the flour, sugar, baking powder and salt in a large bowl."
+  - "Mash the bananas and measure 1 cup. Whisk it with the egg, melted butter and milk."
+  - "Stir the banana mixture into the dry ingredients just until combined; don't overmix. Stir in the chocolate."
+  - "Fill the liners about ¾ full. Bake until pale golden and a toothpick comes out with melted chocolate but no crumbs, about 32 min. Cool on a rack."
+---
+
+Keep up to 3 days airtight, or freeze up to 3 months. Freeze any extra banana for smoothies.

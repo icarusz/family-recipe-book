@@ -1,0 +1,23 @@
+---
+title: "Pop's Mashed Potatoes"
+date: 2026-12-16
+source:
+  name: Pop's recipe
+  pinterest: https://www.pinterest.com/pin/258253359881732759/
+time: 2 hr
+servings: 6
+categories: [Side, Family]
+ingredients:
+  - { qty: "4 large", item: "baking potatoes" }
+  - { qty: "1½ sticks", item: "butter", note: "softened, plus more to taste" }
+  - { qty: "1 cup", item: "sour cream", note: "8 oz" }
+  - { item: "salt and pepper", staple: true }
+steps:
+  - "Wash the potatoes and soak them in salted water for about 1 hour. Set the butter out to soften."
+  - "Change the water and bring to a boil over medium-high. Once boiling, cook 45 min."
+  - "Starting with the smallest, let each potato cool just enough to handle, peel it, and cut it open to check it's cooked. If it's still hard, microwave it with a little butter and sour cream in 2-minute bursts until tender."
+  - "Put the sour cream, butter, salt and pepper in a stand mixer with two of the potatoes and mix. Add the rest one at a time, mixing after each, until smooth."
+  - "If the mixer strains, add more butter. Serve warm."
+---
+
+Keeps well. Reheat in the microwave if made ahead.

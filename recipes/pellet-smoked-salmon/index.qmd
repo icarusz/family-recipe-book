@@ -1,0 +1,26 @@
+---
+title: "Pellet Smoked Salmon"
+date: 2026-12-16
+source:
+  name: Perry's Plate
+  url: https://www.perrysplate.com/2021/12/smoked-salmon.html
+image: photo.jpg
+image-alt: "Maple-glazed smoked salmon fillet"
+time: 22 hr (mostly brining and drying)
+servings: 6
+categories: [Fish, Smoker]
+ingredients:
+  - { qty: "8 oz", item: "salmon fillets" }
+  - { qty: "½ cup", item: "sugar" }
+  - { qty: "⅓ cup", item: "sea salt" }
+  - { qty: "⅓ cup", item: "pure maple syrup" }
+  - { qty: "4 cups", item: "cool water" }
+steps:
+  - "Lay the salmon flat in a lidded container. Stir the sugar and salt into the water until dissolved and pour it over."
+  - "Cover and refrigerate 4–8 hours."
+  - "Drain, discard the brine, and return the salmon to the fridge uncovered for another 4–24 hours."
+  - "Heat a pellet grill or smoker to 160°F, with smoke on high if it has that setting."
+  - "Put the salmon directly on the grates with a probe in the thickest part. Brush with maple syrup and close the lid."
+  - "Smoke until the probe reads 140°F, brushing with maple syrup about every 30 minutes."
+  - "Serve hot, or cool, wrap and refrigerate. Good chilled, at room temperature or warmed."
+---
