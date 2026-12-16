@@ -1,0 +1,32 @@
+---
+title: "Chicken, Eggplant and Basil Stir-Fry"
+date: 2026-12-16
+source:
+  name: NYT Cooking (Cybelle Tondu)
+  url: https://cooking.nytimes.com/recipes/784903295-chicken-eggplant-and-basil-stir-fry
+  pinterest: https://www.pinterest.com/pin/258253359882522342/
+image: photo.jpg
+image-alt: "Ground chicken, eggplant and basil stir-fry over rice"
+time: 25 min
+servings: 4
+categories: [Chicken, Weeknight, Stir-Fry]
+ingredients:
+  - { qty: "3 tbsp", item: "vegetable oil", note: "divided" }
+  - { qty: "2 tbsp", item: "distilled white vinegar" }
+  - { item: "salt" }
+  - { qty: "½ cup", item: "water" }
+  - { qty: "3 medium", item: "Japanese eggplants", note: "about 1 lb, 1-inch chunks" }
+  - { qty: "3 tbsp", item: "soy sauce" }
+  - { qty: "2 tsp", item: "cornstarch" }
+  - { qty: "2 tsp", item: "brown sugar" }
+  - { qty: "1 lb", item: "ground chicken" }
+  - { qty: "2", item: "garlic cloves", note: "chopped" }
+  - { qty: "2 cups", item: "fresh basil leaves", note: "1 large bunch" }
+  - { item: "jasmine rice", note: "steamed, to serve" }
+steps:
+  - "In a large pan, bring 2 tbsp oil, the vinegar, a big pinch of salt and the water to a boil over high, about 2 min. Add the eggplant in one layer, cover tightly and steam until it starts to soften, about 5 min."
+  - "Meanwhile, stir the soy sauce, cornstarch and brown sugar together until dissolved."
+  - "Uncover and cook until the liquid evaporates and the eggplant browns underneath, about 3 min. Flip and cook until very soft and caramelized on two sides, about 2 min more. Move to a plate."
+  - "Add the remaining 1 tbsp oil over medium-high. Press the chicken into the pan in an even layer, scatter the garlic on top and cook undisturbed until browned underneath, about 5 min. Break it up and cook until barely pink, about 2 min."
+  - "Stir in the soy sauce mixture and cook until thickened, 1–2 min. Stir in the basil until wilted, about 1 min. Fold the eggplant back in and serve over rice."
+---

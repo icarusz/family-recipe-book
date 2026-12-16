@@ -1,0 +1,34 @@
+---
+title: "Stromboli"
+date: 2026-12-16
+source:
+  name: NYT Cooking (Lidey Heuck)
+  url: https://cooking.nytimes.com/recipes/1024839-stromboli
+image: photo.jpg
+image-alt: "Sliced ham and pepperoni stromboli with marinara"
+time: 50 min
+servings: 8
+categories: [Pizza, Party]
+ingredients:
+  - { item: "all-purpose flour", note: "for rolling" }
+  - { qty: "1 lb", item: "pizza dough", note: "store-bought or homemade, room temperature" }
+  - { qty: "2 tbsp", item: "extra-virgin olive oil" }
+  - { qty: "2 tbsp", item: "fresh parsley", note: "minced" }
+  - { qty: "1 tbsp", item: "garlic", note: "minced, about 3 cloves" }
+  - { qty: "6 oz", item: "deli ham", note: "thinly sliced" }
+  - { qty: "3 oz", item: "pepperoni", note: "thinly sliced" }
+  - { qty: "6 oz", item: "low-moisture mozzarella or provolone", note: "thinly sliced" }
+  - { qty: "3 tbsp", item: "Parmesan", note: "finely grated, divided" }
+  - { qty: "1 large", item: "egg", note: "beaten with 1 tbsp water" }
+  - { qty: "½ tsp", item: "dried oregano" }
+  - { item: "flaky salt" }
+  - { item: "marinara or pizza sauce", note: "warmed, for dipping (optional)" }
+steps:
+  - "Heat the oven to 400°F and line a sheet pan with parchment."
+  - "Stretch the dough, then roll it on a floured surface into a 12-by-16-inch rectangle with a long side facing you."
+  - "Mix the oil, parsley and garlic and brush it all over the dough."
+  - "Layer the ham, slightly overlapping, leaving 1-inch borders on the short sides and a 2-inch border on the far long side. Repeat with the pepperoni, then the mozzarella. Sprinkle with 2 tbsp Parmesan."
+  - "Fold in the short sides, then roll up tightly from the near side. Brush the far border with egg wash, finish rolling and press the seam to seal."
+  - "Set it seam side down on the pan and brush all over with egg wash. Sprinkle with the remaining Parmesan, the oregano and some flaky salt. Cut four 1½-inch diagonal slits about ¼ inch deep on top."
+  - "Bake until evenly browned, 25–30 min. Cool 15 min, then slice ¾ inch thick with a serrated knife. Serve with warm marinara."
+---
