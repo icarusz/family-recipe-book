@@ -9,7 +9,7 @@ image: photo.jpg
 image-alt: "Small roasted cauliflower florets with toasted panko"
 time: 40 min
 servings: 4
-categories: [Side, Vegetarian, Snack]
+categories: [Side, Vegetarian, Snack, A tier]
 ingredients:
   - { qty: "2 lb", item: "cauliflower", note: "cut into ½- to 1-inch pieces" }
   - { qty: "⅓ cup + 1 tbsp", item: "extra-virgin olive oil", note: "or melted ghee" }
