@@ -1,0 +1,38 @@
+---
+title: "Braised Pork With Lemon, Olives and Tomatoes"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Melissa Clark)
+  url: https://cooking.nytimes.com/recipes/1027574-braised-pork-with-lemon-olives-and-tomatoes
+image: photo.jpg
+image-alt: "Dutch oven of braised pork shoulder with tomatoes, green olives and lemon"
+time: 3 hr
+servings: 8
+categories: [Pork, Braise, Make-ahead]
+ingredients:
+  - { qty: "3 lb", item: "boneless pork shoulder or butt", note: "2-inch chunks" }
+  - { qty: "2½ tsp", item: "fine sea salt and black pepper", note: "plus more to taste", staple: true }
+  - { qty: "1 tsp", item: "ground coriander" }
+  - { qty: "3 tbsp", item: "olive oil", note: "plus more as needed" }
+  - { qty: "2 large", item: "leeks", note: "white and light green parts, sliced" }
+  - { qty: "8", item: "garlic cloves", note: "smashed and peeled" }
+  - { qty: "1 (28-oz) can", item: "whole plum tomatoes" }
+  - { qty: "1½ cups", item: "dry white wine", match: [wine] }
+  - { qty: "5", item: "anchovies", note: "optional" }
+  - { qty: "1 (2-inch)", item: "cinnamon stick" }
+  - { qty: "2", item: "bay leaves" }
+  - { qty: "4 sprigs", item: "rosemary" }
+  - { qty: "1–2", item: "lemons" }
+  - { qty: "1 cup", item: "green olives", note: "pitted and torn" }
+  - { item: "parsley or mint, and polenta, noodles or rice", note: "optional, for serving", match: [herbs] }
+steps:
+  - "Season the pork with 2 tsp salt, plenty of pepper and the coriander. Let it sit 30 min at room temperature, or overnight in the fridge. Heat the oven to 325°F."
+  - "Warm the oil in a Dutch oven over medium-high and brown the pork in batches, about 3 min per side. Move it to a plate."
+  - "Lower to medium. Add the leeks, garlic and a pinch of salt (plus a little oil if dry) and cook until golden at the edges, 4–6 min."
+  - "Stir in the tomatoes, wine, anchovies if using, cinnamon, bay leaves, rosemary and the remaining ½ tsp salt. Bring to a simmer, scraping up the browned bits."
+  - "Return the pork and its juices. Cover with the lid slightly ajar and braise in the oven 45 min. Turn the pork, stir, and braise 45 min more."
+  - "Meanwhile, zest 1 lemon into the olives. Cut that lemon into wedges for serving."
+  - "Raise the oven to 425°F. Uncover, turn the pork and stir in the olives. Cook uncovered, stirring now and then, until very tender, 20–45 min. Salt to taste, and grate in the second lemon's zest if you want it brighter. Top with herbs and serve with lemon wedges."
+---
+
+Keeps up to 5 days in the fridge, and it's better the next day.

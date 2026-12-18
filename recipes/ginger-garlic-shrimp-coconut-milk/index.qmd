@@ -1,0 +1,33 @@
+---
+title: "Ginger-Garlic Shrimp With Coconut Milk"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Yasmin Fahr)
+  url: https://cooking.nytimes.com/recipes/1023206-ginger-garlic-shrimp-with-coconut-milk
+image: photo.jpg
+image-alt: "Shrimp in turmeric coconut sauce with spinach, chiles and cilantro"
+time: 20 min
+servings: 4
+categories: [Seafood, Quick]
+ingredients:
+  - { qty: "2 large", item: "garlic cloves", note: "minced or grated" }
+  - { qty: "1 tsp", item: "ginger", note: "minced or grated" }
+  - { qty: "1 tsp", item: "ground turmeric" }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { qty: "1 tbsp", item: "olive oil" }
+  - { qty: "1 lb", item: "large shrimp", note: "peeled and deveined" }
+  - { qty: "2 tbsp", item: "vegetable oil" }
+  - { qty: "1 (14-oz) can", item: "full-fat coconut milk" }
+  - { qty: "1 tbsp", item: "soy sauce" }
+  - { qty: "3 packed cups", item: "baby spinach" }
+  - { qty: "1", item: "lime", note: "halved" }
+  - { qty: "1", item: "Fresno, jalapeño or serrano chile", note: "thinly sliced", match: [chiles] }
+  - { qty: "2", item: "scallions", note: "thinly sliced" }
+  - { qty: "½ packed cup", item: "cilantro", note: "roughly chopped" }
+  - { item: "steamed rice, vermicelli or naan", note: "for serving", match: [rice] }
+steps:
+  - "Mix the garlic, ginger, turmeric, 1 tsp salt, ½ tsp pepper and the olive oil in a bowl. Toss in the shrimp."
+  - "Heat the vegetable oil in a large skillet over medium-high until shimmering. Add the shrimp in one layer and leave them 2 min."
+  - "Stir in the coconut milk and soy sauce and turn the shrimp. Keep it at a steady simmer (not a boil) until the sauce thickens a little and the shrimp are nearly done, about 3 min. Stir in the spinach in batches until wilted."
+  - "Off the heat, squeeze in half the lime and adjust with more lime and salt. Top with the chile, scallions and cilantro and serve with rice, noodles or naan."
+---

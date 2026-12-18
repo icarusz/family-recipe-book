@@ -1,0 +1,30 @@
+---
+title: "Sheet-Pan Scallion Chicken With Bok Choy"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Kay Chun)
+  url: https://cooking.nytimes.com/recipes/1021476-sheet-pan-scallion-chicken-with-bok-choy
+image: photo.jpg
+image-alt: "Roasted chicken thighs with scallion-mustard sauce over bok choy"
+time: 45 min
+servings: 4
+categories: [Chicken, Sheet pan]
+ingredients:
+  - { qty: "4", item: "scallions", note: "finely chopped (about ½ cup), plus more to garnish" }
+  - { qty: "3 tbsp", item: "Dijon mustard" }
+  - { qty: "3 tbsp", item: "fresh ginger", note: "minced, from a 3-inch piece" }
+  - { qty: "2 tbsp", item: "garlic", note: "minced" }
+  - { qty: "1 tbsp", item: "white miso" }
+  - { qty: "2 tsp", item: "turbinado or brown sugar", match: [sugar] }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { qty: "½ cup", item: "safflower or canola oil", match: [oil] }
+  - { qty: "1½ lb", item: "baby bok choy", note: "halved lengthwise, or large broccoli florets" }
+  - { qty: "8", item: "bone-in chicken thighs", note: "about 3 lb, skin removed" }
+  - { item: "steamed rice or mashed potatoes", note: "for serving", match: [rice] }
+  - { item: "lemon wedges", note: "for serving" }
+steps:
+  - "Heat the oven to 450°F. Mix the scallions, mustard, ginger, garlic, miso, sugar, 1 tsp salt, ½ tsp pepper and 6 tbsp of the oil."
+  - "Toss the bok choy on a rimmed baking sheet with the remaining 2 tbsp oil, season and spread out. Season the chicken, set it on top and rub it all over with the scallion-mustard mixture."
+  - "Roast until the chicken is cooked through and the bok choy is tender, about 30 min."
+  - "Serve over rice or mashed potatoes with the pan juices spooned over, more scallions and lemon wedges."
+---
