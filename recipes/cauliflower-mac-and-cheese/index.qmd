@@ -1,0 +1,24 @@
+---
+title: "Cauliflower “Mac” and Cheese"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Ali Slagle)
+  url: https://cooking.nytimes.com/recipes/1020969-cauliflower-mac-and-cheese
+image: photo.jpg
+image-alt: "Baking dish of roasted cauliflower in bubbling Cheddar cream"
+time: 35 min
+servings: "4 to 6"
+categories: [Side, Vegetarian, Casserole]
+ingredients:
+  - { qty: "1 large", item: "cauliflower", note: "2½ lb, cut into macaroni-size florets" }
+  - { qty: "3 tbsp", item: "extra-virgin olive oil", match: [oil] }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { qty: "1½ cups", item: "Cheddar", note: "grated, about 6 oz" }
+  - { qty: "1 cup", item: "heavy cream" }
+  - { qty: "1", item: "garlic clove", note: "finely grated" }
+  - { qty: "¼ tsp", item: "cayenne" }
+steps:
+  - "Heat the oven to 450°F. Toss the cauliflower with the oil on a baking sheet, season, spread out and roast until browned but still a little firm, about 15 min."
+  - "Move it to an 8-inch (2-quart) baking dish. Set aside ¼ cup Cheddar; stir the rest into the cauliflower with the cream, garlic and cayenne. Season and sprinkle the reserved cheese on top."
+  - "Roast until the cream thickens, the cheese melts and the top browns in spots, 15–20 min. Rest 5 min before serving."
+---

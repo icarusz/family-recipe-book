@@ -1,0 +1,33 @@
+---
+title: "Miso Fish Chowder"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Kay Chun)
+  url: https://cooking.nytimes.com/recipes/1023366-miso-fish-chowder
+image: photo.jpg
+image-alt: "Bowl of creamy cod chowder with potatoes, bacon and scallions"
+time: 40 min
+servings: 4
+categories: [Soup, Fish]
+ingredients:
+  - { qty: "1 tbsp", item: "neutral oil", note: "safflower or canola" }
+  - { qty: "4 oz", item: "bacon", note: "3–4 slices, cut into ¼-inch pieces" }
+  - { qty: "2 tbsp", item: "unsalted butter" }
+  - { qty: "1", item: "leek", note: "white and light green parts, thinly sliced" }
+  - { qty: "1", item: "celery stalk", note: "diced" }
+  - { item: "salt and black pepper", staple: true }
+  - { qty: "¼ cup", item: "white miso" }
+  - { qty: "2 (8-oz) bottles", item: "clam juice" }
+  - { qty: "1 lb", item: "small new potatoes", note: "quartered" }
+  - { qty: "1 sprig", item: "thyme" }
+  - { qty: "½ cup", item: "heavy cream" }
+  - { qty: "½ cup", item: "scallions", note: "thinly sliced" }
+  - { qty: "1½ lb", item: "cod", note: "center-cut, or other flaky white fish, in 1½-inch chunks", match: [fish] }
+  - { item: "crusty bread or oyster crackers", note: "for serving", match: [bread] }
+steps:
+  - "Heat the oil in a large Dutch oven over medium. Cook the bacon until golden and crisp, about 5 min, then lift onto a paper towel."
+  - "Add the butter, leek and celery, season and cook until tender, about 3 min. Add the miso and cook, mashing and stirring, until it's mixed in and caramelized, 2–3 min."
+  - "Add the clam juice, potatoes, thyme and 2 cups water. Bring to a boil, scraping the bottom, then cover and cook over medium until the potatoes are tender, about 15 min."
+  - "Stir in the cream and half the scallions and bring to a gentle simmer. Salt the fish, add it and poach until just flaky, about 5 min. Season and remove the thyme."
+  - "Serve topped with the bacon and remaining scallions, with bread or oyster crackers."
+---
