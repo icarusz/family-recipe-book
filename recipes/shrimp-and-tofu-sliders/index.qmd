@@ -1,0 +1,32 @@
+---
+title: "Shrimp and Tofu Sliders"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Kay Chun)
+  url: https://cooking.nytimes.com/recipes/786551696-shrimp-and-tofu-sliders
+image: photo.jpg
+image-alt: "Golden shrimp patties on slider buns with cabbage and pickles"
+time: 40 min
+servings: 4
+categories: [Burgers, Seafood]
+ingredients:
+  - { qty: "1 lb", item: "large shrimp", note: "peeled and deveined" }
+  - { qty: "4 oz", item: "firm tofu", note: "crumbled and pressed dry" }
+  - { qty: "¼ cup", item: "scallions", note: "finely chopped, about 3" }
+  - { qty: "1 tbsp", item: "garlic", note: "minced, about 3 cloves" }
+  - { qty: "2 tsp", item: "fresh ginger", note: "minced" }
+  - { qty: "1 tsp", item: "kosher salt", staple: true }
+  - { qty: "1 tbsp", item: "white miso" }
+  - { qty: "1 tbsp", item: "toasted sesame oil" }
+  - { qty: "1 cup", item: "mayonnaise" }
+  - { qty: "¼ cup", item: "neutral oil", note: "such as safflower" }
+  - { qty: "12", item: "slider rolls", match: [buns] }
+  - { item: "shredded cabbage", note: "green, napa or savoy, for serving" }
+  - { item: "sliced pickles and hot sauce", note: "optional, for serving", match: [pickles] }
+steps:
+  - "Finely chop a quarter of the shrimp to a coarse paste and put it in a bowl. Finely chop the rest and add it with the tofu, scallions, garlic, ginger and salt."
+  - "Mash the miso, sesame oil and 2 tbsp of the mayonnaise until smooth, then whisk in the rest of the mayonnaise. Mix ¼ cup of this sesame mayo into the shrimp mixture; save the rest for the buns."
+  - "With damp hands, press the mixture into 12 firm patties, about 2½ inches wide and ¼ inch thick."
+  - "Heat 2 tbsp oil in a 12-inch nonstick skillet over medium-low. Cook 6 patties until golden and cooked through, 2–3 min per side. Wipe the pan and repeat with the rest."
+  - "Spread the buns with sesame mayo, then build with cabbage, a patty, pickles and hot sauce if using. Serve warm."
+---
