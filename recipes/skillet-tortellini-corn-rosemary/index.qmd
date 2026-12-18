@@ -1,0 +1,24 @@
+---
+title: "Skillet Tortellini With Corn and Crispy Rosemary"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Ali Slagle)
+  url: https://cooking.nytimes.com/recipes/1023321-skillet-tortellini-with-corn-and-crispy-rosemary
+image: photo.jpg
+image-alt: "Browned tortellini with corn, bacon and crisp rosemary"
+time: 20 min
+servings: 4
+categories: [Pasta]
+ingredients:
+  - { qty: "4 thick slices", item: "bacon", note: "cut crosswise into ½-inch pieces" }
+  - { qty: "5 sprigs", item: "rosemary" }
+  - { qty: "2 tbsp", item: "unsalted butter" }
+  - { qty: "16–20 oz", item: "refrigerated cheese or spinach tortellini", note: "or tortelloni", match: [tortellini] }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { qty: "4 ears", item: "corn", note: "kernels cut off, cobs scraped and milk saved (or 4 cups frozen, thawed)", match: [corn kernels] }
+steps:
+  - "Put the bacon, 4 rosemary sprigs and 1 tbsp butter in a large nonstick or well-seasoned cast-iron skillet over medium-high. Once sizzling, cook, stirring often, until the bacon is golden and the rosemary is crisp, 4–6 min. Turn off the heat and move the bacon and rosemary to paper towels."
+  - "Pour off all but about ¼ cup fat. Add the tortellini in a single layer and cook over medium without stirring until browned underneath, 2–4 min. Add 1½ cups water, the last rosemary sprig, 1 tsp salt and 1 tsp pepper, scraping up the browned bits. Cover and cook until the pasta is tender, 3–5 min."
+  - "Add the corn kernels, corn milk and remaining 1 tbsp butter and stir until the butter melts and glazes the pasta and the corn is warm, 1–2 min. Season to taste."
+  - "Divide among plates, top with the bacon and crumble the fried rosemary needles over. Eat right away."
+---

@@ -1,0 +1,27 @@
+---
+title: "Peppery Flank Steak Tagliata in the Oven"
+date: 2026-12-18
+source:
+  name: NYT Cooking (David Tanis)
+  url: https://cooking.nytimes.com/recipes/1014601-peppery-flank-steak-tagliata-in-the-oven
+image: photo.jpg
+image-alt: "Sliced flank steak over arugula with shaved pecorino"
+time: 30 min, plus 1 hr resting
+servings: "4 to 6"
+categories: [Beef]
+ingredients:
+  - { qty: "1", item: "flank steak", note: "about 2 lb" }
+  - { item: "salt", staple: true }
+  - { item: "black peppercorns", note: "a handful", match: [pepper, crushed pepper], staple: true }
+  - { qty: "1 small bunch", item: "rosemary", note: "a fistful of sprigs" }
+  - { qty: "6", item: "garlic cloves", note: "sliced" }
+  - { item: "extra-virgin olive oil", note: "about 4 tbsp plus more for drizzling" }
+  - { qty: "5 oz", item: "arugula" }
+  - { qty: "2 oz", item: "Pecorino pepato, Pecorino Romano or Parmesan", note: "for shaving", match: [cheese] }
+  - { qty: "1", item: "lemon", note: "cut in wedges" }
+steps:
+  - "Lay the steak on a baking sheet and salt both sides. Crush a handful of peppercorns very coarsely with the bottom of a pan (or a spice mill) and sprinkle 1 tbsp over both sides. Strip the rosemary leaves and sprinkle them and the garlic over both sides. Drizzle with 4 tbsp oil and massage it in. Leave at room temperature 1 hour (or refrigerate several hours, then bring to room temperature)."
+  - "Meanwhile, put a cast-iron skillet (or heavy roasting pan) big enough for the steak on the upper rack and heat the oven to 450°F. Let the pan heat at least 30 min."
+  - "Carefully put the steak in the pan and close the oven. After 5 min, flip (it should be well browned underneath) and cook just until juices appear on top, 3–4 min more for medium-rare. (Or broil about 2 inches from the heat.) Rest on a board 10 min."
+  - "Slice thinly on a diagonal against the grain. Arrange on a platter surrounded by arugula, shave the cheese over, drizzle with a little oil and add lemon wedges."
+---

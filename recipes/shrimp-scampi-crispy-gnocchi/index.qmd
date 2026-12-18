@@ -1,0 +1,30 @@
+---
+title: "One-Pan Shrimp Scampi With Crispy Gnocchi"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Melissa Clark)
+  url: https://cooking.nytimes.com/recipes/1023571-one-pan-shrimp-scampi-with-crispy-gnocchi
+image: photo.jpg
+image-alt: "Skillet of golden gnocchi with garlicky shrimp and parsley"
+time: 25 min
+servings: "3 to 4"
+categories: [Seafood, One-pot]
+ingredients:
+  - { qty: "3 tbsp", item: "extra-virgin olive oil", note: "plus more for serving" }
+  - { qty: "1 lb", item: "gnocchi", note: "fresh, frozen or shelf-stable" }
+  - { qty: "2 tbsp", item: "unsalted butter" }
+  - { qty: "4", item: "garlic cloves", note: "finely grated or minced" }
+  - { qty: "½ cup", item: "dry white wine", note: "or clam juice or broth" }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { qty: "⅛ tsp", item: "red-pepper flakes", note: "plus more for serving" }
+  - { qty: "1 lb", item: "large shrimp", note: "peeled (and deveined if you like)" }
+  - { qty: "1", item: "lemon" }
+  - { qty: "½ cup", item: "parsley", note: "chopped" }
+steps:
+  - "In a large, preferably nonstick skillet, heat 2 tbsp oil over medium-high. Add the gnocchi, breaking up any that stick together, and cook, tossing every 1–2 min, until golden and crispy all over, 10–12 min. Move to a bowl."
+  - "Add the remaining 1 tbsp oil and the butter to the skillet. Once melted, add the garlic and cook until fragrant, 30 seconds to 1 min. Add the wine, ½ tsp salt, ¼ tsp pepper and the red-pepper flakes. Simmer until the wine reduces by half, about 2 min."
+  - "Add the shrimp and cook until they just turn pink, 2–3 min."
+  - "Return the gnocchi with another ¼ tsp salt. Grate in the lemon zest and add the parsley, tossing well. If the pan looks dry, add water 1 tbsp at a time. Take off the heat."
+  - "Squeeze in juice from half the lemon and toss. Add salt to taste. Cut the other half into wedges."
+  - "Top with more olive oil and red-pepper flakes and serve with the lemon wedges."
+---

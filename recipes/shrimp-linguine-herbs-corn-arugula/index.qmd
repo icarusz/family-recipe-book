@@ -1,0 +1,31 @@
+---
+title: "Shrimp Linguine With Herbs, Corn and Arugula"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Colu Henry)
+  url: https://cooking.nytimes.com/recipes/1020354-shrimp-linguine-with-herbs-corn-and-arugula
+image: photo.jpg
+image-alt: "Linguine with shrimp, corn, arugula and fresh herbs"
+time: 30 min
+servings: "4 to 6"
+categories: [Pasta, Seafood]
+ingredients:
+  - { item: "kosher salt", staple: true }
+  - { qty: "12 oz", item: "linguine or spaghetti", match: [pasta] }
+  - { qty: "1 lb", item: "large shrimp", note: "peeled and deveined, tails off if you like" }
+  - { item: "black pepper", staple: true }
+  - { qty: "½ cup", item: "unsalted butter", note: "1 stick" }
+  - { qty: "2 cups", item: "fresh corn kernels", note: "from 2–3 ears", match: [corn] }
+  - { qty: "3", item: "garlic cloves", note: "thinly sliced" }
+  - { qty: "½ tsp", item: "red-pepper flakes" }
+  - { qty: "1 cup", item: "dry white wine" }
+  - { qty: "8 oz", item: "baby arugula", note: "or spinach or other tender greens" }
+  - { qty: "2 cups", item: "tender herbs", note: "basil and mint, loosely packed, roughly chopped", match: [herbs] }
+  - { item: "extra-virgin olive oil", note: "for drizzling (optional)" }
+steps:
+  - "Cook the pasta in a large pot of well-salted boiling water until just short of al dente. Save 1 cup pasta water and drain."
+  - "Meanwhile, season the shrimp well with salt and pepper. Melt half the butter in a deep 12-inch skillet over medium and cook the shrimp until just done, 1–2 min per side. Set aside."
+  - "Add the corn, season with salt and cook, stirring often, until browned in spots, 4–5 min. Add the garlic and red-pepper flakes and cook, stirring, 1 min."
+  - "Add the wine and simmer until reduced by about half, 3–4 min. Add the pasta and toss. Add the arugula by the handful, stirring until wilted, with splashes of pasta water as needed. Add the remaining butter and the shrimp and toss until the butter melts and everything is coated."
+  - "Toss in half the herbs and season. Serve from the skillet or a large bowl, topped with the remaining herbs and a drizzle of olive oil."
+---

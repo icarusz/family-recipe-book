@@ -1,0 +1,33 @@
+---
+title: "Seared Scallops With Glazed Brussels Sprouts"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Eric Kim)
+  url: https://cooking.nytimes.com/recipes/1022971-seared-scallops-with-glazed-brussels-sprouts
+image: photo.jpg
+image-alt: "Seared scallops and charred brussels sprouts in a sticky lime glaze"
+time: 25 min
+servings: 2
+categories: [Seafood]
+ingredients:
+  - { qty: "2 tbsp", item: "lime juice", note: "fresh" }
+  - { qty: "2 tbsp", item: "maple syrup" }
+  - { qty: "1 tsp", item: "Dijon mustard" }
+  - { qty: "½ tsp", item: "garlic powder" }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { qty: "4 slices", item: "bacon", note: "sliced crosswise into thin strips" }
+  - { qty: "1 tbsp", item: "olive oil" }
+  - { qty: "8 large", item: "sea scallops", note: "10–12 oz, dry-packed if you can" }
+  - { qty: "½ lb", item: "brussels sprouts", note: "trimmed and halved, big ones quartered" }
+  - { qty: "3 tbsp", item: "unsalted butter", note: "cold" }
+  - { qty: "1 tbsp", item: "chives", note: "chopped, for garnish (optional)" }
+  - { item: "crusty bread or steamed white rice", note: "for serving" }
+steps:
+  - "Stir together the lime juice, maple syrup, mustard, garlic powder and ½ tsp salt. Season with pepper."
+  - "Put the bacon and oil in a large cold skillet and cook over medium-high, stirring now and then, until very crispy, 3–4 min. Move the bacon to paper towels and pour off all but 2 tbsp fat into a heatproof jar. Return the pan to the heat."
+  - "Pat the scallops dry and salt all over. Sear flat side down without touching until golden, 2–3 min. Flip and cook until just lightly golden, 30 seconds to 1 min. Move to a plate."
+  - "Add the brussels sprouts cut side down (add more bacon fat if needed). Season and cook without touching until browned on one side, 2–3 min, then toss briefly. When they're charred and bright green, add them to the scallops."
+  - "In the empty pan, cook the lime mixture over medium-high, stirring, until it bubbles, reduces by more than half and a spoon leaves a trail, 2–5 min. It should look sticky like melted candy."
+  - "Take the pan off the heat, add the scallops and toss in the butter until it's melted into the glaze. Add the sprouts and bacon and toss gently. Top with chives."
+  - "Serve from the pan with crusty bread or rice."
+---
