@@ -1,0 +1,30 @@
+---
+title: "Whiskey-Glazed Salmon With Salt-Crusted Potatoes"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Genevieve Ko)
+  url: https://cooking.nytimes.com/recipes/1023027-whiskey-glazed-salmon-with-salt-crusted-potatoes
+image: photo.jpg
+image-alt: "Glazed salmon fillets with small salt-crusted gold potatoes"
+time: 20 min
+servings: 4
+categories: [Fish, Weeknight]
+ingredients:
+  - group: For the potatoes
+    items:
+      - { qty: "1½ lb", item: "baby gold potatoes", note: "scrubbed" }
+      - { qty: "2 tbsp", item: "coarse sea salt or kosher salt", staple: true }
+  - group: For the salmon
+    items:
+      - { qty: "2 tbsp", item: "granulated sugar" }
+      - { qty: "6 tbsp", item: "whiskey" }
+      - { qty: "2 tbsp", item: "Worcestershire sauce" }
+      - { qty: "4 (5-oz)", item: "salmon fillets" }
+      - { item: "salt and black pepper", staple: true, match: [season] }
+steps:
+  - "Cut any potatoes bigger than 1 inch into halves or quarters. Put them in a large saucepan with 4 cups water and the salt, bring to a boil over high and boil until a knife slides in easily, about 15 min."
+  - "About 5 min before the potatoes are done, bring the sugar, whiskey and Worcestershire to a boil in a large skillet over medium-high, stirring to dissolve. Season the salmon, add it skin side down, lower to medium-low and simmer until opaque halfway up, about 5 min."
+  - "Pour off all but about ¼ cup water from the potatoes. Return the pan to high heat and cook, shaking often, until the water is gone and the potatoes are crackly and coated in salt, about 5 min."
+  - "Flip the salmon and cook until just opaque through, about 5 min more (medium-rare for 1-inch fillets). Peel off the skin if you like. The glaze should be syrupy."
+  - "Serve the salmon and potatoes with the pan glaze drizzled over the fish."
+---
