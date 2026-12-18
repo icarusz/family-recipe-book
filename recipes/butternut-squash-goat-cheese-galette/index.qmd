@@ -1,0 +1,44 @@
+---
+title: "Butternut Squash and Goat Cheese Galette"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Yossy Arefi)
+  url: https://cooking.nytimes.com/recipes/1023861-butternut-squash-and-goat-cheese-galette
+image: photo.jpg
+image-alt: "Rustic galette filled with thin slices of butternut squash and red onion"
+time: 3 hr 30 min
+servings: "4 to 6"
+categories: [Vegetarian, Tart]
+ingredients:
+  - group: For the crust
+    items:
+      - { qty: "1⅓ cups", item: "all-purpose flour", note: "170 g, plus more for dusting" }
+      - { qty: "1 tsp", item: "granulated sugar" }
+      - { qty: "½ tsp", item: "fine salt" }
+      - { qty: "6 tbsp", item: "ice water" }
+      - { qty: "2 tsp", item: "apple cider vinegar" }
+      - { qty: "8 tbsp", item: "cold unsalted butter", note: "113 g, cut into tablespoons" }
+  - group: For the filling
+    items:
+      - { qty: "4 oz", item: "fresh goat cheese", note: "softened" }
+      - { qty: "1 tbsp", item: "fresh chives", note: "finely chopped" }
+      - { qty: "2 tsp", item: "fresh thyme leaves", note: "finely chopped" }
+      - { item: "salt and pepper", staple: true }
+      - { qty: "2 heaping cups", item: "butternut squash", note: "275 g, peeled and very thinly sliced, about ½ squash" }
+      - { qty: "1 cup", item: "red onion", note: "thinly sliced" }
+      - { qty: "1 tbsp", item: "olive oil", note: "plus more for drizzling" }
+      - { qty: "1 tsp", item: "smoked paprika" }
+      - { qty: "1", item: "egg", note: "beaten, for egg wash" }
+steps:
+  - "**Crust:** Stir the flour, sugar and salt in a large bowl. Add the vinegar to the ice water."
+  - "Toss the butter in the flour, then press each piece flat between your fingertips into thin shards (dime to quarter size), tossing as you go. Chill the bowl if the butter gets soft."
+  - "Sprinkle in about 4 tbsp of the vinegar water and stir gently into a shaggy dough, adding more a couple teaspoons at a time until a handful holds together when squeezed."
+  - "Shape into a disk, wrap tightly and chill at least 2 hours, ideally overnight."
+  - "**Galette:** Heat the oven to 375°F and line a baking sheet with parchment."
+  - "Mix the goat cheese, chives, 1 tsp of the thyme and a pinch of salt and pepper."
+  - "In another bowl, toss the squash, onion, olive oil, paprika, remaining thyme and a pinch of salt and pepper."
+  - "Roll the dough on a floured surface into a 12-inch round just under ¼ inch thick and move it to the baking sheet. Spread the goat cheese over it, leaving a 2-inch border."
+  - "Layer the squash and onion thinly on top. Fold the edges up over the filling, brush the crust with egg and sprinkle with salt and pepper. Chill a few minutes if the dough is soft."
+  - "Bake until the crust is golden and the squash is tender and charred at the edges, 35–45 min (tent with foil if the crust browns too fast). Rest 5 min on the pan, then drizzle with olive oil if you like."
+  - "Serve warm or at room temperature."
+---

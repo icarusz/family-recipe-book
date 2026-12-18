@@ -1,0 +1,30 @@
+---
+title: "Spicy Shrimp and Chickpea Salad"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Yasmin Fahr)
+  url: https://cooking.nytimes.com/recipes/1022161-spicy-shrimp-and-chickpea-salad
+image: photo.jpg
+image-alt: "Seared shrimp over a chickpea, chile and parsley salad"
+time: 15 min
+servings: "3 to 4"
+categories: [Seafood, Salad, Quick]
+ingredients:
+  - { qty: "1 medium", item: "lemon", note: "zested and juiced" }
+  - { qty: "1", item: "lime", note: "zested and halved" }
+  - { qty: "1 tsp", item: "Dijon mustard" }
+  - { qty: "5 tbsp", item: "olive oil" }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { qty: "2 (15-oz) cans", item: "chickpeas", note: "drained and rinsed" }
+  - { qty: "½ small", item: "red onion", note: "diced" }
+  - { qty: "1", item: "Fresno chile or jalapeño", note: "thin coins, or seeded and diced", match: [chile] }
+  - { qty: "1 packed cup", item: "parsley", note: "leaves and tender stems, roughly chopped" }
+  - { qty: "2 large", item: "garlic cloves", note: "grated or minced" }
+  - { qty: "½ tsp", item: "red-pepper flakes" }
+  - { qty: "1 lb", item: "shrimp", note: "peeled, deveined and patted dry" }
+steps:
+  - "In a large serving bowl, whisk the lemon zest and juice, lime zest, mustard and 3 tbsp oil; season. Toss in the chickpeas, onion, chile and most of the parsley. Season and set aside."
+  - "Heat the remaining 2 tbsp oil in a 12-inch skillet over medium-high. Cook the garlic and red-pepper flakes, stirring, until fragrant, about 30 seconds (pull the pan off the heat if the garlic is browning too fast)."
+  - "Add the shrimp, season and cook, flipping halfway, until pink with golden spots, 4–6 min. Off the heat, squeeze in the lime juice and scrape up the bits."
+  - "Spoon the shrimp over the salad and top with the remaining parsley."
+---

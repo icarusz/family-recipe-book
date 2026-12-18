@@ -1,0 +1,25 @@
+---
+title: "Lemony Cauliflower With Hazelnuts and Brown Butter"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Alison Roman)
+  url: https://cooking.nytimes.com/recipes/1019707-lemony-cauliflower-with-hazelnuts-and-brown-butter
+image: photo.jpg
+image-alt: "Crushed steamed cauliflower topped with brown-butter hazelnuts and chives"
+time: 20 min
+servings: 4
+categories: [Side, Vegetarian]
+ingredients:
+  - { qty: "1 small head", item: "cauliflower", note: "broken into large florets" }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { qty: "4 tbsp", item: "unsalted butter" }
+  - { qty: "¼ cup", item: "skin-on hazelnuts", note: "chopped" }
+  - { qty: "2 tbsp", item: "olive oil" }
+  - { qty: "1 + 2 tbsp", item: "lemon", note: "2 tbsp juice, plus 1 lemon halved for serving" }
+  - { qty: "¼ cup", item: "chives", note: "finely chopped" }
+  - { item: "flaky sea salt", staple: true }
+steps:
+  - "Steam the cauliflower in a covered steamer basket over boiling water, seasoned with salt and pepper, until completely tender, 8–10 min."
+  - "Meanwhile, cook the butter and hazelnuts in a small pot over medium, swirling, until the butter melts and starts to brown, 4–6 min. Stir so everything browns evenly, add the olive oil and cook until deep golden, 1–2 min more."
+  - "Gently crush the cauliflower into bite-size pieces with a masher or fork and pile it on a platter. Drizzle with 2 tbsp lemon juice, spoon the hazelnut butter over, and top with chives and flaky salt. Serve with lemon halves."
+---
