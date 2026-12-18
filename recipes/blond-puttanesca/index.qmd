@@ -1,0 +1,32 @@
+---
+title: "Blond Puttanesca (Linguine With Tuna, Arugula and Capers)"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Colu Henry)
+  url: https://cooking.nytimes.com/recipes/1019399-blond-puttanesca-linguine-with-tuna-arugula-and-capers
+image: photo.jpg
+image-alt: "Linguine with tuna, capers and wilted arugula"
+time: 30 min
+servings: 4
+categories: [Pasta, Seafood]
+ingredients:
+  - { item: "kosher salt", staple: true }
+  - { qty: "12 oz", item: "linguine" }
+  - { qty: "3 tbsp", item: "olive oil" }
+  - { qty: "3", item: "garlic cloves", note: "thinly sliced" }
+  - { qty: "½ tsp", item: "red-pepper flakes", note: "plus more for serving" }
+  - { qty: "10", item: "anchovies", note: "roughly chopped" }
+  - { qty: "3 tbsp", item: "capers", note: "rinsed well if salt-packed" }
+  - { qty: "5 oz", item: "baby arugula", note: "or pea shoots or kale" }
+  - { qty: "6 oz jar", item: "oil-packed Italian tuna", note: "drained and flaked", match: [tuna] }
+  - { qty: "¼ cup", item: "Italian parsley", note: "chopped, plus more for serving" }
+  - { item: "black pepper", staple: true }
+  - { item: "flaky salt", note: "for serving (optional)" }
+  - { item: "lemon wedges", note: "for serving (optional)" }
+steps:
+  - "Cook the linguine in a large pot of well-salted boiling water until just under al dente, about 7 min. Drain, saving 1½ cups pasta water."
+  - "Meanwhile, heat the oil in a large skillet over medium-low. Cook the garlic and red-pepper flakes until the garlic is pale golden, about 1 min. Add the anchovies and capers and cook until the anchovies melt and the capers start to brown, 1–2 min."
+  - "Turn the heat to medium. Add ½ cup pasta water and simmer until reduced by about half, 2–3 min. Add the arugula and another ½ cup pasta water and toss until wilted."
+  - "Raise the heat to medium-high, add the pasta and toss until coated. Add the tuna and toss until warmed through, about 1 min. Loosen with ¼ cup or more pasta water, then toss with the parsley, salt and pepper."
+  - "Serve with flaky salt, a squeeze of lemon, and more parsley and red-pepper flakes."
+---

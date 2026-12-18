@@ -1,0 +1,22 @@
+---
+title: "Cheddar-Roasted Broccoli"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Ali Slagle)
+  url: https://cooking.nytimes.com/recipes/1025124-cheddar-roasted-broccoli
+image: photo.jpg
+image-alt: "Roasted broccoli with crisp browned cheddar"
+time: 40 min
+servings: 4
+categories: [Side, Vegetarian]
+ingredients:
+  - { qty: "1½ lb", item: "broccoli", note: "1½- to 2-inch florets, stems sliced ¼ inch thick" }
+  - { qty: "3 tbsp", item: "extra-virgin olive oil" }
+  - { item: "salt and pepper", staple: true }
+  - { qty: "2", item: "garlic cloves", note: "finely chopped" }
+  - { qty: "¾ cup", item: "extra-sharp Cheddar", note: "coarsely grated, about 3 oz" }
+steps:
+  - "Heat the oven to 425°F with a rack at the bottom. On a parchment-lined sheet pan, toss the broccoli with the oil, salt and pepper. Spread cut sides down and roast on the bottom rack without flipping until browned and crisp-tender, 15–20 min."
+  - "Sprinkle with the garlic, toss, then spread in an even layer. Scatter the Cheddar over and roast until the cheese is melted and mostly golden brown, 6–9 min."
+  - "Let cool a few minutes so the cheese crisps, then use a spatula to move the broccoli and all the cheese to plates."
+---

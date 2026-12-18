@@ -1,0 +1,30 @@
+---
+title: "Mojo Chicken With Pineapple"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Ali Slagle)
+  url: https://cooking.nytimes.com/recipes/1020758-mojo-chicken-with-pineapple
+image: photo.jpg
+image-alt: "Broiled chicken thighs with charred pineapple and orange"
+time: 40 min
+servings: 4
+categories: [Chicken, Sheet pan]
+ingredients:
+  - { qty: "1½–2 lb", item: "boneless, skinless chicken thighs" }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { qty: "½", item: "pineapple", note: "cut into 1½-inch chunks (about 3 cups)" }
+  - { qty: "1", item: "orange", note: "zested, then quartered" }
+  - { qty: "¼ cup", item: "extra-virgin olive oil" }
+  - { qty: "4", item: "garlic cloves", note: "peeled" }
+  - { qty: "1", item: "jalapeño", note: "stemmed" }
+  - { item: "cilantro", note: "a few sprigs; leaves picked, stems finely chopped" }
+  - { qty: "2 large", item: "limes", note: "zested and juiced" }
+  - { qty: "1 tsp", item: "dried oregano" }
+  - { qty: "½ tsp", item: "ground cumin" }
+steps:
+  - "Pat the chicken dry, season all over with salt and pepper and set aside."
+  - "Heat the broiler with a rack 6 inches from the heat. On a foil-lined sheet pan, toss the pineapple and orange quarters with 1 tbsp oil, salt and pepper. Broil until charred in spots, 8–13 min."
+  - "Meanwhile, make the mojo: on a cutting board, coarsely chop the garlic and jalapeño. Add the cilantro stems, orange zest, lime zest, oregano and 1 tsp salt; chop and smash into a coarse paste. Move to a large bowl and stir in the lime juice, cumin and 2 tbsp oil."
+  - "Move the charred fruit to the bowl of mojo and put the chicken on the sheet pan. Coat with the remaining 1 tbsp oil and broil until cooked through and charred in spots, 15–20 min (no need to flip)."
+  - "Toss the chicken with the mojo, pineapple and orange. Rest 5 min (or up to 1 hour). Slice and serve with the sauce poured over and the fruit alongside, topped with cilantro leaves and a squeeze of the orange."
+---

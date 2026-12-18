@@ -1,0 +1,23 @@
+---
+title: "Asparagus With Brown Butter"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Jacques Pépin)
+  url: https://cooking.nytimes.com/recipes/11410-asparagus-with-brown-butter
+image: photo.jpg
+image-alt: "Asparagus on a platter with brown butter and parsley"
+time: 30 min
+servings: 6
+categories: [Side, Vegetarian]
+ingredients:
+  - { qty: "2 dozen", item: "large asparagus", note: "about 1½ lb, firm tight tips" }
+  - { qty: "½ cup", item: "water", staple: true }
+  - { qty: "6 tbsp", item: "unsalted butter" }
+  - { qty: "½ tsp", item: "salt", staple: true }
+  - { qty: "¾ tsp", item: "black pepper", note: "freshly ground", staple: true }
+  - { qty: "2 tbsp", item: "parsley", note: "finely chopped" }
+steps:
+  - "Peel the lower part of the asparagus stalks with a vegetable peeler."
+  - "Bring the water to a boil in a large nonreactive saucepan. Add the asparagus in one layer, cover and cook over high heat about 6 min, to the tenderness you like. Lift out (most of the water should be gone) onto a platter."
+  - "Meanwhile, heat the butter in a skillet until lightly browned and no longer foaming. Sprinkle the asparagus with salt and pepper, pour the hot butter over and garnish with parsley. Serve right away."
+---
