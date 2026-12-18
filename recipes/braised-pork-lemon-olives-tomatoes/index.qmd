@@ -8,7 +8,7 @@ image: photo.jpg
 image-alt: "Dutch oven of braised pork shoulder with tomatoes, green olives and lemon"
 time: 3 hr
 servings: 8
-categories: [Pork, Braise, Make-ahead]
+categories: [Pork, Braise]
 ingredients:
   - { qty: "3 lb", item: "boneless pork shoulder or butt", note: "2-inch chunks" }
   - { qty: "2½ tsp", item: "fine sea salt and black pepper", note: "plus more to taste", staple: true }
