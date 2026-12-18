@@ -1,0 +1,29 @@
+---
+title: "Cheesy Shrimp Tacos"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Christian Reynoso)
+  url: https://cooking.nytimes.com/recipes/1025223-cheesy-shrimp-tacos
+image: photo.jpg
+image-alt: "Crisp folded tortillas filled with melted cheese and shrimp"
+time: 40 min
+servings: 4
+categories: [Tacos, Seafood]
+ingredients:
+  - { qty: "2 tbsp", item: "unsalted butter" }
+  - { qty: "1", item: "poblano chile", note: "diced" }
+  - { qty: "½ medium", item: "yellow or white onion", note: "diced" }
+  - { item: "salt and pepper", staple: true }
+  - { qty: "2", item: "garlic cloves", note: "roughly chopped" }
+  - { qty: "2 tsp", item: "Worcestershire sauce" }
+  - { qty: "¾ lb", item: "shrimp", note: "peeled, deveined and chopped" }
+  - { item: "olive oil", note: "for crisping", staple: true }
+  - { qty: "8–10", item: "corn or flour tortillas", note: "5- to 6-inch" }
+  - { qty: "6 oz", item: "queso Oaxaca, queso Chihuahua or Monterey Jack", note: "grated", match: [cheese] }
+  - { item: "lime wedges, hot sauce and salsa", note: "for serving" }
+steps:
+  - "Melt the butter in a large skillet over medium-high. Cook the poblano and onion with a pinch of salt until softened, about 5 min. Stir in the garlic and Worcestershire; once fragrant, about 30 seconds, lower the heat to medium."
+  - "Add the shrimp, season with salt and pepper, and cook, stirring, until just cooked through, 2–3 min. Move to a plate and wipe out the skillet."
+  - "Add enough olive oil (about 1 tbsp) to lightly coat the skillet over medium. Lay in 2–3 tortillas, sprinkle with cheese and top with a spoonful of shrimp. Cook open-faced until the cheese melts and the bottom is golden, about 3 min, then fold in half."
+  - "Repeat with more oil and the remaining tortillas, cheese and filling. Serve right away with lime, hot sauce and salsa."
+---

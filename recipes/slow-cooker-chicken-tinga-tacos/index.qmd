@@ -1,0 +1,34 @@
+---
+title: "Slow-Cooker Chicken Tinga Tacos"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Sarah DiGregorio)
+  url: https://cooking.nytimes.com/recipes/1022515-slow-cooker-chicken-tinga-tacos
+image: photo.jpg
+image-alt: "Shredded chicken tinga tacos with crema and avocado"
+time: 6 hr 20 min
+servings: "4 to 6"
+categories: [Tacos, Chicken, Slow cooker]
+ingredients:
+  - { qty: "2 lb", item: "boneless, skinless chicken thighs" }
+  - { qty: "1 cup", item: "crushed tomatoes", note: "fire-roasted if you can, about 9 oz" }
+  - { qty: "5", item: "garlic cloves", note: "smashed and chopped" }
+  - { qty: "1–3", item: "chipotle chiles in adobo", note: "minced, plus 1 tbsp adobo sauce" }
+  - { qty: "1 tbsp", item: "tomato paste" }
+  - { qty: "1 tbsp", item: "vegetable oil" }
+  - { qty: "1", item: "bay leaf" }
+  - { qty: "1 tbsp", item: "dried oregano" }
+  - { qty: "½ tsp", item: "ground cumin" }
+  - { qty: "1", item: "white or red onion", note: "thinly sliced, divided" }
+  - { item: "coarse kosher salt", staple: true }
+  - { qty: "2 small ears", item: "corn", note: "kernels cut off (about 2 cups), or 10 oz frozen" }
+  - { qty: "½ tsp", item: "onion powder" }
+  - { qty: "½", item: "lime", note: "juiced (about 2 tsp), plus more to taste" }
+  - { qty: "8", item: "corn tortillas or tostadas" }
+  - { item: "Mexican crema or sour cream", note: "for serving", match: [crema] }
+  - { item: "avocado", note: "sliced, for serving" }
+steps:
+  - "In a 6- to 8-quart slow cooker, combine the chicken, crushed tomatoes, garlic, chipotles and adobo sauce, tomato paste, oil, bay leaf, oregano, cumin and half the onion (save the rest for serving). Stir and season with 2 tsp salt. Cook on low until the chicken is very tender, about 6 hours."
+  - "About 15 min before serving, turn it to high and stir in the corn, onion powder and lime juice. Cook until the corn is warm, about 10 min. Warm the tortillas if using."
+  - "Discard the bay leaf and shred the chicken with two forks. Add more salt or lime to taste. Serve on tortillas or tostadas with the reserved onion, crema and avocado."
+---

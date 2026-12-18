@@ -1,0 +1,31 @@
+---
+title: "Salt and Pepper Shrimp Rolls"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Kay Chun)
+  url: https://cooking.nytimes.com/recipes/1022293-salt-and-pepper-shrimp-rolls
+image: photo.jpg
+image-alt: "Fried shrimp in toasted buns with chiles and cilantro"
+time: 15 min
+servings: 4
+categories: [Sandwiches, Seafood]
+ingredients:
+  - { qty: "about 2½ cups", item: "vegetable oil", note: "for frying" }
+  - { qty: "½ cup", item: "mayonnaise" }
+  - { qty: "¼ tsp", item: "garlic", note: "grated" }
+  - { qty: "1 tsp", item: "ground black pepper" }
+  - { qty: "½ tsp", item: "kosher salt" }
+  - { qty: "4", item: "hot dog buns", note: "top-split if you can", match: [buns] }
+  - { qty: "1 lb", item: "jumbo shrimp", note: "16–20 count, peeled, deveined, tails off" }
+  - { qty: "¼ cup", item: "milk", note: "whole or 2 percent" }
+  - { qty: "1 cup", item: "cornstarch" }
+  - { qty: "2", item: "Fresno chiles", note: "thinly sliced" }
+  - { item: "cilantro sprigs", note: "for garnish" }
+  - { item: "lime wedges", note: "for serving" }
+steps:
+  - "In a 12-inch cast-iron or heavy skillet, heat 1 inch of oil over medium-high to 350°F."
+  - "Mix the mayonnaise and garlic. In another small bowl, combine the pepper and salt."
+  - "Heat a medium nonstick skillet over medium. Spread 1 tsp garlic mayo on the outside of each bun and toast until golden, about 1 min per side."
+  - "Season the shrimp with about 1 tsp of the pepper-salt, dip in the milk, then dredge in cornstarch, pressing to coat. Fry in two batches, turning halfway, until crispy and cooked through, about 2 min. Drain on paper towels and season with more pepper-salt."
+  - "Spread more garlic mayo inside the buns, fill with shrimp and top with chiles, cilantro and more pepper-salt. Serve with lime wedges."
+---

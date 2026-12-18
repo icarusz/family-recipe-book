@@ -1,0 +1,33 @@
+---
+title: "Eggplant Parmesan Pasta"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Kay Chun)
+  url: https://cooking.nytimes.com/recipes/1023096-eggplant-parmesan-pasta
+image: photo.jpg
+image-alt: "Bowls of rigatoni in eggplant tomato sauce with mozzarella and crumbs"
+time: 35 min
+servings: 4
+categories: [Pasta, Vegetarian]
+ingredients:
+  - { qty: "½ cup", item: "extra-virgin olive oil" }
+  - { qty: "¾ cup", item: "panko bread crumbs", match: [panko] }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { qty: "½ cup", item: "yellow onion", note: "finely chopped (1 small)" }
+  - { qty: "3", item: "garlic cloves", note: "minced" }
+  - { qty: "1½ lb", item: "eggplant", note: "peeled, ½-inch cubes (8 cups)" }
+  - { qty: "2 tbsp", item: "tomato paste" }
+  - { qty: "28-oz can", item: "whole tomatoes", note: "crushed by hand" }
+  - { qty: "1 sprig + ⅓ cup", item: "basil", note: "leaves coarsely chopped" }
+  - { qty: "¼ tsp", item: "dried oregano" }
+  - { qty: "1 lb", item: "short pasta", note: "mezze rigatoni, fusilli or shells" }
+  - { qty: "2 tbsp", item: "Parmigiano-Reggiano", note: "freshly grated", match: [Parmesan] }
+  - { qty: "8 oz", item: "fresh mozzarella", note: "thinly sliced, room temperature" }
+steps:
+  - "In a large, high-sided 12-inch skillet with a lid, heat 2 tbsp oil over medium. Add the panko, season, and stir constantly until golden and crispy, about 2 min. Move to a plate. Put a large pot of salted water on to boil."
+  - "Wipe out the skillet and heat 2 tbsp oil over medium. Cook the onion until softened, about 2 min; add the garlic for 30 seconds. Add the eggplant, drizzle with the remaining ¼ cup oil, season and cook, stirring, until softened, about 8 min. Stir in the tomato paste and cook until lightly caramelized on the bottom, about 2 min. Add the tomatoes, basil sprig, oregano and 1½ cups water and bring to a simmer over medium-high."
+  - "Cover, lower the heat to medium and cook, stirring and smashing some of the eggplant, until very tender and thickened, about 15 min. Discard the basil sprig."
+  - "Meanwhile, cook the pasta per the package until al dente. Save ½ cup pasta water and drain."
+  - "Add the pasta, pasta water and eggplant sauce to the pasta pot and cook over medium, stirring, until the sauce thickens and coats the pasta, 2–3 min. Stir in ¼ cup of the chopped basil."
+  - "Mix the Parmesan into the panko. Divide the pasta into bowls, top with mozzarella, then the cheesy crumbs and remaining basil."
+---

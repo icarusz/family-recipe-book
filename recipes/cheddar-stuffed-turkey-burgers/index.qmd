@@ -1,0 +1,30 @@
+---
+title: "Cheddar-Stuffed Turkey Burgers With Avocado"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Sarah Copeland)
+  url: https://cooking.nytimes.com/recipes/1019587-cheddar-stuffed-turkey-burger-with-avocado
+time: 25 min
+servings: 4
+categories: [Burgers, Turkey]
+ingredients:
+  - { qty: "1¼ lb", item: "lean ground turkey" }
+  - { qty: "1 tsp", item: "kosher salt" }
+  - { qty: "½ tsp", item: "black pepper" }
+  - { qty: "1 tsp", item: "dried parsley" }
+  - { qty: "1", item: "egg", note: "lightly beaten" }
+  - { qty: "1 tbsp", item: "milk" }
+  - { qty: "2 tbsp", item: "butter", note: "plus more for cooking" }
+  - { qty: "5 slices", item: "sharp Cheddar or horseradish Cheddar", note: "1 oz each", match: [cheese] }
+  - { qty: "4", item: "Hawaiian hamburger buns", match: [buns] }
+  - { qty: "1–2", item: "firm-ripe avocado", note: "thinly sliced" }
+  - { item: "mayonnaise, pickles, lettuce, tomato, mustard", note: "toppings, to taste", match: [toppings] }
+steps:
+  - "Mix the turkey, salt, pepper and parsley in a large bowl with a fork or your hands. Add the egg and milk and mix to combine."
+  - "With damp hands, pack into four round patties about ¾ inch thick (they'll be sticky; the egg holds them together). Set on a parchment-lined tray."
+  - "Cut the butter into thin slices and cut 1 slice of cheese into 4 squares about 1 inch across. Press a piece of butter and a cheese square into the center of each patty and fold the meat over to cover. Refrigerate 10 min."
+  - "Heat a griddle or cast-iron skillet over medium-high and coat lightly with butter. Cook the burgers until browned and 165°F inside (in the meat, not the cheese), about 4 min per side. In the last 2 min, top with the remaining cheese slices to melt."
+  - "Serve on the buns with avocado and your toppings."
+---
+
+No NYT photo was available for this one, so it shows the placeholder.

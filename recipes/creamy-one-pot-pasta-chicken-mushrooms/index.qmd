@@ -1,0 +1,29 @@
+---
+title: "Creamy One-Pot Pasta With Chicken and Mushrooms"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Mark Bittman)
+  url: https://cooking.nytimes.com/recipes/1012898-creamy-one-pot-pasta-with-chicken-and-mushrooms
+image: photo.jpg
+image-alt: "Skillet of short pasta with chicken and mushrooms"
+time: 45 min
+servings: 4
+categories: [Pasta, Chicken, One-pot]
+ingredients:
+  - { qty: "2 tbsp", item: "olive oil", note: "plus more as needed", staple: true }
+  - { qty: "1", item: "shallot or small onion", note: "chopped (optional)" }
+  - { qty: "1 tbsp", item: "garlic", note: "minced" }
+  - { qty: "2 cups", item: "crimini, shiitake or button mushrooms", note: "trimmed and sliced", match: [mushrooms] }
+  - { qty: "½ lb", item: "short pasta", note: "gemelli or penne, or long pasta broken up" }
+  - { item: "salt and black pepper", staple: true }
+  - { qty: "½ cup", item: "dry white wine", note: "or water" }
+  - { qty: "3–4 cups", item: "chicken or vegetable stock", match: [stock] }
+  - { qty: "2", item: "boneless chicken thighs", note: "diced" }
+  - { item: "fresh parsley", note: "chopped (optional)" }
+  - { item: "Parmesan", note: "grated (optional)" }
+steps:
+  - "Heat 2 tbsp oil in a large, deep skillet over medium. Add the shallot, garlic and mushrooms and cook, stirring now and then, until the mushrooms soften and start to brown, about 10 min."
+  - "Add the pasta and stir until glossy, 2–3 min. Season, add the wine and let it bubble away."
+  - "Add the stock ½ cup at a time, stirring after each addition and often in between. When it's nearly absorbed, add more. Keep it neither soupy nor dry over medium heat."
+  - "Start tasting 10 min after adding the pasta. When it's 3–4 min from done, stir in the chicken. Cook until the chicken is white inside and the pasta is tender. Adjust seasoning and top with parsley and Parmesan."
+---

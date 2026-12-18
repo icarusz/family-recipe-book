@@ -1,0 +1,23 @@
+---
+title: "Cauliflower Popcorn"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Ali Slagle)
+  url: https://cooking.nytimes.com/recipes/1022966-cauliflower-popcorn
+image: photo.jpg
+image-alt: "Small roasted cauliflower florets with toasted panko"
+time: 40 min
+servings: 4
+categories: [Side, Vegetarian, Snack]
+ingredients:
+  - { qty: "2 lb", item: "cauliflower", note: "cut into ½- to 1-inch pieces" }
+  - { qty: "⅓ cup + 1 tbsp", item: "extra-virgin olive oil", note: "or melted ghee" }
+  - { qty: "¼ cup", item: "nutritional yeast" }
+  - { qty: "¼ tsp", item: "red-pepper flakes", note: "or a pinch of cayenne" }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { qty: "½ cup", item: "panko bread crumbs", match: [panko] }
+steps:
+  - "Heat the oven to 450°F. On a sheet pan, toss the cauliflower with ⅓ cup oil, 1 tbsp nutritional yeast and the red-pepper flakes. Season generously with salt and pepper, spread out and roast until crisp-tender and browning at the edges, 20 min."
+  - "Meanwhile, stir together the panko, the remaining 3 tbsp nutritional yeast and 1 tbsp oil. Season with salt and pepper."
+  - "Stir the cauliflower, spread it out and sprinkle with the panko mixture. Roast until the panko is toasted, 10–12 min."
+---
