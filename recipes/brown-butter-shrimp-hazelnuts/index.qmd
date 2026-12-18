@@ -1,0 +1,27 @@
+---
+title: "Brown-Butter Shrimp With Hazelnuts"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Kay Chun)
+  url: https://cooking.nytimes.com/recipes/1023288-brown-butter-shrimp-with-hazelnuts
+image: photo.jpg
+image-alt: "Golden shrimp in brown butter topped with toasted hazelnuts and parsley"
+time: 15 min
+servings: 4
+categories: [Seafood, Quick]
+ingredients:
+  - { qty: "2 tbsp", item: "extra-virgin olive oil", match: [oil] }
+  - { qty: "⅓ cup", item: "blanched roasted hazelnuts", note: "chopped" }
+  - { item: "salt and black pepper", staple: true }
+  - { qty: "¼ cup", item: "unsalted butter" }
+  - { qty: "½ cup", item: "shallot", note: "finely chopped, 1 large" }
+  - { qty: "3", item: "garlic cloves", note: "minced" }
+  - { qty: "1½ lb", item: "large shrimp", note: "peeled and deveined, tails on" }
+  - { qty: "1 tbsp", item: "lemon juice" }
+  - { qty: "2 tbsp", item: "parsley", note: "chopped" }
+  - { item: "baguette or egg noodles", note: "for serving", match: [bread, noodles] }
+steps:
+  - "Heat the oil in a 12-inch skillet over medium. Toast the hazelnuts, stirring, until deep golden, about 2 min. Lift onto a paper towel and season with salt and pepper."
+  - "Add the butter and shallot to the skillet and cook until the shallot is golden and the butter browns, about 3 min. Stir in the garlic, then the shrimp. Season and cook until opaque and lightly golden, 4–5 min. Stir in the lemon juice and parsley."
+  - "Spoon the shrimp and pan sauce onto a platter, top with the hazelnuts and serve with bread or over egg noodles."
+---

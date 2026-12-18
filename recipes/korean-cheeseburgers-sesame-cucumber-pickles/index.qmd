@@ -1,0 +1,33 @@
+---
+title: "Korean Cheeseburgers With Sesame-Cucumber Pickles"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Kay Chun)
+  url: https://cooking.nytimes.com/recipes/1022116-korean-cheeseburgers-with-sesame-cucumber-pickles
+image: photo.jpg
+image-alt: "Double-stacked cheeseburger with lettuce, tomato and cucumber pickles"
+time: 25 min
+servings: 4
+categories: [Burgers, Beef, Korean]
+ingredients:
+  - { qty: "2 tsp", item: "distilled white vinegar" }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { qty: "2 tbsp + 1 tsp", item: "turbinado sugar", match: [sugar] }
+  - { qty: "2 large", item: "Persian cucumbers", note: "sliced ⅛ inch thick" }
+  - { qty: "¼ cup", item: "low-sodium soy sauce" }
+  - { qty: "2 tbsp", item: "scallions", note: "chopped" }
+  - { qty: "2 tsp", item: "garlic", note: "minced" }
+  - { qty: "½ cup", item: "mayonnaise" }
+  - { qty: "2½ tsp", item: "roasted sesame oil" }
+  - { qty: "1½ lb", item: "ground beef", note: "chuck or sirloin" }
+  - { qty: "4 slices", item: "American cheese" }
+  - { qty: "4", item: "hamburger buns" }
+  - { item: "butter lettuce, sliced onion and tomato", note: "for serving", staple: false, match: [lettuce] }
+steps:
+  - "Stir the vinegar, 1 tsp salt and 1 tsp sugar in a bowl until dissolved. Toss in the cucumbers and leave at room temperature."
+  - "Heat the broiler with a rack 6 inches from the heat. Mix the soy sauce, scallions, garlic, ½ tsp pepper and the remaining 2 tbsp sugar until dissolved. Stir 1 tbsp of this marinade into the mayonnaise with ½ tsp sesame oil and set aside."
+  - "Gently mix the beef with 3 tbsp of the marinade. Form 8 thin patties about 4½ inches wide on a rimmed baking sheet. Brush both sides with the rest of the marinade and broil until caramelized on top, about 4 min."
+  - "Lay cheese on 4 patties and stack the other 4 on top. Let the cheese melt, about 1 min."
+  - "Drain the cucumbers and stir in the remaining 2 tsp sesame oil."
+  - "Spread the buns with the sesame mayo and build: lettuce, onion, tomato, double patty, pickles. Serve extra pickles on the side."
+---
