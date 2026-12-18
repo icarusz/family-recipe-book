@@ -9,7 +9,7 @@ image: photo.jpg
 image-alt: "Shredded chicken tinga tacos with crema and avocado"
 time: 6 hr 20 min
 servings: "4 to 6"
-categories: [Tacos, Chicken, Slow cooker]
+categories: [Tacos, Chicken, Slow cooker, B tier]
 ingredients:
   - { qty: "2 lb", item: "boneless, skinless chicken thighs" }
   - { qty: "1 cup", item: "crushed tomatoes", note: "fire-roasted if you can, about 9 oz" }
