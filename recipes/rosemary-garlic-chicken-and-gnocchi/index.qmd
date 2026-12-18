@@ -1,0 +1,24 @@
+---
+title: "Rosemary-Garlic Roasted Chicken and Gnocchi"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Ali Slagle)
+  url: https://cooking.nytimes.com/recipes/1022960-rosemary-garlic-roasted-chicken-and-gnocchi
+image: photo.jpg
+image-alt: "Sheet pan of crisp chicken thighs over browned gnocchi"
+time: 45 min
+servings: "4 to 6"
+categories: [Chicken, Sheet pan]
+ingredients:
+  - { qty: "2½–3 lb", item: "bone-in, skin-on chicken thighs", note: "6–8 pieces" }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { qty: "¼ cup", item: "extra-virgin olive oil" }
+  - { qty: "6", item: "garlic cloves", note: "finely grated" }
+  - { qty: "1 tbsp", item: "fresh rosemary", note: "chopped, from 2 sprigs" }
+  - { qty: "2 packages", item: "shelf-stable potato gnocchi", note: "12–18 oz each" }
+  - { qty: "1", item: "lemon" }
+steps:
+  - "Heat the oven to 450°F. Pat the chicken dry, put it on a sheet pan and season all over with 1½ tsp salt and some pepper. Mix the oil, garlic and rosemary in a measuring cup and season well."
+  - "Add the oil mixture and gnocchi to the pan and toss with your hands, rubbing the garlic and rosemary into everything. Spread the gnocchi in an even layer with the chicken skin side up on top. Roast until the chicken is cooked through and golden brown, 35–40 min."
+  - "Move the chicken to plates and grate half the lemon's zest over it. Squeeze that half's juice (about 1½ tbsp) over the gnocchi and toss with the browned bits on the pan. Season to taste. Serve with the other half cut into wedges."
+---

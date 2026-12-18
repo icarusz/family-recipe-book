@@ -1,0 +1,30 @@
+---
+title: "Citrusy Roasted Salmon and Potatoes"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Naz Deravian)
+  url: https://cooking.nytimes.com/recipes/1023128-citrusy-roasted-salmon-and-potatoes
+image: photo.jpg
+image-alt: "Salmon fillet roasted on sliced potatoes with clementine rounds"
+time: 45 min
+servings: 4
+categories: [Seafood, One-pot]
+ingredients:
+  - { qty: "½ cup", item: "extra-virgin olive oil" }
+  - { qty: "⅓ cup", item: "clementine or mandarin juice", note: "fresh, plus 1 fruit sliced into ¼-inch rounds", match: [citrus slices, clementine, mandarin] }
+  - { qty: "¼ cup", item: "lime juice", note: "fresh" }
+  - { qty: "¼ cup", item: "cilantro", note: "leaves and tender stems, chopped" }
+  - { qty: "1", item: "shallot", note: "chopped" }
+  - { qty: "2 large", item: "garlic cloves", note: "finely grated" }
+  - { qty: "2 large", item: "Yukon Gold potatoes", note: "about 1 lb" }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { item: "red-pepper flakes", note: "to taste" }
+  - { qty: "1½ lb", item: "skin-on salmon fillet", note: "one center-cut piece if possible" }
+steps:
+  - "Heat the oven to 425°F with a rack in the center."
+  - "In a medium bowl, combine the oil, clementine juice, lime juice, cilantro, shallot and garlic for the citrus sauce."
+  - "Scrub the potatoes and slice into ¼-inch rounds. Fan them out, overlapping a little, to cover the bottom of a 12-inch cast-iron or other ovenproof skillet. Season well with salt (1–1½ tsp), pepper and a few red-pepper flakes. Stir the sauce and spoon half over the potatoes. Roast until the edges start to turn golden, 20 min."
+  - "Season the salmon well with salt (about 1½ tsp) and pepper and set it skin side down on the potatoes. Add a few more red-pepper flakes, spoon over the rest of the sauce and top with the citrus slices. Roast until the salmon is done to your liking, 10–20 min depending on thickness."
+---
+
+The NYT photo for this one is smaller than the others.

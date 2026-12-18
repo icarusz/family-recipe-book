@@ -1,0 +1,37 @@
+---
+title: "Pickle-Brined Fried Chicken Sandwich"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Alexa Weibel)
+  url: https://cooking.nytimes.com/recipes/1020385-pickle-brined-fried-chicken-sandwich
+image: photo.jpg
+image-alt: "Fried chicken sandwich with pickles and slaw on a brioche bun"
+time: 45 min, plus 1 hr brining
+servings: "4 sandwiches"
+categories: [Sandwiches, Chicken]
+ingredients:
+  - { qty: "4", item: "boneless, skinless chicken thighs", note: "about 4 oz each" }
+  - { qty: "24", item: "dill pickle coins", note: "about ¾ packed cup, plus ½ cup pickle brine", match: [pickles, pickle brine, brine] }
+  - { qty: "½ cup", item: "mayonnaise" }
+  - { qty: "4 tsp", item: "capers", note: "drained, chopped" }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { qty: "¾ cup", item: "buttermilk" }
+  - { qty: "1 cup", item: "all-purpose flour" }
+  - { qty: "¼ cup", item: "cornstarch" }
+  - { qty: "1 tbsp", item: "onion powder" }
+  - { qty: "4–6 cups", item: "canola or other neutral oil", note: "for frying", match: [oil] }
+  - { qty: "2 tbsp", item: "unsalted butter" }
+  - { qty: "4 soft", item: "buns", note: "like brioche, split" }
+  - { qty: "1⅓ cups", item: "green cabbage", note: "thinly sliced, about 4 oz" }
+  - { item: "red onion", note: "thinly sliced, for serving (optional)" }
+  - { item: "hot sauce", note: "for serving (optional)" }
+steps:
+  - "Put the chicken and ½ cup pickle brine in a zip-top bag and refrigerate at least 1 hour or up to 24 hours, turning now and then."
+  - "Make the pickle mayo: finely chop 8 pickle coins. Whisk the mayonnaise, capers and chopped pickles and season well. Refrigerate."
+  - "Pour the buttermilk into a wide shallow bowl. In another, whisk the flour, cornstarch, onion powder and 1 tbsp each salt and pepper."
+  - "In a Dutch oven or deep cast-iron skillet, heat 2 inches of oil over medium-high to 325°F, about 5 min."
+  - "One piece at a time, move the chicken from the brine to the buttermilk, then let the excess drip off and coat in the flour mixture, patting more on top so it's well covered. Repeat with the rest."
+  - "Fry in two batches, turning every 1–2 min, until the crust is deep golden and the chicken is cooked through (165°F at the thickest part), about 6 min. Drain on paper towels and season. Keep the oil near 325°F."
+  - "Melt 1 tbsp butter in a large skillet over medium and toast 2 buns, cut side down, about 2 min. Repeat."
+  - "Toss the cabbage with half the pickle mayo and season. Spread the rest on the bottom buns and top with the chicken, red onion, remaining pickles and slaw. Serve with hot sauce."
+---

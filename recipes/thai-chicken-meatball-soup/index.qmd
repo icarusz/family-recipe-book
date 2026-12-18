@@ -1,0 +1,32 @@
+---
+title: "Thai-Inspired Chicken Meatball Soup"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Ali Slagle)
+  url: https://cooking.nytimes.com/recipes/1020631-thai-inspired-chicken-meatball-soup
+image: photo.jpg
+image-alt: "Bowl of coconut broth with chicken meatballs, spinach and rice"
+time: 30 min
+servings: "4 to 6"
+categories: [Soup, Chicken]
+ingredients:
+  - { qty: "4-inch piece", item: "fresh ginger", note: "peeled" }
+  - { qty: "6", item: "garlic cloves", note: "peeled" }
+  - { qty: "1", item: "jalapeño" }
+  - { qty: "2 lb", item: "ground chicken" }
+  - { qty: "1 large bunch", item: "cilantro", note: "leaves and stems finely chopped, a few leaves saved" }
+  - { qty: "3 tbsp", item: "fish sauce" }
+  - { item: "kosher salt", staple: true }
+  - { qty: "2 tbsp", item: "vegetable or coconut oil", note: "plus more as needed", match: [oil] }
+  - { qty: "2 cups", item: "chicken broth" }
+  - { qty: "14-oz can", item: "full-fat coconut milk" }
+  - { qty: "½ tsp", item: "sugar", staple: true }
+  - { qty: "5 oz", item: "baby spinach" }
+  - { qty: "1 tbsp", item: "lime juice", note: "plus lime wedges for serving" }
+  - { item: "steamed white or brown rice", note: "for serving" }
+steps:
+  - "Grate the ginger, garlic and jalapeño on the small holes of a box grater or Microplane (or finely chop). Put half in a large bowl and set the rest aside. Add the chicken, chopped cilantro, 2 tbsp fish sauce and 1 tsp salt to the bowl and mix with your hands or a fork without overmixing."
+  - "Form 2-inch meatballs (about 2 oz each). Heat the oil in a large Dutch oven over medium-high and brown the meatballs in batches on two sides, 5–8 min. Move to a plate, adding oil as needed."
+  - "If the oil is burned, wipe out the pot and add a bit more. Lower the heat to medium, add the reserved ginger mixture and cook until fragrant, about 1 min. Add the broth, coconut milk, sugar and remaining 1 tbsp fish sauce and bring to a simmer. Return the meatballs and their juices and simmer until cooked through, 5–8 min."
+  - "Off the heat, stir in the spinach and lime juice. Serve over rice with the meatballs, broth, cilantro leaves and lime wedges."
+---
