@@ -1,0 +1,27 @@
+---
+title: "Creamy One-Pot Orzo With Corn and Bacon"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Samantha Seneviratne)
+  url: https://cooking.nytimes.com/recipes/1024482-creamy-one-pot-orzo-with-corn-and-bacon
+image: photo.jpg
+image-alt: "Creamy corn orzo with bacon, basil and a spoonful of ricotta"
+time: 40 min
+servings: 4
+categories: [Pasta, One-pot]
+ingredients:
+  - { qty: "4 large ears", item: "corn", note: "husked" }
+  - { qty: "6 oz", item: "bacon", note: "cut into pieces" }
+  - { qty: "12 oz", item: "orzo" }
+  - { qty: "2 cups", item: "chicken broth" }
+  - { item: "kosher salt", staple: true }
+  - { qty: "1 cup", item: "basil", note: "thinly sliced, plus more to serve" }
+  - { qty: "1–2 tbsp", item: "Calabrian chile paste", note: "or harissa, to taste" }
+  - { qty: "1 cup", item: "whole-milk ricotta", note: "for serving" }
+steps:
+  - "Halve each cob crosswise. Grate 6 halves on the large holes of a box grater into a shallow bowl, catching the kernels and juice. Cut the kernels off the other 2 halves with a knife and keep them separate."
+  - "Cook the bacon in a large, high-sided skillet over medium until crisp, about 6 min. Lift it out with a slotted spoon."
+  - "Cook the whole kernels in the fat until softened, about 2 min, then set them aside with the bacon. Wipe out the skillet."
+  - "Toast the orzo in the skillet for 1 min, stirring. Add the broth and 2 cups water, bring to a simmer and cook, stirring often, until al dente and mostly absorbed, about 8 min. Add a splash of water if needed."
+  - "Stir in the grated corn and juice, the whole kernels, bacon, basil and chile paste. Salt to taste and serve with ricotta and more basil."
+---

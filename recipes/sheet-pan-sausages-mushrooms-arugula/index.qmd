@@ -1,0 +1,28 @@
+---
+title: "Sheet-Pan Sausages and Mushrooms With Arugula and Croutons"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Ali Slagle)
+  url: https://cooking.nytimes.com/recipes/1021736-sheet-pan-sausages-and-mushrooms-with-arugula-and-croutons
+image: photo.jpg
+image-alt: "Roasted sausages and mushrooms with arugula and toasted bread on a sheet pan"
+time: 40 min
+servings: 4
+categories: [Sausage, Sheet pan]
+ingredients:
+  - { qty: "1 lb", item: "hot or sweet Italian sausages" }
+  - { qty: "1 lb", item: "mixed mushrooms", note: "shiitake, oyster, maitake or cremini, quartered" }
+  - { qty: "5 tbsp", item: "extra-virgin olive oil", note: "plus more as needed" }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { qty: "3 tbsp", item: "red wine vinegar", note: "plus more as needed" }
+  - { qty: "1", item: "garlic clove", note: "coarsely chopped" }
+  - { qty: "4 cups", item: "crusty bread", note: "torn into bite-size pieces, 6–8 oz" }
+  - { qty: "2 cups", item: "arugula" }
+  - { qty: "½ cup", item: "fresh parsley", note: "coarsely chopped" }
+  - { item: "Parmesan", note: "finely grated, for serving" }
+steps:
+  - "Heat the oven to 450°F. Score the sausages a few times on each side without cutting through. Toss them and the mushrooms on a sheet pan with 2 tbsp oil, salt and pepper. Roast, shaking once or twice, until browned and cooked through, 20–25 min."
+  - "Meanwhile, mix the remaining 3 tbsp oil with the vinegar and garlic. Season with salt and pepper."
+  - "Lift the sausages and mushrooms onto a plate, leaving the drippings. Toss the bread on the pan with 1 tsp dressing (more if it looks dry) and roast until lightly toasted, 5–10 min."
+  - "Add the mushrooms and arugula to the pan and toss with the rest of the dressing. Stir in the parsley and adjust with salt, pepper, oil and vinegar. Top with Parmesan and serve with the sausages."
+---

@@ -1,0 +1,28 @@
+---
+title: "Grilled Chicken Thighs and Corn With Lime-Basil Butter"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Clare de Boer)
+  url: https://cooking.nytimes.com/recipes/1025669-grilled-chicken-thighs-and-corn-with-lime-basil-butter
+image: photo.jpg
+image-alt: "Charred chicken thighs over grilled corn kernels with basil butter"
+time: 40 min
+servings: 4
+categories: [Chicken, Grill]
+ingredients:
+  - { qty: "2 lb", item: "boneless, skinless chicken thighs" }
+  - { qty: "3", item: "garlic cloves", note: "finely grated" }
+  - { qty: "1 tbsp", item: "olive oil" }
+  - { item: "kosher salt and black pepper", staple: true }
+  - { qty: "2", item: "limes", note: "zest and juice" }
+  - { qty: "4 tbsp", item: "unsalted butter", note: "room temperature" }
+  - { qty: "1 cup", item: "basil leaves" }
+  - { qty: "4 ears", item: "corn", note: "shucked" }
+  - { item: "flaky sea salt", note: "to finish", staple: true }
+steps:
+  - "Toss the chicken with the garlic, olive oil, 1¾ tsp salt and the juice of 1 lime. Marinate while the grill heats, or overnight in the fridge."
+  - "For the lime-basil butter, pulse the butter, lime zest, ¾ cup basil, ¼ tsp salt and 1 tsp pepper in a food processor until the basil is chopped in. Chill overnight or leave out if grilling now."
+  - "Light the grill to medium-high. Grill the corn, turning every 3 min or so, until cooked and lightly charred, 10–20 min. Cut the kernels off onto a platter and top with some basil butter."
+  - "Meanwhile, grill the chicken flat side down until it releases easily, 5–7 min. Rotate it for more color, then flip and grill 3–5 min. Keep turning every few minutes until the juices run clear in the thickest part."
+  - "Halve each thigh and lay it on the corn. Spoon on the rest of the basil butter and finish with the remaining basil, the other lime's juice, flaky salt and more pepper."
+---
