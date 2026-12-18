@@ -327,6 +327,18 @@ html.rb-dragging, html.rb-dragging * { cursor: grabbing !important; }
   input { flex: 1; min-width: 0; font: 16px var(--rb-mono); padding: 7px 8px; border: 0; border-radius: 2px; background: var(--rb-bg); color: var(--rb-fg); }
   .rb-tier-save & button { background: var(--rb-accent); border-color: var(--rb-accent); color: var(--rb-on-accent); }
 }
+.rb-tier-setup {
+  max-width: 560px; margin: 0 0 24px; padding: 16px; border: 1px solid var(--rb-line); border-radius: 2px;
+  display: flex; flex-direction: column; gap: 10px; font-size: .92rem;
+  h2 { font-family: var(--rb-display); font-weight: 800; font-size: 1.2rem; margin: 0; border: 0; padding: 0; }
+  p { margin: 0; color: var(--rb-muted); }
+  label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: .82rem; }
+  input { font: 16px var(--rb-mono); padding: 8px; border: 1px solid var(--rb-line); border-radius: 2px; background: var(--rb-bg); color: var(--rb-fg); }
+  div { display: flex; gap: 8px; }
+  button { font: 600 .85rem/1 var(--bs-body-font-family); padding: 10px 12px; border-radius: 2px; cursor: pointer; border: 1px solid var(--rb-line); background: none; color: var(--rb-fg); }
+  button[type=submit] { background: var(--rb-accent); border-color: var(--rb-accent); color: var(--rb-on-accent); }
+  .rb-tier-setup-msg { color: var(--rb-fg); min-height: 1.2em; }
+}
 @media (min-width: 768px) {
   .rb-tier:not(.rb-tier-none) { grid-template-columns: 96px 1fr; min-height: 128px; }
   .rb-tier:not(.rb-tier-none) .rb-tier-label { font-size: 2.4rem; small { font-size: .66rem; } }

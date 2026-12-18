@@ -1,6 +1,6 @@
 <script>
 // Tier list page: tag picker, board, drag and drop between tiers, and saving
-// the new tier tags back to the recipe files on GitHub (through save-worker/).
+// the new tier tags back to the recipe files on GitHub.
 // A recipe's tier is the "S tier" / "A tier" / "B tier" / "C tier" tag in its
 // categories. No tier tag means "Not yet tiered".
 (function () {
@@ -8,7 +8,6 @@
   var json = document.getElementById("rb-tier-json");
   if (!page || !json) return;
 
-  var REPO = "icarusz/family-recipe-book", BRANCH = "main";
   var TIERS = ["S", "A", "B", "C"];
   var TIER_RE = /^\s*["']?([SABC]) tier["']?\s*$/i;
   var recipes = JSON.parse(json.textContent);
@@ -247,7 +246,8 @@
     bar.hidden = !n && !note;
     if (busy) return;
     msg.textContent = n ? n + (n === 1 ? " change" : " changes") + " not saved yet" : note;
-    Array.prototype.forEach.call(bar.querySelectorAll("button"), function (b) { b.hidden = !n; });
+    Array.prototype.forEach.call(bar.querySelectorAll(".rb-tier-save > button"), function (b) { b.hidden = !n; });
+    saveBtn.hidden = !n || !canSave || !keyForm.hidden;
     if (!n) keyForm.hidden = true;
   }
   bar.querySelector(".rb-tier-undo").addEventListener("click", function () {
@@ -263,14 +263,100 @@
     else done(false);
   });
 
-  // Saving goes through a small helper (save-worker/ in the repo) that holds the
-  // GitHub key. It asks for the family code once; this browser remembers it.
-  // Viewing never needs the code. With no helper set up, only Copy is offered.
-  var SAVE_URL = (bar.getAttribute("data-save-url") || "").replace(/\/$/, "");
+  // ---- Saving
+  // The page saves straight to GitHub. The GitHub key is stored in the repo only
+  // locked (AES-GCM) with a key derived from the family code, in
+  // assets/tier-save-key.json. Typing the code once per device unlocks it in the
+  // browser. Viewing never needs the code. Set up or change it at #setup.
+  var REPO = "icarusz/family-recipe-book", BRANCH = "main";
+  var KEY_FILE = "assets/tier-save-key.json";
   var CODE_KEY = "rb-family-code";
+  var locked = null, token = null;
   function getCode() { try { return localStorage.getItem(CODE_KEY); } catch (e) { return null; } }
   function setCode(v) { try { if (v) localStorage.setItem(CODE_KEY, v); else localStorage.removeItem(CODE_KEY); } catch (e) {} }
+  var keyUrl = "./" + KEY_FILE;
 
+  saveBtn.hidden = true;
+  var canSave = false;
+  fetch(keyUrl, { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (k) { if (k && k.ct && window.crypto && crypto.subtle) { locked = k; canSave = true; saveBar(); } })
+    .catch(function () {});
+
+  // -- crypto helpers
+  function b64(bytes) { var s = ""; bytes = new Uint8Array(bytes); for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); }
+  function unb64(s) { var bin = atob(s), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+  function normCode(c) { return String(c || "").trim().toLowerCase().replace(/\s+/g, " "); }
+  function deriveKey(code, salt, iter) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(normCode(code)), "PBKDF2", false, ["deriveKey"])
+      .then(function (base) {
+        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: iter, hash: "SHA-256" },
+          base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+      });
+  }
+  function unlock(code) {
+    return deriveKey(code, unb64(locked.salt), locked.iter)
+      .then(function (key) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(locked.iv) }, key, unb64(locked.ct)); })
+      .then(function (pt) { return new TextDecoder().decode(pt); });
+  }
+  function lock(secret, code) {
+    var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 600000;
+    return deriveKey(code, salt, iter)
+      .then(function (key) { return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(secret)); })
+      .then(function (ct) { return { v: 1, iter: iter, salt: b64(salt), iv: b64(iv), ct: b64(ct) }; });
+  }
+
+  // -- GitHub
+  function api(tok, method, path, body) {
+    return fetch("https://api.github.com/repos/" + REPO + path, {
+      method: method,
+      headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+      body: body ? JSON.stringify(body) : undefined,
+      cache: "no-store"
+    }).then(function (res) {
+      if (!res.ok) { var err = new Error("GitHub said " + res.status); err.status = res.status; throw err; }
+      return res.json();
+    });
+  }
+  function decodeText(s) { return new TextDecoder().decode(unb64(s.replace(/\s/g, ""))); }
+  // Rewrite the flow-style "categories: [..]" line: drop any tier tag, add the new one.
+  function retier(text, tier) {
+    var re = /^categories:[ \t]*\[(.*)\][ \t]*$/m;
+    var m = re.exec(text);
+    var add = tier ? tier + " tier" : "";
+    if (!m) {
+      if (!tier) return text;
+      var end = text.indexOf("\n---", 3);
+      if (!/^---/.test(text) || end < 0) throw new Error("no front matter");
+      return text.slice(0, end) + "\ncategories: [" + add + "]" + text.slice(end);
+    }
+    var parts = m[1].split(",").map(function (s) { return s.trim(); }).filter(function (s) { return s && !TIER_RE.test(s); });
+    if (add) parts.push(add);
+    return text.replace(re, "categories: [" + parts.join(", ") + "]");
+  }
+  function pushMoves(tok, list) {
+    var head;
+    return api(tok, "GET", "/git/ref/heads/" + BRANCH)
+      .then(function (ref) { head = ref.object.sha; return api(tok, "GET", "/git/commits/" + head); })
+      .then(function (c) {
+        return Promise.all(list.map(function (ch) {
+          return api(tok, "GET", "/contents/" + ch.r.file + "?ref=" + head).then(function (f) {
+            return { path: ch.r.file, mode: "100644", type: "blob", content: retier(decodeText(f.content), ch.tier) };
+          });
+        })).then(function (tree) { return api(tok, "POST", "/git/trees", { base_tree: c.tree.sha, tree: tree }); });
+      })
+      .then(function (tree) {
+        var lines = list.map(function (ch) { return ch.r.short + " → " + (ch.tier ? ch.tier + " tier" : "not tiered"); });
+        return api(tok, "POST", "/git/commits", {
+          message: (list.length === 1 ? "Tier list: " + lines[0] : "Tier list: move " + list.length + " recipes") +
+            "\n\n" + lines.join("\n") + "\n\nSaved from the Tier list page.",
+          tree: tree.sha, parents: [head]
+        });
+      })
+      .then(function (c) { return api(tok, "PATCH", "/git/refs/heads/" + BRANCH, { sha: c.sha }); });
+  }
+
+  // -- family code prompt (inside the save bar)
   var keyForm = document.createElement("form");
   keyForm.className = "rb-tier-key"; keyForm.hidden = true;
   keyForm.innerHTML =
@@ -281,11 +367,10 @@
   var keyErr = keyForm.querySelector(".rb-tier-key-err");
   keyForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    var v = keyForm.querySelector("input").value.trim();
-    if (!v) return;
-    setCode(v);
+    var v = keyForm.querySelector("input").value;
+    if (!normCode(v)) return;
     keyForm.hidden = true;
-    commit(v);
+    commit(v, true);
   });
   function askCode(err) {
     keyErr.textContent = err || ""; keyErr.hidden = !err;
@@ -293,41 +378,43 @@
     var input = keyForm.querySelector("input");
     input.value = ""; input.focus();
   }
-  if (!SAVE_URL) saveBtn.remove();
-  else saveBtn.addEventListener("click", function () {
+  saveBtn.addEventListener("click", function () {
+    if (token) return commit(null);
     var code = getCode();
     if (!code) return askCode();
     commit(code);
   });
 
-  function commit(code) {
+  function commit(code, typed) {
     var list = changes();
     if (!list.length || busy) return;
     busy = true; saveBtn.disabled = true;
     msg.textContent = "Saving…";
-    fetch(SAVE_URL + "/save", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code: code, moves: list.map(function (c) { return { file: c.r.file, tier: c.tier }; }) })
-    })
-      .then(function (res) {
-        if (res.ok) {
-          list.forEach(function (ch) { saved[ch.r.file] = { tier: ch.tier, t: Date.now() }; });
-          write("rb-tier-saved", saved);
-          pending = {}; write("rb-tier-pending", pending);
-          note = "Saved. The live site catches up in about 2 minutes.";
-          setTimeout(function () { note = ""; saveBar(); }, 8000);
-        } else if (res.status === 403) {
+    var badCode = false;
+    (token ? Promise.resolve(token) : unlock(code).then(function (t) {
+      token = t; setCode(code); return t;
+    }, function () { badCode = true; throw new Error("code"); }))
+      .then(function (tok) { return pushMoves(tok, list); })
+      .then(function () {
+        list.forEach(function (ch) { saved[ch.r.file] = { tier: ch.tier, t: Date.now() }; });
+        write("rb-tier-saved", saved);
+        pending = {}; write("rb-tier-pending", pending);
+        note = "Saved. The live site catches up in about 2 minutes.";
+        setTimeout(function () { note = ""; saveBar(); }, 8000);
+      })
+      .catch(function (err) {
+        note = "";
+        if (badCode) {
           setCode(null);
-          note = "";
-          askCode("That code didn't work. Try again.");
-        } else if (res.status === 409) {
+          setTimeout(function () { askCode(typed ? "That code didn't work. Try again." : "The family code changed. Type the new one."); }, 0);
+        } else if (err.status === 401) {
+          token = null;
+          note = "The saving key has expired. Ask Andrew to renew it.";
+        } else if (err.status === 409 || err.status === 422) {
           note = "Someone else saved at the same moment. Tap Save again.";
         } else {
-          note = "Couldn't save (error " + res.status + "). Your changes are kept; try again.";
+          note = "Couldn't save (" + err.message + "). Your changes are kept; try again.";
         }
-      }, function () {
-        note = "Couldn't reach the save helper. Your changes are kept; try again.";
       })
       .then(function () {
         busy = false; saveBtn.disabled = false;
@@ -336,8 +423,65 @@
       });
   }
 
-  fromHash();
-  update();
-  window.addEventListener("hashchange", function () { fromHash(); update(); });
+  // ---- One-time setup: tier-list.html#setup
+  // Paste a fine-grained GitHub key (this repo only, Contents: read and write)
+  // and pick the family code. The page locks the key with the code and commits
+  // the locked copy to assets/tier-save-key.json. The plain key never leaves
+  // this browser except to talk to GitHub.
+  function showSetup() {
+    if (page.querySelector(".rb-tier-setup")) return;
+    var f = document.createElement("form");
+    f.className = "rb-tier-setup";
+    f.innerHTML =
+      '<h2>Set up saving</h2>' +
+      '<p>1. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Make a fine-grained GitHub token ↗</a>: ' +
+      'repository access <b>Only select repositories → family-recipe-book</b>, permission <b>Contents: Read and write</b>, the longest expiration offered.</p>' +
+      '<p>2. Pick a family code. Three or four words is safest; it\'s not case sensitive.</p>' +
+      '<label>GitHub token<input name="tok" type="password" autocomplete="off" placeholder="github_pat_…"></label>' +
+      '<label>Family code<input name="code" type="text" autocomplete="off" autocapitalize="none"></label>' +
+      '<div><button type="submit">Lock and save</button><button type="button" class="rb-tier-setup-close">Close</button></div>' +
+      '<p class="rb-tier-setup-msg" role="status"></p>';
+    page.querySelector(".rb-index-head").after(f);
+    var out = f.querySelector(".rb-tier-setup-msg");
+    f.querySelector(".rb-tier-setup-close").addEventListener("click", function () {
+      f.remove(); history.replaceState(null, "", location.pathname + location.search);
+    });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var tok = f.tok.value.trim(), code = f.code.value;
+      if (!tok || normCode(code).length < 4) { out.textContent = "Paste the token and pick a code of at least 4 characters."; return; }
+      out.textContent = "Checking the token…";
+      var current = null;
+      api(tok, "GET", "/contents/" + KEY_FILE + "?ref=" + BRANCH).then(function (f) { current = f.sha; }, function (err) {
+        if (err.status !== 404) throw err;
+      })
+        .then(function () { out.textContent = "Locking…"; return lock(tok, code); })
+        .then(function (k) {
+          var body = { message: "Tier list: update the locked saving key", branch: BRANCH,
+            content: btoa(JSON.stringify(k, null, 2) + "\n") };
+          if (current) body.sha = current;
+          return api(tok, "PUT", "/contents/" + KEY_FILE, body);
+        })
+        .then(function () {
+          setCode(code); token = tok;
+          out.textContent = "Done. Saving works on this device now, and everywhere else in about 2 minutes once the site rebuilds.";
+          f.tok.value = "";
+          canSave = true; saveBar();
+        })
+        .catch(function (err) {
+          out.textContent = err.status === 401 || err.status === 403 || err.status === 404
+            ? "GitHub didn't accept that token for this repository. Check its repository access and Contents permission."
+            : "Couldn't set up saving (" + err.message + ").";
+        });
+    });
+  }
+
+  function route() {
+    if (location.hash === "#setup") { showSetup(); return; }
+    fromHash(); update();
+  }
+  route();
+  if (location.hash === "#setup") update();
+  window.addEventListener("hashchange", route);
 })();
 </script>

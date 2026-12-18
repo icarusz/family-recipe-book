@@ -30,7 +30,7 @@ include-after-body: assets/tier-list-js.html
   <section class="rb-tier" data-tier="C"><h2 class="rb-tier-label">C<small>Am I deserving of being here?!?</small></h2><div class="rb-tier-items"></div></section>
   <section class="rb-tier rb-tier-none" data-tier=""><h2 class="rb-tier-label">Not yet tiered</h2><div class="rb-tier-items"></div></section>
 </div>
-<div class="rb-tier-save" data-save-url="" hidden>
+<div class="rb-tier-save" hidden>
   <span class="rb-tier-save-msg"></span>
   <button type="button" class="rb-tier-undo">Undo all</button>
   <button type="button" class="rb-tier-copy">Copy</button>

@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - assets/tier-save-key.json
 
 website:
   title: "Family Recipes"

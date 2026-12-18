@@ -14,7 +14,6 @@ filters/recipe.lua       turns recipe front matter into the page layout
 theme/prep-list*.scss    "Prep List" design (light + dark)
 tier-list.qmd            Tier list page (drag recipes between S/A/B/C)
 assets/                  listing templates, recipe page + tier list JS, placeholder image
-save-worker/             Cloudflare Worker that saves tier moves to GitHub
 ```
 
 Preview locally with `quarto preview`.
@@ -121,11 +120,15 @@ tiered". A recipe's tier is the `S tier`/`A tier`/`B tier`/`C tier` tag in its
 picked tag ("All" shows everything). Cards show the photo and `short-title`.
 
 Anyone can drag cards between tiers (touch: press and hold, then drag). Moves are
-kept in the browser until saved. **Save** posts them to the Cloudflare Worker in
-`save-worker/`, which checks the shared family code and commits the new tier tags
-to `main` (one commit per save; the site republishes). The worker's URL goes in
-`data-save-url` in `tier-list.qmd`; while it's empty only **Copy** is offered.
-Setup and secrets: `save-worker/README.md`. Never commit the code or a token.
+kept in the browser until saved. **Save** asks for the shared family code once per
+device and commits the new tier tags straight to `main` through the GitHub API
+(one commit per save; the site republishes). Viewing never needs the code.
+
+The GitHub key lives in `assets/tier-save-key.json` only *locked* with the family
+code (PBKDF2 + AES-GCM). Set it up or change the code/key at
+`tier-list.html#setup`: paste a fine-grained token (this repo only, Contents:
+read and write) and the code, and the page commits the locked copy itself. While
+that file is `{}`, only **Copy** is offered. Never commit a plain token or the code.
 
 ## Design ("Prep List")
 
