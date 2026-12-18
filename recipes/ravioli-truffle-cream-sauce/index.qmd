@@ -1,0 +1,24 @@
+---
+title: "Ravioli in Truffle Cream Sauce"
+date: 2026-12-18
+source:
+  name: Food52
+  url: https://food52.com/recipes/15506-ravioli-in-truffle-cream-sauce
+image: photo.jpg
+image-alt: "Ravioli in a creamy truffle sauce"
+time: 15 min
+servings: 2
+categories: [Pasta, Vegetarian, Quick]
+ingredients:
+  - { qty: "8 oz", item: "fresh ravioli" }
+  - { qty: "2 tbsp", item: "butter" }
+  - { qty: "½ cup", item: "heavy cream" }
+  - { qty: "1 tbsp", item: "salsa tartufata", note: "truffle paste" }
+  - { qty: "¼ cup", item: "Parmesan", note: "freshly grated" }
+  - { item: "salt and pepper", staple: true }
+steps:
+  - "Cook the ravioli per the package. Meanwhile, melt the butter in a pan over medium-low."
+  - "Add the cream, then the salsa tartufata. Bring to a boil, then lower the heat and simmer 5 min."
+  - "Stir in the Parmesan."
+  - "Add the cooked ravioli with 1–2 tbsp of the cooking water and simmer about 1 min more. Season with salt and pepper and serve right away."
+---
