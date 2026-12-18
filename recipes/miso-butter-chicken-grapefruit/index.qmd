@@ -1,0 +1,27 @@
+---
+title: "Miso-Butter Chicken With Grapefruit"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Ali Slagle)
+  url: https://cooking.nytimes.com/recipes/1025782-miso-butter-chicken-with-grapefruit
+image: photo.jpg
+image-alt: "Charred miso-glazed chicken thighs over arugula with grapefruit pieces"
+time: 40 min
+servings: 4
+categories: [Chicken, Weeknight]
+ingredients:
+  - { qty: "1", item: "grapefruit" }
+  - { qty: "3 tbsp", item: "unsalted butter", note: "melted" }
+  - { qty: "3 tbsp", item: "white miso" }
+  - { qty: "2 tbsp", item: "mirin" }
+  - { qty: "1½–2 lb", item: "boneless, skinless chicken thighs" }
+  - { item: "salt", staple: true }
+  - { qty: "4–5 oz", item: "baby arugula", note: "or mix in radicchio or dandelion greens" }
+steps:
+  - "Heat the oven to 425°F with a rack in the upper third. Grate about 1 tbsp grapefruit zest into the melted butter, then whisk in the miso and mirin until smooth."
+  - "Pat the chicken dry, put it in a 9-by-13-inch broiler-safe dish and salt lightly. Rub the miso butter all over and spread it out in one layer."
+  - "Roast on the upper rack until cooked through and charred in spots, 20–25 min. Move it down if the tops burn; broil 1–2 min if it needs more color."
+  - "Meanwhile, cut the peel and pith off the grapefruit (keep the peels) and cut the fruit into bite-size pieces, removing seeds."
+  - "Rest the chicken on a board. Squeeze the juice from the peels into the dish, scrape up the browned bits and stir in the grapefruit."
+  - "Slice the chicken. Lay the arugula on a platter, salt it, drizzle with some of the pan juices and grapefruit, then top with the chicken and the rest of the sauce."
+---

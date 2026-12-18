@@ -1,0 +1,30 @@
+---
+title: "Chicken and Mushroom Bulgogi Lettuce Wraps"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Kay Chun)
+  url: https://cooking.nytimes.com/recipes/1021229-chicken-and-mushroom-bulgogi-lettuce-wraps
+image: photo.jpg
+image-alt: "Grilled bulgogi chicken, onions and mushrooms with lettuce leaves"
+time: 40 min
+servings: 4
+categories: [Chicken, Korean]
+ingredients:
+  - { qty: "½ cup", item: "low-sodium soy sauce" }
+  - { qty: "½ cup", item: "scallions", note: "chopped, about 5" }
+  - { qty: "2 tbsp", item: "garlic", note: "minced" }
+  - { qty: "2-inch", item: "fresh ginger", note: "peeled and minced" }
+  - { qty: "2 tsp", item: "turbinado sugar", match: [sugar] }
+  - { qty: "½ tsp", item: "black pepper" }
+  - { qty: "3 tbsp", item: "safflower or canola oil", note: "plus more for the pan" }
+  - { qty: "1½ lb", item: "boneless, skinless chicken thighs", note: "cut into 1-inch slices" }
+  - { qty: "2 large", item: "yellow onions", note: "cut into 1-inch wedges" }
+  - { qty: "8 oz", item: "white button mushrooms", note: "halved, or quartered if large" }
+  - { item: "lettuce leaves", note: "green leaf, butter or romaine" }
+  - { item: "short-grain rice, kimchi, gochujang or toasted sesame oil", note: "any mix, for serving", match: [rice, kimchi] }
+steps:
+  - "Mix the soy sauce, scallions, garlic, ginger, sugar, pepper and 2 tbsp oil in a large bowl. Toss in the chicken and onions and let sit 15 min."
+  - "Heat a cast-iron griddle or grill pan over medium-high and grease it lightly. Toss the mushrooms with the last 1 tbsp oil."
+  - "Grill half the chicken, onions and mushrooms in one layer, turning every few minutes, until the chicken is caramelized and cooked through, 8–10 min. Repeat with the rest."
+  - "Serve with lettuce for wrapping, plus rice, kimchi, gochujang and sesame oil as you like."
+---

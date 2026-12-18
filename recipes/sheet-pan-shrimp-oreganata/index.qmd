@@ -1,0 +1,31 @@
+---
+title: "Sheet-Pan Shrimp Oreganata"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Anna Francese Gass)
+  url: https://cooking.nytimes.com/recipes/1026958-sheet-pan-shrimp-oreganata
+image: photo.jpg
+image-alt: "Shrimp under toasted oregano bread crumbs on a sheet pan with lemon"
+time: 20 min
+servings: "4 to 6"
+categories: [Seafood, Sheet pan]
+ingredients:
+  - { qty: "¼ cup", item: "unsalted butter" }
+  - { qty: "1½ lb", item: "large tail-on shrimp", note: "about 24, peeled and deveined" }
+  - { qty: "¼ cup + 2 tbsp", item: "extra-virgin olive oil", note: "divided" }
+  - { item: "kosher salt and pepper", staple: true }
+  - { qty: "1", item: "lemon" }
+  - { qty: "¾ cup", item: "dried bread crumbs" }
+  - { qty: "¼ cup", item: "flat-leaf parsley", note: "finely chopped" }
+  - { qty: "2", item: "garlic cloves", note: "minced" }
+  - { qty: "1 tbsp", item: "dried oregano" }
+  - { qty: "⅓ cup", item: "white wine" }
+steps:
+  - "Heat the oven to 450°F with a rack in the middle. Cut the butter into small pieces and scatter them on a 9-by-13-inch sheet pan."
+  - "Toss the shrimp with ¼ cup oil, 1 tsp salt and ½ tsp pepper. Zest the lemon over it, quarter the lemon and squeeze in about 2 tbsp juice. Keep the leftover lemon."
+  - "In another bowl, fork together the bread crumbs, parsley, garlic, oregano, 1¼ tsp salt, 1¼ tsp pepper and the remaining 2 tbsp oil."
+  - "Put the pan in the oven just until the butter melts, about 2 min. Set it on a flat surface and swirl in the wine."
+  - "Spread the shrimp on the pan, pour over any marinade and sprinkle the crumbs generously over everything."
+  - "Bake on the middle rack until the shrimp are pink, about 6 min, then broil 2 min to brown the crumbs. Squeeze the remaining lemon over the top."
+  - "Serve hot with the pan juices and crumbs spooned over."
+---

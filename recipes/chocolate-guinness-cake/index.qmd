@@ -1,0 +1,37 @@
+---
+title: "Chocolate Guinness Cake"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Nigella Lawson)
+  url: https://cooking.nytimes.com/recipes/1875-chocolate-guinness-cake
+image: photo.jpg
+image-alt: "Dark chocolate cake with a white cream cheese topping like the head on a pint"
+time: 1 hr 15 min
+servings: "One 9-inch cake (12 slices)"
+categories: [Dessert, Cake]
+ingredients:
+  - group: For the cake
+    items:
+      - { item: "butter", note: "for the pan", staple: true }
+      - { qty: "1 cup", item: "Guinness stout" }
+      - { qty: "10 tbsp", item: "unsalted butter" }
+      - { qty: "¾ cup", item: "unsweetened cocoa" }
+      - { qty: "2 cups", item: "superfine sugar", match: [sugar] }
+      - { qty: "¾ cup", item: "sour cream" }
+      - { qty: "2 large", item: "eggs" }
+      - { qty: "1 tbsp", item: "vanilla extract" }
+      - { qty: "2 cups", item: "all-purpose flour" }
+      - { qty: "2½ tsp", item: "baking soda" }
+  - group: For the topping
+    items:
+      - { qty: "1¼ cups", item: "confectioners' sugar" }
+      - { qty: "8 oz", item: "cream cheese", note: "room temperature" }
+      - { qty: "½ cup", item: "heavy cream" }
+steps:
+  - "Heat the oven to 350°F. Butter a 9-inch springform pan and line it with parchment."
+  - "In a large saucepan over medium-low, warm the Guinness and butter until the butter melts. Off the heat, whisk in the cocoa and superfine sugar."
+  - "Mix the sour cream, eggs and vanilla in a small bowl, then whisk into the pan. Add the flour and baking soda and whisk until smooth."
+  - "Pour into the pan and bake until risen and firm, 45 min to 1 hour. Cool completely in the pan on a rack."
+  - "For the topping, break up the confectioners' sugar in a food processor (or by hand), blend in the cream cheese until smooth, then the heavy cream until spreadable."
+  - "Unmold the cake and frost the top only, so it looks like a pint of Guinness."
+---
