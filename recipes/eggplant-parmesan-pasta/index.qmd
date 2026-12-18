@@ -1,5 +1,6 @@
 ---
 title: "Eggplant Parmesan Pasta"
+short-title: "Eggplant Parm Pasta"
 date: 2026-12-18
 source:
   name: NYT Cooking (Kay Chun)

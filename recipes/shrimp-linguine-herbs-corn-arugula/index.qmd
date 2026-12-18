@@ -1,5 +1,6 @@
 ---
 title: "Shrimp Linguine With Herbs, Corn and Arugula"
+short-title: "Shrimp Linguine"
 date: 2026-12-18
 source:
   name: NYT Cooking (Colu Henry)

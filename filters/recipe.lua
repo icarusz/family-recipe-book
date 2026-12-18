@@ -441,11 +441,22 @@ function Pandoc(doc)
   add("</div>")
 
   local blocks = { pandoc.RawBlock("html", table.concat(h, "\n")) }
-  if #doc.blocks > 0 then
+  -- Quarto adds its own hidden divs (navbar and page metadata: ids "quarto-..." or a UUID)
+  -- to the body. Keep them out of Notes so a recipe without notes has no Notes box.
+  local notes, quarto_divs = {}, {}
+  for _, b in ipairs(doc.blocks) do
+    if b.t == "Div" and (b.identifier:match("^quarto%-") or b.identifier:match("^%x+%-%x+%-%x+%-%x+%-%x+$")) then
+      quarto_divs[#quarto_divs + 1] = b
+    else
+      notes[#notes + 1] = b
+    end
+  end
+  if #notes > 0 then
     blocks[#blocks + 1] = pandoc.RawBlock("html", '<section class="rb-sec rb-sec-notes" aria-label="Notes"><h2>Notes</h2><div class="rb-notes">')
-    for _, b in ipairs(doc.blocks) do blocks[#blocks + 1] = b end
+    for _, b in ipairs(notes) do blocks[#blocks + 1] = b end
     blocks[#blocks + 1] = pandoc.RawBlock("html", "</div></section>")
   end
+  for _, b in ipairs(quarto_divs) do blocks[#blocks + 1] = b end
   blocks[#blocks + 1] = pandoc.RawBlock("html", "</div></article>") -- closes the recipe panel
 
   doc.blocks = blocks

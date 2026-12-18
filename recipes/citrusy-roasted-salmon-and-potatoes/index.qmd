@@ -1,5 +1,6 @@
 ---
 title: "Citrusy Roasted Salmon and Potatoes"
+short-title: "Citrus Salmon & Potatoes"
 date: 2026-12-18
 source:
   name: NYT Cooking (Naz Deravian)

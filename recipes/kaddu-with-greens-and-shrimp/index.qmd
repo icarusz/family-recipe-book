@@ -1,5 +1,6 @@
 ---
 title: "Kaddu With Greens and Shrimp"
+short-title: "Kaddu with Shrimp"
 date: 2026-12-16
 source:
   name: NYT Cooking (Zainab Shah)

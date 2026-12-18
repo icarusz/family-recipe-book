@@ -1,5 +1,6 @@
 ---
 title: "Cheddar-Stuffed Turkey Burgers With Avocado"
+short-title: "Turkey Burgers"
 date: 2026-12-18
 source:
   name: NYT Cooking (Sarah Copeland)

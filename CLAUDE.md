@@ -12,7 +12,9 @@ recipes/_metadata.yml    applies the recipe filter + layout to every recipe
 recipes/<slug>/index.qmd one folder per recipe; put its photo in the same folder
 filters/recipe.lua       turns recipe front matter into the page layout
 theme/prep-list*.scss    "Prep List" design (light + dark)
-assets/                  listing card template, recipe page JS, placeholder image
+tier-list.qmd            Tier list page (drag recipes between S/A/B/C)
+assets/                  listing templates, recipe page + tier list JS, placeholder image
+save-worker/             Cloudflare Worker that saves tier moves to GitHub
 ```
 
 Preview locally with `quarto preview`.
@@ -30,6 +32,7 @@ Preview locally with `quarto preview`.
 ```yaml
 ---
 title: "Lemony White Bean and Kale Soup"
+short-title: "White Bean Soup"   # short name for the Tier list cards
 date: 2026-12-10            # date added to the book
 source:
   name: NYT Cooking         # shown as the link text
@@ -39,7 +42,7 @@ image: photo.jpg
 image-alt: "Bowl of white bean soup with kale"   # optional
 time: 45 min
 servings: 4                 # a number becomes "Serves 4"; text is shown as is
-categories: [Soup, Vegetarian]
+categories: [Soup, Vegetarian]   # add "S tier" / "A tier" / "B tier" / "C tier" to rank it
 ingredients:                # flat list, or groups (see below)
   - { qty: "3 tbsp", item: "olive oil", staple: true }
   - { qty: "1", item: "yellow onion", note: "diced" }
@@ -90,9 +93,39 @@ vinegar, common dried spices...). `staple: false` keeps an item on the To buy
 list. A group whose name says "pick one", "choose one" or "optional" is listed
 on its own so the alternatives aren't all copied.
 
+Tags (`categories`): reuse an existing tag where one fits, spelled exactly the
+same (`Sheet pan`, not `Sheet Pan`), so the filters don't split.
+
+Hidden data: a recipe can carry data that is never shown on the page, in a
+second YAML block at the very bottom of the file, under one `data:` key. Pandoc
+merges it into the page metadata, so filters can read it as `meta.data`, but
+nothing renders it. Use it like a small document store (e.g. last cooked).
+
+```yaml
+---
+# Data: kept with the recipe, never shown on the page.
+data:
+  last-cooked: 2026-12-01
+---
+```
+
 Steps: one string per step, rewritten concisely in our own words. Markdown is
 allowed. Durations like `5 min`, `40–45 minutes`, `1 hour` are highlighted
 automatically.
+
+## Tier list
+
+`tier-list.qmd` (navbar "Tier list") ranks recipes S, A, B, C, plus "Not yet
+tiered". A recipe's tier is the `S tier`/`A tier`/`B tier`/`C tier` tag in its
+`categories`. The page starts empty; picking tags shows recipes that have every
+picked tag ("All" shows everything). Cards show the photo and `short-title`.
+
+Anyone can drag cards between tiers (touch: press and hold, then drag). Moves are
+kept in the browser until saved. **Save** posts them to the Cloudflare Worker in
+`save-worker/`, which checks the shared family code and commits the new tier tags
+to `main` (one commit per save; the site republishes). The worker's URL goes in
+`data-save-url` in `tier-list.qmd`; while it's empty only **Copy** is offered.
+Setup and secrets: `save-worker/README.md`. Never commit the code or a token.
 
 ## Design ("Prep List")
 

@@ -1,5 +1,6 @@
 ---
 title: "Asparagus With Brown Butter"
+short-title: "Brown Butter Asparagus"
 date: 2026-12-18
 source:
   name: NYT Cooking (Jacques Pépin)

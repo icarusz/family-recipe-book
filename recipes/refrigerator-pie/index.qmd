@@ -1,5 +1,6 @@
 ---
 title: "Refrigerator Pie"
+short-title: "Refrigerator Pie"
 date: 2026-12-14
 source:
   name: Food Network (Alton Brown)

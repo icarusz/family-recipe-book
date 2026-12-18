@@ -1,5 +1,6 @@
 ---
 title: "Peppery Flank Steak Tagliata in the Oven"
+short-title: "Flank Steak Tagliata"
 date: 2026-12-18
 source:
   name: NYT Cooking (David Tanis)

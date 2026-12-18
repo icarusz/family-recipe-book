@@ -1,5 +1,6 @@
 ---
 title: "Creamy One-Pot Pasta With Chicken and Mushrooms"
+short-title: "Creamy Chicken Pasta"
 date: 2026-12-18
 source:
   name: NYT Cooking (Mark Bittman)

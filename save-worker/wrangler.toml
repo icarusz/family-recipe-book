@@ -1,0 +1,11 @@
+name = "recipe-tier-save"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+REPO = "icarusz/family-recipe-book"
+BRANCH = "main"
+SITE_ORIGIN = "https://icarusz.github.io"
+
+# Secrets (set with `npx wrangler secret put NAME`, never commit them):
+#   GITHUB_TOKEN, FAMILY_CODE

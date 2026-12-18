@@ -1,5 +1,6 @@
 ---
 title: "Olive Oil and Maple Granola"
+short-title: "Maple Granola"
 date: 2026-12-14
 source:
   name: Food52 (Nekisia Davis)
@@ -9,7 +10,7 @@ image: photo.jpg
 image-alt: "Granola with pecans, seeds and coconut chips"
 time: 55 min
 servings: About 7 cups
-categories: [Breakfast]
+categories: [Breakfast, S tier]
 ingredients:
   - { qty: "3 cups", item: "old-fashioned rolled oats" }
   - { qty: "1¼ cups", item: "raw pecans", note: "whole or coarsely chopped" }

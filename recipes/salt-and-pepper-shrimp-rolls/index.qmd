@@ -1,5 +1,6 @@
 ---
 title: "Salt and Pepper Shrimp Rolls"
+short-title: "Shrimp Rolls"
 date: 2026-12-18
 source:
   name: NYT Cooking (Kay Chun)

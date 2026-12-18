@@ -1,5 +1,6 @@
 ---
 title: "Seared Scallops With Glazed Brussels Sprouts"
+short-title: "Scallops & Sprouts"
 date: 2026-12-18
 source:
   name: NYT Cooking (Eric Kim)

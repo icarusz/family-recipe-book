@@ -1,5 +1,6 @@
 ---
 title: "Turkey Meatloaf for Skeptics"
+short-title: "Turkey Meatloaf"
 date: 2026-12-16
 source:
   name: Smitten Kitchen
