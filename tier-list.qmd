@@ -1,0 +1,40 @@
+---
+title: "Tier list"
+page-layout: full
+listing:
+  id: tier-data
+  contents: recipes/*/index.qmd
+  template: assets/tier-data.ejs
+  sort: "title"
+  page-size: 10000
+  image-placeholder: assets/placeholder.svg
+  fields: [title, short-title, image, categories]
+include-after-body: assets/tier-list-js.html
+---
+
+::: {.rb-index .rb-tiers}
+::: {.rb-index-head}
+# Tier list
+:::
+
+::: {#tier-data}
+:::
+
+```{=html}
+<div class="rb-tier-tags" role="group" aria-label="Pick tags"></div>
+<p class="rb-tier-hint">Pick one or more tags. Recipes need every tag you pick.</p>
+<div class="rb-board">
+  <section class="rb-tier" data-tier="S"><h2 class="rb-tier-label">S</h2><div class="rb-tier-items"></div></section>
+  <section class="rb-tier" data-tier="A"><h2 class="rb-tier-label">A</h2><div class="rb-tier-items"></div></section>
+  <section class="rb-tier" data-tier="B"><h2 class="rb-tier-label">B</h2><div class="rb-tier-items"></div></section>
+  <section class="rb-tier" data-tier="C"><h2 class="rb-tier-label">C<small>Am I deserving of being here?!?</small></h2><div class="rb-tier-items"></div></section>
+  <section class="rb-tier rb-tier-none" data-tier=""><h2 class="rb-tier-label">Not yet tiered</h2><div class="rb-tier-items"></div></section>
+</div>
+<div class="rb-tier-save" hidden>
+  <span class="rb-tier-save-msg"></span>
+  <button type="button" class="rb-tier-undo">Undo all</button>
+  <button type="button" class="rb-tier-copy">Copy</button>
+  <button type="button" class="rb-tier-commit">Save</button>
+</div>
+```
+:::

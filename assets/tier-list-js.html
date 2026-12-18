@@ -1,0 +1,487 @@
+<script>
+// Tier list page: tag picker, board, drag and drop between tiers, and saving
+// the new tier tags back to the recipe files on GitHub.
+// A recipe's tier is the "S tier" / "A tier" / "B tier" / "C tier" tag in its
+// categories. No tier tag means "Not yet tiered".
+(function () {
+  var page = document.querySelector(".rb-tiers");
+  var json = document.getElementById("rb-tier-json");
+  if (!page || !json) return;
+
+  var TIERS = ["S", "A", "B", "C"];
+  var TIER_RE = /^\s*["']?([SABC]) tier["']?\s*$/i;
+  var recipes = JSON.parse(json.textContent);
+
+  function tierOf(cats) {
+    for (var i = 0; i < cats.length; i++) {
+      var m = TIER_RE.exec(String(cats[i]));
+      if (m) return m[1].toUpperCase();
+    }
+    return "";
+  }
+  recipes.forEach(function (r) { r.base = tierOf(r.categories); });
+
+  // ---- Stored state: unsaved moves, and saved moves the site hasn't rebuilt with yet
+  function read(k) { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } }
+  function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var pending = read("rb-tier-pending");
+  var saved = read("rb-tier-saved");
+  var byFile = {};
+  recipes.forEach(function (r) { byFile[r.file] = r; });
+  Object.keys(saved).forEach(function (f) {
+    var r = byFile[f], s = saved[f];
+    if (!r || r.base === s.tier || Date.now() - s.t > 30 * 60 * 1000) delete saved[f];
+  });
+  Object.keys(pending).forEach(function (f) { if (!byFile[f]) delete pending[f]; });
+  write("rb-tier-saved", saved);
+
+  function current(r) {
+    if (r.file in pending) return pending[r.file];
+    if (r.file in saved) return saved[r.file].tier;
+    return r.base;
+  }
+  function committed(r) { return r.file in saved ? saved[r.file].tier : r.base; }
+
+  // ---- Tag picker
+  var tagBox = page.querySelector(".rb-tier-tags");
+  var tags = {};
+  recipes.forEach(function (r) {
+    r.categories.forEach(function (c) { if (!TIER_RE.test(String(c))) tags[c] = true; });
+  });
+  var tagList = Object.keys(tags).sort(function (a, b) { return a.localeCompare(b); });
+  var picked = {}, all = false;
+
+  function button(label, cls) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "rb-tier-tag" + (cls ? " " + cls : "");
+    b.textContent = label;
+    tagBox.appendChild(b);
+    return b;
+  }
+  var allBtn = button("All", "rb-tier-all");
+  allBtn.addEventListener("click", function () { all = !all; picked = {}; update(); });
+  var tagBtns = tagList.map(function (t) {
+    var b = button(t);
+    b.addEventListener("click", function () {
+      all = false;
+      if (picked[t]) delete picked[t]; else picked[t] = true;
+      update();
+    });
+    return { tag: t, el: b };
+  });
+
+  // Picked tags live in the URL (#tags=Chicken,Weeknight or #all) so a view can be shared.
+  function fromHash() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    picked = {}; all = h === "all";
+    if (h.indexOf("tags=") === 0) h.slice(5).split(",").forEach(function (t) { if (tags[t]) picked[t] = true; });
+  }
+  function toHash() {
+    var p = Object.keys(picked);
+    var h = all ? "#all" : p.length ? "#tags=" + p.map(encodeURIComponent).join(",") : "";
+    if (location.hash !== h) history.replaceState(null, "", location.pathname + location.search + h);
+  }
+
+  // ---- Board
+  var zones = {};
+  Array.prototype.forEach.call(page.querySelectorAll(".rb-tier"), function (s) {
+    zones[s.getAttribute("data-tier")] = s.querySelector(".rb-tier-items");
+  });
+  var hint = page.querySelector(".rb-tier-hint");
+
+  function card(r) {
+    var a = document.createElement("a");
+    a.className = "rb-tier-card"; a.href = r.path; a.title = r.title; a.draggable = false;
+    a.setAttribute("data-file", r.file);
+    if (current(r) !== committed(r)) a.className += " is-moved";
+    var img = document.createElement("img");
+    img.src = r.image; img.alt = ""; img.loading = "lazy"; img.draggable = false;
+    var span = document.createElement("span");
+    span.textContent = r.short;
+    a.appendChild(img); a.appendChild(span);
+    return a;
+  }
+
+  function update() {
+    tagBtns.forEach(function (b) { b.el.setAttribute("aria-pressed", String(!!picked[b.tag])); });
+    allBtn.setAttribute("aria-pressed", String(all));
+    var p = Object.keys(picked);
+    var shown = all ? recipes : p.length ? recipes.filter(function (r) {
+      return p.every(function (t) { return r.categories.indexOf(t) !== -1; });
+    }) : [];
+    Object.keys(zones).forEach(function (k) { zones[k].textContent = ""; });
+    shown.slice().sort(function (a, b) { return a.short.localeCompare(b.short); }).forEach(function (r) {
+      zones[current(r)].appendChild(card(r));
+    });
+    hint.textContent = !all && !p.length
+      ? "Pick one or more tags. Recipes need every tag you pick."
+      : shown.length ? shown.length + (shown.length === 1 ? " recipe" : " recipes") + ". Drag one to another tier to move it."
+      : "No recipe has all of those tags.";
+    toHash();
+    saveBar();
+  }
+
+  function move(file, tier) {
+    var r = byFile[file];
+    if (!r) return;
+    if (tier === committed(r)) delete pending[file]; else pending[file] = tier;
+    write("rb-tier-pending", pending);
+    update();
+  }
+
+  // ---- Drag and drop (pointer events, so it works with mouse, iPad and iPhone).
+  // Mouse: drag right away. Touch: press and hold briefly, so normal swipes still scroll.
+  var drag = null, suppressClick = false;
+
+  function zoneAt(x, y) {
+    var el = document.elementFromPoint(x, y);
+    var s = el && el.closest ? el.closest(".rb-tier") : null;
+    return s && page.contains(s) ? s : null;
+  }
+  function begin(d) {
+    d.active = true;
+    var r = d.el.getBoundingClientRect();
+    d.dx = d.x0 - r.left; d.dy = d.y0 - r.top;
+    var g = d.el.cloneNode(true);
+    g.className += " rb-tier-ghost";
+    g.style.width = r.width + "px";
+    document.body.appendChild(g);
+    d.ghost = g;
+    d.el.classList.add("is-dragging");
+    document.documentElement.classList.add("rb-dragging");
+    if (navigator.vibrate) { try { navigator.vibrate(10); } catch (e) {} }
+    follow(d.x0, d.y0);
+  }
+  function follow(x, y) {
+    drag.ghost.style.transform = "translate(" + (x - drag.dx) + "px," + (y - drag.dy) + "px)";
+    var z = zoneAt(x, y);
+    if (z !== drag.over) {
+      if (drag.over) drag.over.classList.remove("is-over");
+      if (z) z.classList.add("is-over");
+      drag.over = z;
+    }
+    // Scroll the page when dragging near the top or bottom edge.
+    var edge = 60, vh = window.innerHeight;
+    drag.scroll = y < edge ? -8 : y > vh - edge ? 8 : 0;
+    if (drag.scroll && !drag.raf) {
+      drag.raf = requestAnimationFrame(function step() {
+        if (!drag || !drag.scroll) { if (drag) drag.raf = 0; return; }
+        window.scrollBy(0, drag.scroll);
+        drag.raf = requestAnimationFrame(step);
+      });
+    }
+  }
+  function end(drop) {
+    var d = drag;
+    drag = null;
+    if (!d) return;
+    clearTimeout(d.timer);
+    if (!d.active) return;
+    suppressClick = true;
+    setTimeout(function () { suppressClick = false; }, 50);
+    if (d.raf) cancelAnimationFrame(d.raf);
+    d.ghost.remove();
+    d.el.classList.remove("is-dragging");
+    document.documentElement.classList.remove("rb-dragging");
+    if (d.over) d.over.classList.remove("is-over");
+    if (drop && d.over) move(d.el.getAttribute("data-file"), d.over.getAttribute("data-tier"));
+  }
+
+  page.addEventListener("pointerdown", function (e) {
+    var el = e.target.closest && e.target.closest(".rb-tier-card");
+    if (!el || e.button > 0 || drag) return;
+    drag = { el: el, id: e.pointerId, x0: e.clientX, y0: e.clientY, touch: e.pointerType !== "mouse", active: false };
+    if (drag.touch) drag.timer = setTimeout(function () { if (drag && !drag.active) begin(drag); }, 280);
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var moved = Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0);
+    if (!drag.active) {
+      if (drag.touch) { if (moved > 10) end(false); return; } // a swipe: let the page scroll
+      if (moved < 6) return;
+      begin(drag);
+    }
+    e.preventDefault();
+    follow(e.clientX, e.clientY);
+  });
+  window.addEventListener("pointerup", function (e) { if (drag && e.pointerId === drag.id) end(true); });
+  window.addEventListener("pointercancel", function (e) {
+    // iOS cancels the pointer when it decides to scroll; keep an active drag going via touch events.
+    if (drag && e.pointerId === drag.id && !drag.active) end(false);
+  });
+  // While a touch drag is active, stop the page from scrolling and track the finger.
+  window.addEventListener("touchmove", function (e) {
+    if (!drag || !drag.active) return;
+    e.preventDefault();
+    var t = e.touches[0];
+    if (t) follow(t.clientX, t.clientY);
+  }, { passive: false });
+  window.addEventListener("touchend", function (e) {
+    if (!drag || !drag.active) return;
+    var t = e.changedTouches[0];
+    if (t) follow(t.clientX, t.clientY);
+    end(true);
+  });
+  page.addEventListener("click", function (e) {
+    if (suppressClick && e.target.closest && e.target.closest(".rb-tier-card")) e.preventDefault();
+  }, true);
+  page.addEventListener("dragstart", function (e) {
+    if (e.target.closest && e.target.closest(".rb-tier-card")) e.preventDefault();
+  });
+  page.addEventListener("contextmenu", function (e) {
+    if (e.target.closest && e.target.closest(".rb-tier-card") && drag) e.preventDefault();
+  });
+
+  // ---- Save bar
+  var bar = page.querySelector(".rb-tier-save");
+  var msg = bar.querySelector(".rb-tier-save-msg");
+  var saveBtn = bar.querySelector(".rb-tier-commit");
+  var busy = false, note = "";
+
+  function changes() {
+    return Object.keys(pending).map(function (f) { return { r: byFile[f], tier: pending[f] }; });
+  }
+  function saveBar() {
+    var n = changes().length;
+    bar.hidden = !n && !note;
+    if (busy) return;
+    msg.textContent = n ? n + (n === 1 ? " change" : " changes") + " not saved yet" : note;
+    Array.prototype.forEach.call(bar.querySelectorAll(".rb-tier-save > button"), function (b) { b.hidden = !n; });
+    saveBtn.hidden = !n || !canSave || !keyForm.hidden;
+    if (!n) keyForm.hidden = true;
+  }
+  bar.querySelector(".rb-tier-undo").addEventListener("click", function () {
+    pending = {}; write("rb-tier-pending", pending); note = ""; update();
+  });
+  bar.querySelector(".rb-tier-copy").addEventListener("click", function (e) {
+    var text = changes().map(function (c) {
+      return c.r.title + ": " + (c.tier ? c.tier + " tier" : "not tiered") + " (" + c.r.file + ")";
+    }).join("\n");
+    var btn = e.currentTarget;
+    function done(ok) { btn.textContent = ok ? "Copied" : "Copy failed"; setTimeout(function () { btn.textContent = "Copy"; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  });
+
+  // ---- Saving
+  // The page saves straight to GitHub. The GitHub key is stored in the repo only
+  // locked (AES-GCM) with a key derived from the family code, in
+  // assets/tier-save-key.json. Typing the code once per device unlocks it in the
+  // browser. Viewing never needs the code. Set up or change it at #setup.
+  var REPO = "icarusz/family-recipe-book", BRANCH = "main";
+  var KEY_FILE = "assets/tier-save-key.json";
+  var CODE_KEY = "rb-family-code";
+  var locked = null, token = null;
+  function getCode() { try { return localStorage.getItem(CODE_KEY); } catch (e) { return null; } }
+  function setCode(v) { try { if (v) localStorage.setItem(CODE_KEY, v); else localStorage.removeItem(CODE_KEY); } catch (e) {} }
+  var keyUrl = "./" + KEY_FILE;
+
+  saveBtn.hidden = true;
+  var canSave = false;
+  fetch(keyUrl, { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (k) { if (k && k.ct && window.crypto && crypto.subtle) { locked = k; canSave = true; saveBar(); } })
+    .catch(function () {});
+
+  // -- crypto helpers
+  function b64(bytes) { var s = ""; bytes = new Uint8Array(bytes); for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); }
+  function unb64(s) { var bin = atob(s), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+  function normCode(c) { return String(c || "").trim().toLowerCase().replace(/\s+/g, " "); }
+  function deriveKey(code, salt, iter) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(normCode(code)), "PBKDF2", false, ["deriveKey"])
+      .then(function (base) {
+        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: iter, hash: "SHA-256" },
+          base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+      });
+  }
+  function unlock(code) {
+    return deriveKey(code, unb64(locked.salt), locked.iter)
+      .then(function (key) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(locked.iv) }, key, unb64(locked.ct)); })
+      .then(function (pt) { return new TextDecoder().decode(pt); });
+  }
+  function lock(secret, code) {
+    var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 600000;
+    return deriveKey(code, salt, iter)
+      .then(function (key) { return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(secret)); })
+      .then(function (ct) { return { v: 1, iter: iter, salt: b64(salt), iv: b64(iv), ct: b64(ct) }; });
+  }
+
+  // -- GitHub
+  function api(tok, method, path, body) {
+    return fetch("https://api.github.com/repos/" + REPO + path, {
+      method: method,
+      headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+      body: body ? JSON.stringify(body) : undefined,
+      cache: "no-store"
+    }).then(function (res) {
+      if (!res.ok) { var err = new Error("GitHub said " + res.status); err.status = res.status; throw err; }
+      return res.json();
+    });
+  }
+  function decodeText(s) { return new TextDecoder().decode(unb64(s.replace(/\s/g, ""))); }
+  // Rewrite the flow-style "categories: [..]" line: drop any tier tag, add the new one.
+  function retier(text, tier) {
+    var re = /^categories:[ \t]*\[(.*)\][ \t]*$/m;
+    var m = re.exec(text);
+    var add = tier ? tier + " tier" : "";
+    if (!m) {
+      if (!tier) return text;
+      var end = text.indexOf("\n---", 3);
+      if (!/^---/.test(text) || end < 0) throw new Error("no front matter");
+      return text.slice(0, end) + "\ncategories: [" + add + "]" + text.slice(end);
+    }
+    var parts = m[1].split(",").map(function (s) { return s.trim(); }).filter(function (s) { return s && !TIER_RE.test(s); });
+    if (add) parts.push(add);
+    return text.replace(re, "categories: [" + parts.join(", ") + "]");
+  }
+  function pushMoves(tok, list) {
+    var head;
+    return api(tok, "GET", "/git/ref/heads/" + BRANCH)
+      .then(function (ref) { head = ref.object.sha; return api(tok, "GET", "/git/commits/" + head); })
+      .then(function (c) {
+        return Promise.all(list.map(function (ch) {
+          return api(tok, "GET", "/contents/" + ch.r.file + "?ref=" + head).then(function (f) {
+            return { path: ch.r.file, mode: "100644", type: "blob", content: retier(decodeText(f.content), ch.tier) };
+          });
+        })).then(function (tree) { return api(tok, "POST", "/git/trees", { base_tree: c.tree.sha, tree: tree }); });
+      })
+      .then(function (tree) {
+        var lines = list.map(function (ch) { return ch.r.short + " → " + (ch.tier ? ch.tier + " tier" : "not tiered"); });
+        return api(tok, "POST", "/git/commits", {
+          message: (list.length === 1 ? "Tier list: " + lines[0] : "Tier list: move " + list.length + " recipes") +
+            "\n\n" + lines.join("\n") + "\n\nSaved from the Tier list page.",
+          tree: tree.sha, parents: [head]
+        });
+      })
+      .then(function (c) { return api(tok, "PATCH", "/git/refs/heads/" + BRANCH, { sha: c.sha }); });
+  }
+
+  // -- family code prompt (inside the save bar)
+  var keyForm = document.createElement("form");
+  keyForm.className = "rb-tier-key"; keyForm.hidden = true;
+  keyForm.innerHTML =
+    '<p>Type the family code to save. You only need it once on this device.</p>' +
+    '<div><input type="password" autocomplete="current-password" autocapitalize="none" aria-label="Family code" placeholder="Family code">' +
+    '<button type="submit">Save</button></div><p class="rb-tier-key-err" hidden></p>';
+  bar.insertBefore(keyForm, bar.firstChild);
+  var keyErr = keyForm.querySelector(".rb-tier-key-err");
+  keyForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = keyForm.querySelector("input").value;
+    if (!normCode(v)) return;
+    keyForm.hidden = true;
+    commit(v, true);
+  });
+  function askCode(err) {
+    keyErr.textContent = err || ""; keyErr.hidden = !err;
+    keyForm.hidden = false; saveBtn.hidden = true;
+    var input = keyForm.querySelector("input");
+    input.value = ""; input.focus();
+  }
+  saveBtn.addEventListener("click", function () {
+    if (token) return commit(null);
+    var code = getCode();
+    if (!code) return askCode();
+    commit(code);
+  });
+
+  function commit(code, typed) {
+    var list = changes();
+    if (!list.length || busy) return;
+    busy = true; saveBtn.disabled = true;
+    msg.textContent = "Saving…";
+    var badCode = false;
+    (token ? Promise.resolve(token) : unlock(code).then(function (t) {
+      token = t; setCode(code); return t;
+    }, function () { badCode = true; throw new Error("code"); }))
+      .then(function (tok) { return pushMoves(tok, list); })
+      .then(function () {
+        list.forEach(function (ch) { saved[ch.r.file] = { tier: ch.tier, t: Date.now() }; });
+        write("rb-tier-saved", saved);
+        pending = {}; write("rb-tier-pending", pending);
+        note = "Saved. The live site catches up in about 2 minutes.";
+        setTimeout(function () { note = ""; saveBar(); }, 8000);
+      })
+      .catch(function (err) {
+        note = "";
+        if (badCode) {
+          setCode(null);
+          setTimeout(function () { askCode(typed ? "That code didn't work. Try again." : "The family code changed. Type the new one."); }, 0);
+        } else if (err.status === 401) {
+          token = null;
+          note = "The saving key has expired. Ask Andrew to renew it.";
+        } else if (err.status === 409 || err.status === 422) {
+          note = "Someone else saved at the same moment. Tap Save again.";
+        } else {
+          note = "Couldn't save (" + err.message + "). Your changes are kept; try again.";
+        }
+      })
+      .then(function () {
+        busy = false; saveBtn.disabled = false;
+        update();
+        if (note && changes().length) msg.textContent = note;
+      });
+  }
+
+  // ---- One-time setup: tier-list.html#setup
+  // Paste a fine-grained GitHub key (this repo only, Contents: read and write)
+  // and pick the family code. The page locks the key with the code and commits
+  // the locked copy to assets/tier-save-key.json. The plain key never leaves
+  // this browser except to talk to GitHub.
+  function showSetup() {
+    if (page.querySelector(".rb-tier-setup")) return;
+    var f = document.createElement("form");
+    f.className = "rb-tier-setup";
+    f.innerHTML =
+      '<h2>Set up saving</h2>' +
+      '<p>1. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Make a fine-grained GitHub token ↗</a>: ' +
+      'repository access <b>Only select repositories → family-recipe-book</b>, permission <b>Contents: Read and write</b>, the longest expiration offered.</p>' +
+      '<p>2. Pick a family code. Three or four words is safest; it\'s not case sensitive.</p>' +
+      '<label>GitHub token<input name="tok" type="password" autocomplete="off" placeholder="github_pat_…"></label>' +
+      '<label>Family code<input name="code" type="text" autocomplete="off" autocapitalize="none"></label>' +
+      '<div><button type="submit">Lock and save</button><button type="button" class="rb-tier-setup-close">Close</button></div>' +
+      '<p class="rb-tier-setup-msg" role="status"></p>';
+    page.querySelector(".rb-index-head").after(f);
+    var out = f.querySelector(".rb-tier-setup-msg");
+    f.querySelector(".rb-tier-setup-close").addEventListener("click", function () {
+      f.remove(); history.replaceState(null, "", location.pathname + location.search);
+    });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var tok = f.tok.value.trim(), code = f.code.value;
+      if (!tok || normCode(code).length < 4) { out.textContent = "Paste the token and pick a code of at least 4 characters."; return; }
+      out.textContent = "Checking the token…";
+      var current = null;
+      api(tok, "GET", "/contents/" + KEY_FILE + "?ref=" + BRANCH).then(function (f) { current = f.sha; }, function (err) {
+        if (err.status !== 404) throw err;
+      })
+        .then(function () { out.textContent = "Locking…"; return lock(tok, code); })
+        .then(function (k) {
+          var body = { message: "Tier list: update the locked saving key", branch: BRANCH,
+            content: btoa(JSON.stringify(k, null, 2) + "\n") };
+          if (current) body.sha = current;
+          return api(tok, "PUT", "/contents/" + KEY_FILE, body);
+        })
+        .then(function () {
+          setCode(code); token = tok;
+          out.textContent = "Done. Saving works on this device now, and everywhere else in about 2 minutes once the site rebuilds.";
+          f.tok.value = "";
+          canSave = true; saveBar();
+        })
+        .catch(function (err) {
+          out.textContent = err.status === 401 || err.status === 403 || err.status === 404
+            ? "GitHub didn't accept that token for this repository. Check its repository access and Contents permission."
+            : "Couldn't set up saving (" + err.message + ").";
+        });
+    });
+  }
+
+  function route() {
+    if (location.hash === "#setup") { showSetup(); return; }
+    fromHash(); update();
+  }
+  route();
+  if (location.hash === "#setup") update();
+  window.addEventListener("hashchange", route);
+})();
+</script>

@@ -1,5 +1,6 @@
 ---
 title: "Coq au Vin Blanc Meatballs"
+short-title: "Coq au Vin Meatballs"
 date: 2026-12-16
 source:
   name: NYT Cooking (Julia Moskin)

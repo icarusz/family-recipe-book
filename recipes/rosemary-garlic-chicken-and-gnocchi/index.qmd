@@ -1,5 +1,6 @@
 ---
 title: "Rosemary-Garlic Roasted Chicken and Gnocchi"
+short-title: "Rosemary Chicken Gnocchi"
 date: 2026-12-18
 source:
   name: NYT Cooking (Ali Slagle)

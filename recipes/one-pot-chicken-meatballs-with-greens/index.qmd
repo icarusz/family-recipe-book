@@ -1,5 +1,6 @@
 ---
 title: "One-Pot Chicken Meatballs With Greens"
+short-title: "Chicken Meatballs & Greens"
 date: 2026-12-16
 source:
   name: NYT Cooking (Yasmin Fahr)

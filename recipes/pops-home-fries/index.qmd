@@ -1,5 +1,6 @@
 ---
 title: "Pop's Home Fries"
+short-title: "Pop's Home Fries"
 date: 2026-12-16
 source:
   name: Pop's recipe
@@ -8,7 +9,7 @@ image: photo.jpg
 image-alt: "Illustration of a skillet of paprika home fries"
 time: 1 hr 15 min
 servings: 4
-categories: [Side, Breakfast, Family]
+categories: [Side, Breakfast, Family, S tier]
 ingredients:
   - { qty: "4 large", item: "Yukon Gold potatoes" }
   - { qty: "6 slices", item: "bacon" }

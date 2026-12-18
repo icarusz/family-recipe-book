@@ -1,5 +1,6 @@
 ---
 title: "Slow-Cooker Chicken Tinga Tacos"
+short-title: "Chicken Tinga Tacos"
 date: 2026-12-18
 source:
   name: NYT Cooking (Sarah DiGregorio)

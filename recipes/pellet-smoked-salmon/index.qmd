@@ -1,5 +1,6 @@
 ---
 title: "Pellet Smoked Salmon"
+short-title: "Smoked Salmon"
 date: 2026-12-16
 source:
   name: Perry's Plate

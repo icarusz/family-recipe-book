@@ -1,5 +1,6 @@
 ---
 title: "Salt-Crusted Potatoes With Cilantro Mojo"
+short-title: "Salt-Crusted Potatoes"
 date: 2026-12-18
 source:
   name: Food52 (José Pizarro)

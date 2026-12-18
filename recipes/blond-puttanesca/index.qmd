@@ -1,5 +1,6 @@
 ---
 title: "Blond Puttanesca (Linguine With Tuna, Arugula and Capers)"
+short-title: "Blond Puttanesca"
 date: 2026-12-18
 source:
   name: NYT Cooking (Colu Henry)

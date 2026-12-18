@@ -1,0 +1,14 @@
+```{=html}
+<script type="application/json" id="rb-tier-json"><%= JSON.stringify(items.map(function (item) {
+  var rel = function (p) { return String(p || "").replace(/^\.?\//, ""); };
+  var file = rel(item.path);
+  return {
+    title: item.title,
+    short: item["short-title"] || item.title,
+    path: "./" + file.replace(/\.qmd$/, ".html"),
+    image: /^https?:/.test(item.image || "") ? item.image : "./" + (item.image ? rel(item.image) : "assets/placeholder.svg"),
+    file: file,
+    categories: item.categories || []
+  };
+})).replace(/</g, "\\u003c") %></script>
+```

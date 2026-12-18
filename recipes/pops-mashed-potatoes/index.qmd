@@ -1,5 +1,6 @@
 ---
 title: "Pop's Mashed Potatoes"
+short-title: "Pop's Mashed Potatoes"
 date: 2026-12-16
 source:
   name: Pop's recipe
@@ -8,7 +9,7 @@ image: photo.jpg
 image-alt: "Illustration of a bowl of buttery mashed potatoes"
 time: 2 hr
 servings: 6
-categories: [Side, Family]
+categories: [Side, Family, S tier]
 ingredients:
   - { qty: "4 large", item: "baking potatoes" }
   - { qty: "1½ sticks", item: "butter", note: "softened, plus more to taste" }

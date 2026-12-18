@@ -1,5 +1,6 @@
 ---
 title: "Eggplant Parmesan"
+short-title: "Eggplant Parm"
 date: 2026-12-16
 source:
   name: NYT Cooking (Eric Kim)

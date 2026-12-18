@@ -1,5 +1,6 @@
 ---
 title: "Banana Chocolate Chip Muffins"
+short-title: "Banana Choc Chip Muffins"
 date: 2026-12-16
 source:
   name: Epicurious (Bon Appétit)

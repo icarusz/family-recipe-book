@@ -1,5 +1,6 @@
 ---
 title: "Ravioli in Truffle Cream Sauce"
+short-title: "Truffle Ravioli"
 date: 2026-12-18
 source:
   name: Food52

@@ -1,5 +1,6 @@
 ---
 title: "Sheet-Pan Malai Chicken and Potatoes"
+short-title: "Malai Chicken"
 date: 2026-12-16
 source:
   name: NYT Cooking (Zaynab Issa)
@@ -9,7 +10,7 @@ image: photo.jpg
 image-alt: "Roasted malai chicken thighs with potatoes and cilantro on a sheet pan"
 time: 45 min
 servings: 4
-categories: [Chicken, Weeknight, Sheet Pan]
+categories: [Chicken, Weeknight, Sheet pan]
 ingredients:
   - group: For the chicken and potatoes
     items:

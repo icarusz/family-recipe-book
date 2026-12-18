@@ -1,5 +1,6 @@
 ---
 title: "Cheesy Shrimp Tacos"
+short-title: "Cheesy Shrimp Tacos"
 date: 2026-12-18
 source:
   name: NYT Cooking (Christian Reynoso)

@@ -1,5 +1,6 @@
 ---
 title: "Mojo Chicken With Pineapple"
+short-title: "Mojo Chicken"
 date: 2026-12-18
 source:
   name: NYT Cooking (Ali Slagle)

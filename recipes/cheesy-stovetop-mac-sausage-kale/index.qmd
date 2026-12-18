@@ -1,5 +1,6 @@
 ---
 title: "Cheesy Stovetop Mac With Sausage and Kale"
+short-title: "Sausage Kale Mac"
 date: 2026-12-18
 source:
   name: NYT Cooking (Romel Bruno)

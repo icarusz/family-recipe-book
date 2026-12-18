@@ -1,5 +1,6 @@
 ---
 title: "Chicken, Eggplant and Basil Stir-Fry"
+short-title: "Chicken Eggplant Stir-Fry"
 date: 2026-12-16
 source:
   name: NYT Cooking (Cybelle Tondu)
