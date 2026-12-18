@@ -1,0 +1,27 @@
+---
+title: "Salt-Crusted Potatoes With Cilantro Mojo"
+date: 2026-12-18
+source:
+  name: Food52 (José Pizarro)
+  url: https://food52.com/recipes/22261-jose-pizarro-s-salt-crusted-potatoes-with-cilantro-mojo
+image: photo.jpg
+image-alt: "Wrinkly salt-crusted small potatoes with green mojo"
+time: 40 min
+servings: 6
+categories: [Side, Vegetarian]
+ingredients:
+  - { qty: "2¼ lb", item: "waxy new potatoes", note: "evenly sized, like fingerlings; scrubbed, unpeeled" }
+  - { item: "sea salt flakes", note: "plus 2 tbsp salt for boiling", staple: true }
+  - { qty: "3 large", item: "garlic cloves", note: "roughly chopped" }
+  - { qty: "1", item: "green chili pepper", note: "seeded and chopped" }
+  - { qty: "1 bunch", item: "cilantro", note: "leaves roughly chopped" }
+  - { qty: "1 tsp", item: "cumin seeds", note: "freshly ground" }
+  - { qty: "scant ½ cup", item: "extra-virgin olive oil" }
+  - { qty: "2 tsp", item: "white wine vinegar", note: "Muscatel if possible" }
+steps:
+  - "Put the potatoes in a wide, shallow pan in a single layer. Add 2 tbsp salt and 1 quart cold water (just enough to cover). Boil rapidly until the water has evaporated. Turn the heat to low and cook a few minutes more, turning the potatoes gently, until dry, wrinkled and coated in a thin salt crust."
+  - "Meanwhile, make the mojo: pound the garlic, chili and 1 tsp salt into a paste in a mortar. Pound in the cilantro, then the cumin, then gradually mix in the oil to make a smooth sauce. Just before serving, stir in the vinegar."
+  - "Pile the hot potatoes on a plate and serve with the mojo. Rub off as much salt as you like before dipping."
+---
+
+Food52's photos for these are small, so they look a little soft on big screens.
