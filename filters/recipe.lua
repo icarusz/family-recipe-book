@@ -86,17 +86,17 @@ local function add_forms(set, phrase, prio)
   local w = phrase:match("(%S+)$")
   local stem = phrase:sub(1, #phrase - #w)
   if w:match("oes$") or w:match("[sxz]es$") or w:match("[cs]hes$") then
-    set[stem .. w:sub(1, -3)] = true
+    put(stem .. w:sub(1, -3))
   elseif w:match("ies$") then
-    set[stem .. w:sub(1, -4) .. "y"] = true
+    put(stem .. w:sub(1, -4) .. "y")
   elseif w:match("[^s]s$") then
-    set[stem .. w:sub(1, -2)] = true
+    put(stem .. w:sub(1, -2))
   elseif w:match("y$") and not w:match("[aeiou]y$") then
-    set[stem .. w:sub(1, -2) .. "ies"] = true
+    put(stem .. w:sub(1, -2) .. "ies")
   elseif w:match("[sxz]$") or w:match("[cs]h$") or w:match("o$") then
-    set[stem .. w .. "es"] = true
+    put(stem .. w .. "es")
   else
-    set[phrase .. "s"] = true
+    put(phrase .. "s")
   end
 end
 
