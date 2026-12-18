@@ -1,0 +1,29 @@
+---
+title: "Sheet-Pan Roast Chicken With Tangy Greens"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Sarah Copeland)
+  url: https://cooking.nytimes.com/recipes/1024205-sheet-pan-roast-chicken-with-tangy-greens
+image: photo.jpg
+image-alt: "Golden curry-roasted chicken legs with wilted kale on a sheet pan"
+time: 55 min
+servings: "4 to 6"
+categories: [Chicken, Sheet pan]
+ingredients:
+  - { qty: "3 tbsp", item: "extra-virgin olive oil", note: "plus more for drizzling", match: [oil] }
+  - { qty: "6", item: "garlic cloves" }
+  - { qty: "1½ tbsp", item: "curry powder" }
+  - { qty: "2 tsp", item: "kosher salt", note: "plus more to finish", staple: true }
+  - { qty: "1 tsp", item: "black pepper" }
+  - { qty: "¼ tsp", item: "red-pepper flakes", staple: true }
+  - { qty: "4", item: "bone-in, skin-on chicken leg quarters", note: "2½–3 lb" }
+  - { qty: "10 oz", item: "kale", note: "chopped, or other braising greens (about 6 packed cups)", match: [greens] }
+  - { qty: "½ cup", item: "green olives", note: "optional" }
+  - { qty: "2 tbsp", item: "bread-and-butter pickle brine or apple cider vinegar", staple: false, match: [brine] }
+steps:
+  - "Heat the oven to 425°F and line a large baking sheet with parchment."
+  - "Toss the chicken in a large bowl with 3 tbsp oil, the garlic, curry powder, salt, pepper and red-pepper flakes. (Marinate overnight in the fridge if you have time; add another 1 tbsp oil if the legs are small.)"
+  - "Lay the chicken skin side up on the pan with the garlic scattered around. Roast until golden and 165°F in the thickest part of the thigh, 30–40 min, turning the pan halfway."
+  - "Move the chicken to a platter. Toss the greens, olives and brine on the pan in the juices and roast until wilted and crisp at the edges, 5 min. Salt to taste."
+  - "Serve the greens with the chicken and scrape the pan juices over the top."
+---

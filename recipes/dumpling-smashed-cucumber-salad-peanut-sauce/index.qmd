@@ -1,0 +1,37 @@
+---
+title: "Dumpling and Smashed Cucumber Salad With Peanut Sauce"
+date: 2026-12-18
+source:
+  name: NYT Cooking (Hetty Lui McKinnon)
+  url: https://cooking.nytimes.com/recipes/1025695-dumpling-and-smashed-cucumber-salad-with-peanut-sauce
+image: photo.jpg
+image-alt: "Crisp potstickers topped with smashed cucumbers, peanut sauce and cilantro"
+time: 25 min
+servings: 4
+categories: [Dumplings, Salad, Quick]
+ingredients:
+  - group: For the peanut sauce
+    items:
+      - { qty: "⅓ cup", item: "smooth peanut butter" }
+      - { qty: "1", item: "garlic clove", note: "finely chopped" }
+      - { qty: "½ cup", item: "just-boiled water", note: "or more as needed", match: [hot water] }
+      - { qty: "2 tbsp", item: "soy sauce" }
+      - { qty: "1 tbsp", item: "rice vinegar" }
+      - { qty: "2 tsp", item: "granulated sugar" }
+      - { qty: "2 tsp", item: "chile crisp", note: "or chile oil, to taste" }
+  - group: For the salad
+    items:
+      - { qty: "6", item: "Persian cucumbers" }
+      - { item: "salt", staple: true }
+      - { item: "vegetable or neutral oil", match: [oil] }
+      - { qty: "1 lb", item: "frozen potsticker dumplings", note: "not thawed", protein: true }
+      - { item: "cilantro", note: "a big handful" }
+      - { item: "toasted sesame seeds or roasted peanuts", note: "for topping" }
+steps:
+  - "**Sauce:** Whisk the peanut butter, garlic and hot water (it may look curdled; that's fine). Whisk in the soy sauce, vinegar, sugar and chile crisp until smooth. It thickens as it sits."
+  - "**Salad:** Halve the cucumbers lengthwise and cut into 2-inch pieces. Smack them cut side down with the flat of a knife or a rolling pin until they break apart; tear into bite-size pieces."
+  - "Toss the cucumbers with a pinch or 2 of salt in a colander and let drain 10 min."
+  - "Heat a 12-inch nonstick or cast-iron skillet over medium-high until very hot, 1–2 min. Add 1–2 tbsp oil and, in batches, fry the dumplings flat side down until browned, 1–2 min."
+  - "Add about ¼ cup water, cover right away and cook until the water is gone, 3–4 min (1–2 min longer for meat dumplings). Repeat with the rest."
+  - "Plate the dumplings, top with the cucumbers and plenty of peanut sauce, then cilantro, sesame seeds or peanuts and a few drops of chile crisp. Serve warm or at room temperature."
+---
