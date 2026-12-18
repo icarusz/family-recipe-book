@@ -9,7 +9,7 @@ image: photo.jpg
 image-alt: "Oat and pecan brittle cookies on a baking sheet"
 time: 1 hr 30 min, plus 12 hr chilling
 servings: 18 large cookies
-categories: [Dessert, Baking]
+categories: [Dessert, Baking, S tier]
 ingredients:
   - group: For the pecan brittle
     items:

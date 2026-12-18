@@ -8,7 +8,7 @@ image: photo.jpg
 image-alt: "Dark chocolate cake with a white cream cheese topping like the head on a pint"
 time: 1 hr 15 min
 servings: "One 9-inch cake (12 slices)"
-categories: [Dessert, Cake]
+categories: [Dessert, Cake, S tier]
 ingredients:
   - group: For the cake
     items:
