@@ -1,0 +1,49 @@
+---
+title: "Oat and Pecan Brittle Cookies"
+short-title: "Pecan Brittle Cookies"
+date: 2026-12-18
+source:
+  name: Claire Saffitz, Dessert Person (via Leite's Culinaria)
+  url: https://leitesculinaria.com/295320/recipes-oat-pecan-brittle-cookies.html
+image: photo.jpg
+image-alt: "Oat and pecan brittle cookies on a baking sheet"
+time: 1 hr 30 min, plus 12 hr chilling
+servings: 18 large cookies
+categories: [Dessert, Baking]
+ingredients:
+  - group: For the pecan brittle
+    items:
+      - { qty: "1¼ cups", item: "pecans", note: "coarsely chopped (5 oz)" }
+      - { qty: "¾ cup", item: "granulated sugar" }
+      - { qty: "4 tbsp", item: "unsalted butter" }
+      - { qty: "2 tbsp", item: "water", staple: true }
+      - { qty: "½ tsp", item: "baking soda", staple: true }
+      - { qty: "½ tsp", item: "Diamond Crystal kosher salt", note: "or ⅜ tsp Morton", staple: true }
+  - group: For the cookies
+    items:
+      - { qty: "2 sticks", item: "unsalted butter", note: "cut into tablespoons" }
+      - { qty: "1⅓ cups", item: "all-purpose flour" }
+      - { qty: "2 tsp", item: "Diamond Crystal kosher salt", note: "or 1¼ tsp Morton", staple: true }
+      - { qty: "1 tsp", item: "baking soda", staple: true }
+      - { qty: "2 cups", item: "old-fashioned rolled oats", note: "not quick-cooking" }
+      - { qty: "¾ cup", item: "dark brown sugar", note: "packed" }
+      - { qty: "½ cup", item: "granulated sugar" }
+      - { qty: "2 large", item: "eggs", note: "cold" }
+      - { qty: "1 tbsp", item: "vanilla extract" }
+steps:
+  - "**Brittle:** Heat the oven to 350°F. Toast the pecans on a rimmed sheet, stirring halfway, until golden and fragrant, 8–13 min. Let cool. Line a rimmed sheet with parchment."
+  - "In a small saucepan over medium-low, stir the sugar, 4 tbsp butter and 2 tbsp water until the sugar dissolves. Raise to medium and simmer hard without stirring, swirling often, until deep amber, 6–10 minutes."
+  - "Off the heat, stir in the pecans, then quickly stir in the baking soda and salt (it will foam). Scrape onto the parchment and spread thin before it sets. Cool completely, 10–15 min, then chop into pea-sized bits."
+  - "**Cookies:** Put 1 stick of butter in the stand mixer bowl. Brown the other stick in a small saucepan, scraping constantly, until it foams and smells nutty, 4–7 min. Scrape it, browned bits and all, into the mixer bowl and let cool until it starts to firm up, 25–35 min."
+  - "In a food processor, pulse the flour, salt, baking soda, **half** the brittle and 1 cup oats until finely ground, 30–45 seconds."
+  - "Beat the butter with both sugars on medium until smooth but not fluffy, about 2 min. Add the eggs and vanilla and beat until satiny, 1 min."
+  - "Beat in the flour mixture on low until no dry spots remain, about 1 min. Mix in the rest of the brittle and the remaining 1 cup oats, then fold by hand to even it out."
+  - "Scoop ¼-cup (2 oz) portions onto a parchment-lined sheet, close together. Cover tightly and chill at least 12 hours (up to 48)."
+  - "Heat the oven to 350°F with racks in the upper and lower thirds. Place 6 dough balls on each of two parchment-lined sheets, 3 inches apart."
+  - "Bake until dark golden brown at the edges, 16–18 min, switching racks and rotating the sheets after 12 min. Rest 5 min on the sheets, then move to a rack. Repeat with the rest (warm sheets are fine)."
+---
+
+- Shortcut: skip the brittle and use 8 oz toffee bits (Heath Bits o' Brickle). Still toast the pecans; grind half into the flour mix and add the rest with the toffee.
+- Short on time? A couple of hours of chilling works, but the cookies come out less chewy.
+- Portioned dough keeps 2 days in the fridge or 2 months frozen. Bake from frozen, adding a minute or two.
+- Baked cookies keep 5 days airtight, or freeze up to 1 month.
