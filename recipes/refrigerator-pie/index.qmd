@@ -10,7 +10,7 @@ image: photo.jpg
 image-alt: "Slice of spinach and cheese quiche on a paper plate"
 time: 1 hr 15 min
 servings: One 9-inch pie
-categories: [Brunch, Eggs]
+categories: [Eggs]
 ingredients:
   - group: For the custard
     items:
