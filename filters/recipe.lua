@@ -401,9 +401,6 @@ function Pandoc(doc)
   elseif m.source and m.source.name then
     meta[#meta + 1] = "<span>" .. esc(str(m.source.name)) .. "</span>"
   end
-  if m.source and m.source.pinterest then
-    meta[#meta + 1] = '<a href="' .. esc(str(m.source.pinterest)) .. '" target="_blank" rel="noopener">Pinterest ↗</a>'
-  end
   if #meta > 0 then add('<div class="rb-meta">' .. table.concat(meta, "") .. "</div>") end
   add('<button type="button" class="rb-wake" aria-pressed="false" hidden><i></i>Keep screen on</button>')
   add("</div>")
