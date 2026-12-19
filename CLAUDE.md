@@ -36,7 +36,7 @@ date: 2026-12-10            # date added to the book
 source:
   name: NYT Cooking         # shown as the link text
   url: https://cooking.nytimes.com/recipes/...   # original recipe
-  # pinterest: https://pinterest.com/pin/...     # optional, if saved from a pin (shown as a "Pinterest" link)
+  # pinterest: https://pinterest.com/pin/...     # optional, if saved from a pin (kept for reference, not shown; `url` is always the actual recipe page)
 image: photo.jpg
 image-alt: "Bowl of white bean soup with kale"   # optional
 time: 45 min
