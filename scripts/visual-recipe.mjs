@@ -7,12 +7,15 @@
 // visual.json is a list of steps:
 //   alt     the step in words, for screen readers
 //   items   what goes in, left to right, at most 6: { icon, qty, name, prep }
+//           (only a join step can leave them out)
 //           prep is how it's cut, in a word or two ("grated", "chopped")
 //   vessel  what it goes into: a name from VESSELS
 //   size    optional, printed under the vessel ("8 in")
 //   top     optional { qty, name, drawing }: added last, on top. drawing is a
 //           name from TOPPINGS, "shreds" if left out
-//   oven    optional { time, temp }: "15" (minutes) and "450°F"
+//   oven    optional { time, temp, note }: "15" (minutes) and "450°F". note is
+//           one or two short lines underneath, only for what the drawing can't
+//           show: a different pan ("9 in springform") or stirring
 //   stove   optional { time, heat }: flames under the vessel, "30 min" and
 //           "simmer"; leave out time when there is none
 //   separate  optional, true when the step starts a new component in its own
@@ -50,7 +53,42 @@ const mushroom = path("M-8-22C-7-12-11-5-9 0H9C11-5 7-12 8-22Z") + path("M-27-22
 const leaf = path("M0-54C10-54 13-44 7-39C18-42 21-31 8-26C18-26 17-15 4-14L0-11L-4-14C-17-15-18-26-8-26C-21-31-18-42-7-39C-13-44-10-54 0-54Z") + open("M0 0V-44M0-20L-8-25M0-20L8-25M0-30L-8-35M0-30L8-35");
 // Dressing seen a little from above, so the liquid shows.
 const dressing = path("M-60-14C-58 12-38 30-18 30H18C38 30 58 12 60-14Z") + `<ellipse class="v-line" cx="0" cy="-14" rx="60" ry="13"/>`;
+// Side views of a tub and a jar, and a citrus half (r: size)
+const tub = path("M-22-34H22L18 0H-18Z") + path("M-25-41H25V-34H-25Z");
+const citrus = (r) => `<circle class="v-line" cx="0" cy="${-r}" r="${r}"/><circle class="v-line" cx="0" cy="${-r}" r="${r - 5}"/>` +
+  open([0, 60, 120].map((a) => { const x = (r - 5) * Math.sin((a * Math.PI) / 180), y = (r - 5) * Math.cos((a * Math.PI) / 180); return `M${x.toFixed(1)} ${(-r - y).toFixed(1)}L${(-x).toFixed(1)} ${(-r + y).toFixed(1)}`; }).join(""));
+const oat = path("M-9 0C-7-6 7-6 9 0C7 6-7 6-9 0Z") + open("M-5 0H5");
+const pecan = path("M0-13C9-13 11-5 10 1C9 9 4 13 0 13C-4 13-9 9-10 1C-11-5-9-13 0-13Z") + open("M0-9V9M-5-6Q-7 0-4 6M5-6Q7 0 4 6");
+const seed = path("M0-11C7-3 8 9 0 10C-8 9-7-3 0-11Z");
+const coconutChip = path("M-13 4C-12-8 8-12 14-3C6-5-4-2-8 7Z");
+const turned = (x, y, a, d, k = 1) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${d}</g>`;
+// boneless: a flat, uneven piece
+const boneless = path("M-29-15C-31-28-19-35-8-32C1-37 17-36 24-27C32-20 30-7 20-3C10 2-1-2-10 0C-20 2-28-5-29-15Z") + open("M-18-22Q-10-27-2-24M3-12Q12-10 19-16");
+const segment = path("M-12-5Q0 9 12-5Q0-9-12-5Z") + open("M-4-5L-3 0M4-5L3 0");
+const flakes = open("M-9-11l5-2M1-14l5 2M8-8l4-3M-4-6l5 1M-13-4l4 1M5-3l5 0");
+const heap = path("M-29 0C-24-12-12-24 0-25C12-24 24-12 29 0Z");
 const ICONS = {
+  oats: [[-19, -6, 0], [2, -6, 0], [22, -6, 0], [-9, -18, -14], [13, -18, 12], [2, -30, 0]].map(([x, y, a]) => turned(x, y, a, oat)).join(""),
+  pecans: turned(-14, -13, -12, pecan) + turned(14, -13, 14, pecan) + turned(0, -34, 80, pecan),
+  "pumpkin-seeds": [[-19, -10, -20], [0, -10, 8], [19, -10, 24], [-9, -30, 14], [11, -30, -12]].map(([x, y, a]) => turned(x, y, a, seed)).join(""),
+  "sunflower-seeds": [[-19, -10, -20], [0, -10, 8], [19, -10, 24], [-9, -30, 14], [11, -30, -12]].map(([x, y, a]) => turned(x, y, a, seed + open("M-2-4Q-4 2-2 7M2-4Q4 2 2 7"))).join(""),
+  coconut: [[-13, -7, 0], [14, -7, 14], [0, -21, -8], [-10, -34, 10]].map(([x, y, a]) => turned(x, y, a, coconutChip)).join(""),
+  "maple-syrup": open("M12-33C27-34 27-14 16-14") + path("M-5-43H5V-36C5-30 17-29 17-16V-5Q17 0 12 0H-12Q-17 0-17-5V-16C-17-29-5-30-5-36Z") + path("M-7-51H7V-43H-7Z") + path("M0-24L3-19L8-20L6-14L9-11L2-9V-5H-2V-9L-9-11L-6-14L-8-20L-3-19Z"),
+  miso: tub + open("M-13-15Q-6-21 0-15T13-15"),
+  "sour-cream": tub + path("M-10-22Q-2-31 1-26Q9-25 9-18Q5-11-1-12Q-11-11-10-22Z"),
+  mirin: path("M-5-46H5V-36C5-30 11-29 11-21V0H-11V-21C-11-29-5-30-5-36Z") + path("M-6-54H6V-46H-6Z") + path("M-11-18H11V-6H-11Z"),
+  grapefruit: citrus(27),
+  "chicken-boneless": boneless,
+  "chicken-sliced": [-21, -7, 7, 21].map((x) => turned(x, -17, 12, path("M-6-14Q0-19 6-14V13Q0 18-6 13Z"))).join(""),
+  yeast: path("M-17-38H17Q20-38 20-34V-4Q20 0 16 0H-16Q-20 0-20-4V-34Q-20-38-17-38Z") + path("M-18-47H18V-38H-18Z") + at(0, -8, flakes),
+  "pepper-flakes": heap + open("M-14-6l5-3M-3-5l5 2M9-8l6 2M-7-14l5 2M3-15l4-3M17-3l3 0"),
+  panko: heap + open("M-15-7h5v3M-2-5l3-4l3 4M10-9l5 2M-7-15l4 3M4-18l4 2"),
+  guinness: path("M-15-52H15C18-34 12-24 11 0H-11C-12-24-18-34-15-52Z") + open("M-16-39H16"),
+  cocoa: path("M-19-36H19V0H-19Z") + path("M-21-44H21V-36H-21Z") + path("M0-27C9-27 9-9 0-9C-9-9-9-27 0-27Z") + open("M1-27Q-4-18 0-9"),
+  eggs: turned(-13, -16, -8, path("M0-19C8-19 14-4 14 3C14 11 8 16 0 16C-8 16-14 11-14 3C-14-4-8-19 0-19Z")) + turned(14, -16, 8, path("M0-19C8-19 14-4 14 3C14 11 8 16 0 16C-8 16-14 11-14 3C-14-4-8-19 0-19Z")),
+  vanilla: path("M-5-35H5V-30C12-29 13-26 13-21V0H-13V-21C-13-26-12-29-5-30Z") + path("M-7-46H7V-35H-7Z") + path("M-13-19H13V-6H-13Z"),
+  "baking-soda": path("M-18-42L-12-48H24L18-42Z") + path("M18-42L24-48V-6L18 0Z") + path("M-18-42H18V0H-18Z") + text(0, -17, "SODA", "v-sp"),
+  "cream-cheese": path("M-30-16L-20-27H31L21-16Z") + path("M-30-16H21V0H-30Z") + path("M21-16L31-27V-11L21 0Z") + open("M-16-16V0M7-16V0"),
   asparagus: [-17, 17, 0].map((a) => `<g transform="rotate(${a}) translate(0 ${a ? -51 : -55}) rotate(-90)">${spear(a ? 51 : 55)}</g>`).join("") + path("M-11-21Q0-18 11-21L9-12Q0-9-9-12Z"),
   cauliflower:
     path("M-22-20A11 11 0 0 1-23-39A12 12 0 0 1-10-52A12 12 0 0 1 10-52A12 12 0 0 1 23-39A11 11 0 0 1 22-20Z") +
@@ -148,7 +186,27 @@ const TOPPINGS = {
   rings: [[-36, -40], [-13, -43], [12, -43], [35, -40]].map(([x, y]) => dot(x, y, 4)).join(""),
 };
 ICONS.filling = at(0, -16, pot([[-30, -20, chickenShred], [-8, -18, pea], [10, -20, chickenShred], [32, -18, pimentoDice], [0, 0, sauce]]), 0.5);
+const potatoWhole = path("M-17 6C-19-6-9-12 1-11C11-12 19-5 17 5Q0 12-17 6Z") + open("M-9-1l3 2M2-6l4 1M10 1l2-2");
+const bubbles = (list) => list.map(([x, y, r]) => dot(x, y, r)).join("");
+// Stand mixer: head and stand behind the bowl.
+const mixer = (food) =>
+  path("M-6-34V-20H-14V-34Z") + food + path("M-44-6H22C21 10 12 22 2 22H-24C-34 22-43 10-44-6Z") +
+  path("M36 22V-28H58V22Z") + path("M-34-50Q-34-60-22-60H42Q60-60 60-44V-28H-22Q-34-28-34-40Z") + path("M-38 22H62Q66 22 66 30H-42Q-42 22-38 22Z");
+const cakeStand = path("M-62 16H62Q58 24 48 24H-48Q-58 24-62 16Z") + path("M-9 24H9L16 34H-16Z");
 const VESSELS = {
+  "bowl-granola-dry": bowl([[-38, -20, oat], [-19, -25, seed], [0, -22, pecan], [19, -25, oat], [38, -21, seed]].map(([x, y, d], i) => turned(x, y, [0, 20, 70, -10, -30][i], d, 0.85)).join("")),
+  "bowl-granola": bowl([[-38, -21, crumb], [-20, -26, oat], [0, -24, crumb], [20, -27, pecan], [38, -21, crumb]].map(([x, y, d], i) => turned(x, y, [0, 15, 0, 60, 0][i], d, 0.95)).join("")),
+  "bowl-miso-butter": dressing + spoon,
+  "baking-dish-chicken": bakingDish("") + [[-34, -9], [0, -9], [34, -9]].map(([x, y]) => at(x, y, boneless, 0.55)).join("") + path("M-56-10H56L50 22Q49 27 44 27H-44Q-49 27-50 22Z"),
+  "baking-dish-grapefruit": at(-34, -11, segment) + at(-11, -14, segment) + at(12, -11, segment) + at(35, -14, segment) + bakingDish(""),
+  "platter-chicken-arugula": platter([[-40, -1, leaf, 0.36, -30], [40, 0, leaf, 0.36, 30], [-27, 14, leaf, 0.3, -20], [27, 14, leaf, 0.3, 20]].map(([x, y, d, k, a]) => turned(x, y, a, d, k)).join("") + [-21, -7, 7, 21].map((x) => turned(x, 0, 14, path("M-6-12Q0-16 6-12V11Q0 15-6 11Z"))).join("")),
+  "pot-potatoes": pot([[-34, -20, potatoWhole], [0, -22, potatoWhole], [34, -20, potatoWhole]]),
+  mixer: at(0, 3, mixer(path("M-40-6Q-32-20-20-15Q-9-23 2-14Q14-16 18-6Z")), 0.9),
+  "pot-guinness-butter": pot([[-26, -19, path("M-9-6H9V7H-9Z")], [18, -19, path("M-9-6H9V7H-9Z")]]) + bubbles([[-6, -20, 3], [2, -26, 2.5], [38, -20, 3]]),
+  "pot-batter": pot([[0, 0, sauce]]) + `<g transform="translate(22 -14) rotate(24)">${path("M-2-22H2V-52H-2Z")}${path("M0 0C-13-4-9-20 0-22C9-20 13-4 0 0Z")}${open("M0-1V-21")}</g>` + path("M-54-16H54V20Q54 30 44 30H-44Q-54 30-54 20Z"),
+  "bowl-frosting": bowl(path("M-52-14C-54-26-38-31-29-26C-24-38-8-39-4-32C4-44 22-39 21-30C34-36 50-28 50-14Z") + open("M-24-20q7-6 14-2M8-24q7-5 14 0")),
+  "cake-frosted": cakeStand + path("M-46-18H46V16H-46Z") + path("M-49-14C-54-28-40-31-31-28C-20-34-8-32 0-29C12-34 24-32 31-28C42-31 54-27 49-14C44-8 38-9 34-14C28-8 20-8 15-13C8-7-2-8-7-13C-13-8-22-8-26-13C-32-7-44-7-49-14Z"),
+  "sheet-pan-florets-panko": sheetPan(floret) + open("M-50-10l3-2M-30-16l3 1M-2-17l4 1M29-16l3-1M48-10l3 2M-57 10l3 1M-19 6l3-2M19 6l3 2M57 11l3-1M-20 14l3 1M20 14l3-1M-4 -5l3 1"),
   "sheet-pan-florets": sheetPan(floret),
   "sheet-pan-chicken-gnocchi": emptySheetPan + chickenAndGnocchi,
   "bowl-dressing": dressing + dot(-34, -14, 2.5) + dot(-18, -9, 2.5) + dot(38, -13, 2.5) + spoon,
@@ -171,9 +229,9 @@ const VESSELS = {
   "baking-dish-biscuits": bakingDish(at(0, -4, biscuit, 0.9)),
   "pot-stew": pot([[-39, -22, potatoChunk], [-18, -21, crumb], [2, -22, potatoChunk], [22, -22, carrotChunk], [41, -21, crumb]]),
 };
-const oven = ({ time, temp }) =>
+const oven = ({ time, temp, note }) =>
   path("M-50-50H50V50H-50Z") + open("M-50-31H50") + dot(-37, -40.5, 3) + dot(37, -40.5, 3) + open("M-14-40.5H14") +
-  path("M-38-20H38V38H-38Z") + text(0, 11, time, "v-time") + text(0, 27, "min", "v-unit") + text(0, 76, temp, "v-deg");
+  path("M-38-20H38V38H-38Z") + text(0, 11, time, "v-time") + text(0, 27, "min", "v-unit") + text(0, 76, temp, "v-deg") + [note ?? []].flat().map((line, i) => text(0, 94 + i * 16, line, "v-name")).join("");
 const flame = path("M1-12C2-6 9-3 8 3C7 10-7 10-8 3C-8-1-6-3-5-6C-4-3-3-2-1-3C-3-7-1-10 1-12Z", "v-flow");
 const stove = ({ time, heat }) =>
   [-26, 0, 26].map((x) => at(x, 47, flame)).join("") + (time ? text(0, 80, time, "v-time") : "") + (heat ? text(0, time ? 101 : 80, heat, "v-deg") : "");
@@ -184,7 +242,7 @@ const ROW = 70; // ingredients stand here
 const GATHER = 128; // red line under the ingredients
 const PITCH = 78; // between ingredients
 const PREP = 15; // everything below moves down this much when there is a prep line
-const footRoom = (steps) => (steps.some((s) => s.stove?.time && s.stove.heat) ? 108 : 86); // below the main line
+const footRoom = (steps) => (steps.some((s) => s.oven?.note) ? 118 : steps.some((s) => s.stove?.time && s.stove.heat) ? 108 : 86); // below the main line
 const prepRoom = (items) => (items.some((i) => i.prep) ? PREP : 0);
 
 const right = (x, y) => flow(`M${x - 17} ${y}H${x + 17}M${x + 9} ${y - 7}L${x + 17} ${y}L${x + 9} ${y + 7}`);
@@ -198,12 +256,12 @@ const drawItems = (items, x) => items.map(({ icon, qty, name, prep }, i) =>
   at(x(i), ROW, pick(ICONS, icon)) + (qty ? text(x(i), 94, qty, "v-qty") : "") + (name ? text(x(i), 111, name, "v-name") : "") + (prep ? text(x(i), 127, prep, "v-prep") : "")).join("");
 
 // cx: middle of the ingredient row, vx: vessel, ox: oven
-function drawStep({ items, vessel, size, top, oven: bake, stove: burner }, { cx, vx, ox, pitch = PITCH, main = MAIN, gather = GATHER }) {
+function drawStep({ items = [], vessel, size, top, oven: bake, stove: burner }, { cx, vx, ox, pitch = PITCH, main = MAIN, gather = GATHER }) {
   const x = (i) => cx + (i - (items.length - 1) / 2) * pitch;
   let s = drawItems(items, x);
   const end = pitch * 0.36, tip = main - 60;
   if (items.length > 1) s += flow(`M${Math.min(x(0) - end, vx)} ${gather}H${x(items.length - 1) + end}`);
-  s += flow(`M${vx} ${gather}V${tip}M${vx - 7} ${tip - 8}L${vx} ${tip}L${vx + 7} ${tip - 8}`);
+  if (items.length) s += flow(`M${vx} ${gather}V${tip}M${vx - 7} ${tip - 8}L${vx} ${tip}L${vx + 7} ${tip - 8}`);
   s += at(vx, main, pick(VESSELS, vessel) + (top ? pick(TOPPINGS, top.drawing ?? "shreds") : ""));
   if (top) {
     s += text(vx + 64, gather + 37, top.qty, "v-qty") + text(vx + 64, gather + 54, top.name, "v-name");
@@ -217,7 +275,7 @@ function drawStep({ items, vessel, size, top, oven: bake, stove: burner }, { cx,
 
 const svg = (w, h, alt, body, left = 0) => `<svg viewBox="${left} 0 ${w} ${h}" role="img" aria-label="${esc(alt)}">\n${body}</svg>`;
 
-const half = (s) => Math.max(((s.items.length - 1) / 2) * PITCH + (s.items.length > 5 ? 42 : 34), 70);
+const half = ({ items = [] }) => Math.max(((items.length - 1) / 2) * PITCH + (items.length > 5 ? 42 : 34), 70);
 const altOf = (steps) => steps.map((s) => s.alt).join(" ");
 const stations = (s) => (s.oven ? 2 : 1);
 const lineStations = (steps) => steps.reduce((n, s) => n + stations(s), 0);
@@ -228,7 +286,7 @@ const gapFor = (steps) => steps.slice(1).reduce((gap, s, i) => Math.max(gap, (ha
 // shared: { start, gap } when there are several lines, so they line up.
 function drawWide(steps, shared) {
   let gap = shared?.gap ?? gapFor(steps);
-  const drop = prepRoom(steps.flatMap((s) => s.items));
+  const drop = prepRoom(steps.flatMap((s) => s.items ?? []));
   const main = (steps.some((s) => s.top) ? MAIN : MAIN - 30) + drop;
   let cx = shared?.start ?? half(steps[0]) + 8, vx = cx, width = 0, body = "";
   // A long first row would leave a hole under its left end: start the main
@@ -246,7 +304,7 @@ function drawWide(steps, shared) {
       cx = vx;
     }
     body += drawStep(s, { cx, vx, ox, main, gather: GATHER + drop });
-    width = Math.max(width, vx + half(s) + 8, s.oven ? ox + 64 : 0);
+    width = Math.max(width, vx + half(s) + 8, s.oven ? ox + (s.oven.note ? 76 : 64) : 0);
     vx += gap * stations(s);
   });
   return { w: width, h: main + footRoom(steps), main, body };
@@ -281,6 +339,7 @@ function drawLines(lines) {
 
 // Phones: one row per step. Six ingredients stand in two rows of three.
 function drawNarrow(s) {
+  if (!s.items) return svg(360, 60 + footRoom([s]), s.alt, drawStep(s, { vx: 180, main: 60 }));
   if (s.items.length > 5) {
     const first = s.items.slice(0, 3), extra = 116 + prepRoom(first), rest = { ...s, items: s.items.slice(3) };
     const { h, body } = narrowBody(rest);
@@ -301,6 +360,7 @@ if (!slug) { console.error("usage: node scripts/visual-recipe.mjs <slug>"); proc
 const dir = fileURLToPath(new URL(`../recipes/${slug}/`, import.meta.url));
 const steps = JSON.parse(readFileSync(dir + "visual.json", "utf8"));
 steps.forEach((s, i) => {
+  if (s.join && !s.items) return;
   if (!s.items?.length || s.items.length > 6) throw new Error(`step ${i + 1}: needs 1 to 6 items, has ${s.items?.length ?? 0}`);
 });
 const lines = [];

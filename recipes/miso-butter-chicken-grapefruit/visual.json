@@ -1,0 +1,38 @@
+[
+  {
+    "alt": "Whisk the melted butter, miso, mirin and grated grapefruit zest until smooth.",
+    "items": [
+      { "icon": "butter", "qty": "3 tbsp", "name": "butter", "prep": "melted" },
+      { "icon": "miso", "qty": "3 tbsp", "name": "white miso" },
+      { "icon": "mirin", "qty": "2 tbsp", "name": "mirin" },
+      { "icon": "grapefruit", "qty": "1 tbsp", "name": "grapefruit", "prep": "zest" }
+    ],
+    "vessel": "bowl-miso-butter"
+  },
+  {
+    "alt": "Salt the chicken in a 9-by-13-inch broiler-safe dish and rub with the miso butter. Roast on the upper rack 20 to 25 min at 425°F.",
+    "items": [
+      { "icon": "chicken-boneless", "qty": "1½–2 lb", "name": "chicken", "prep": "thighs" },
+      { "icon": "salt", "name": "salt" }
+    ],
+    "vessel": "baking-dish-chicken",
+    "size": "9 × 13 in",
+    "oven": { "time": "20–25", "temp": "425°F", "note": "upper rack" }
+  },
+  {
+    "alt": "Take the chicken out. Squeeze the juice from the grapefruit peels into the dish, scrape up the browned bits and stir in the grapefruit pieces.",
+    "items": [
+      { "icon": "grapefruit", "qty": "1", "name": "grapefruit", "prep": "pieces + juice" }
+    ],
+    "vessel": "baking-dish-grapefruit"
+  },
+  {
+    "alt": "Lay the arugula on a platter and salt it. Top with the sliced chicken and the grapefruit sauce.",
+    "items": [
+      { "icon": "arugula", "qty": "4–5 oz", "name": "arugula" },
+      { "icon": "salt", "name": "salt" },
+      { "icon": "chicken-sliced", "name": "chicken", "prep": "sliced" }
+    ],
+    "vessel": "platter-chicken-arugula"
+  }
+]
