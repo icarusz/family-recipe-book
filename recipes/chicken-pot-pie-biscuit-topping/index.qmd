@@ -10,6 +10,7 @@ image-alt: "Chicken pot pie topped with golden brown drop biscuits"
 time: 3 hr 40 min
 servings: 6
 categories: [Chicken, Baking]
+visual: visual.html
 ingredients:
   - group: For the chicken and stock
     items:

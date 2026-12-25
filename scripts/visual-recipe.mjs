@@ -62,6 +62,22 @@ const ICONS = {
   sugar: path("M-19-25Q-11-41 0-41Q11-41 19-25Z") + path("M-26-25H26C26-9 16 0 8 0H-8C-16 0-26-9-26-25Z") + open("M-6-32h.1M4-34h.1M8-29h.1"),
   water: path("M-15-44H15L11 0H-11Z") + open("M-14-31Q-7-35 0-31T14-31"),
   "soy-sauce": path("M-5-42H5C5-33 16-29 16-14V0H-16V-14C-16-29-5-33-5-42Z") + path("M-7-51H7V-42H-7Z") + path("M-16-19H16V-6H-16Z"),
+  celery: open("M-9-34L-20-52M-9-36L-6-55M9-36L6-53M9-34L20-50") + path("M-15-36Q0-42 15-36L10 0H-10Z") + open("M-7-36L-5-3M0-37V-3M7-36L5-3"),
+  thyme: open("M0 0Q3-26-3-52") + [[-9, 1], [-20, 2], [-31, 1], [-42, -1]].map(([y, x]) => path(`M${x} ${y}Q${x - 7} ${y - 11} ${x - 14} ${y - 6}Q${x - 9} ${y + 2} ${x} ${y}ZM${x} ${y}Q${x + 7} ${y - 11} ${x + 14} ${y - 6}Q${x + 9} ${y + 2} ${x} ${y}Z`)).join(""),
+  parsley: open("M0 0V-28M0-10Q-10-16-14-26M0-10Q10-16 14-26") + [[-15, -28], [15, -28], [0, -39]].map(([x, y]) => at(x, y, path("M0 9Q-5 10-6 5Q-14 5-11-2Q-13-10-5-9Q0-16 5-9Q13-10 11-2Q14 5 6 5Q5 10 0 9Z"))).join(""),
+  "bay-leaf": path("M-20-4C-26-26-6-46 22-48C26-22 8 0-20-4Z") + open("M-27 2L12-38M-8-17L-10-29M-8-17L5-15M2-28L1-38M2-28L13-27"),
+  butter: path("M-28-18L-16-30H28L16-18Z") + path("M-28-18H16V0H-28Z") + path("M16-18L28-30V-12L16 0Z") + open("M-13-18V-11M2-18V-11"),
+  "butter-cubes": [[-15, 0], [15, 0], [0, -21]].map(([x, y]) => at(x, y, path("M-12-13L-7-19H12L7-13Z") + path("M-12-13H7V0H-12Z") + path("M7-13L12-19V-6L7 0Z"))).join(""),
+  flour: path("M-19-42Q0-47 19-42L21 0H-21Z") + path("M-19-42L-16-52H16L19-42Q0-47-19-42Z") + open("M0-9V-31M0-13Q-8-14-9-21Q-1-20 0-13Q8-14 9-21Q1-20 0-13M0-23Q-8-24-9-31Q-1-30 0-23Q8-24 9-31Q1-30 0-23"),
+  gelatin: path("M-17-46H17V0H-17Z") + open("M-17-39H17M-17-6H17M-6-20h.1M4-25h.1M7-16h.1M-3-13h.1M-5-29h.1"),
+  peas: path("M-30-28C-20-2 20-2 30-28C18-18-18-18-30-28Z") + [[-15, -19], [0, -16], [15, -19]].map(([x, y]) => dot(x, y, 6.5)).join("") + open("M30-28Q35-32 33-38"),
+  pimento: path("M-2-38C-12-45-27-36-23-19C-20-5-10 1 0-3C10 1 20-5 23-19C27-36 12-45 2-38Z") + open("M0-39Q0-47 7-50M-9-33Q-13-18-5-7M9-33Q13-18 5-7"),
+  worcestershire: path("M-4-46H4V-34C4-28 12-27 12-19V0H-12V-19C-12-27-4-28-4-34Z") + path("M-6-54H6V-46H-6Z") + path("M-12-17H12V-5H-12Z"),
+  "shredded-chicken": [[-14, -5, -8], [13, -5, 10], [0, -17, -4], [-11, -28, 12], [12, -29, -14]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})">${path("M-15-3Q-6-7 3-5L16-6Q13-1 15 3Q4 2-4 4L-15 3Q-12 0-15-3Z") + open("M-8 0L7-1")}</g>`).join(""),
+  salt: shaker(0, "S"),
+  pepper: shaker(0, "P"),
+  "baking-powder": path("M-17-40H17V0H-17Z") + path("M-19-48H19V-40H-19Z") + path("M-17-30H17V-11H-17Z") + text(0, -16.5, "BP", "v-sp"),
+  "biscuit-dough": path("M-24 0C-32-9-25-19-18-19C-18-31-5-36 1-31C11-37 22-28 19-19C29-17 30-5 23 0Z") + open("M-13-16q4-5 9-3M4-23q5-2 8 2M3-8q5-3 9 0"),
   chili: path("M-17-34Q-7-41 0-31Q7-12 26-5Q3 3-11-12Q-20-23-17-34Z") + open("M-13-37Q-14-44-21-46"),
 };
 
@@ -88,6 +104,15 @@ const potatoChunk = path("M-11-5L2-11L12-4V8H-11Z") + open("M-11-5L1-1L12-4M1-1V
 const pot = (food) =>
   food.map(([x, y, f]) => at(x, y, f)).join("") +
   path("M-52-6H-62Q-67-6-67-1V3Q-67 8-62 8H-52ZM52-6H62Q67-6 67-1V3Q67 8 62 8H52Z") + path("M-54-16H54V20Q54 30 44 30H-44Q-54 30-54 20Z");
+const celerySlice = open("M-6 5C-8-7 8-7 6 5M-2 5C-3-1 3-1 2 5");
+const poachedThigh = at(0, 6, thigh, 0.55);
+const pea = dot(0, 0, 4.5);
+const pimentoDice = path("M-6-4L4-6L6 4L-4 6Z");
+const chickenShred = path("M-13-2Q-3-7 13-5L11 3Q-2 1-12 5Z") + open("M-6 0L6-1");
+const sauce = path("M-54-10Q-40-18-27-12T0-12T27-12T54-10V0H-54Z");
+// Mixing bowl: the food shows above the rim.
+const bowl = (food) => food + path("M-60-16H60C58 12 38 30 18 30H-18C-38 30-58 12-60-16Z") + open("M-53-8H53");
+const biscuit = path("M-15 9C-20 1-15-6-10-6C-8-14 3-15 6-10C14-12 19-2 15 9Z") + open("M-6-4q4-3 7-1");
 const TOPPINGS = {
   shreds: open("M-40-39l7-4M-20-41l7 4M-3-39l7-4M14-42l7 4M33-39l7-4"),
   rings: [[-36, -40], [-13, -43], [12, -43], [35, -40]].map(([x, y]) => dot(x, y, 4)).join(""),
@@ -98,6 +123,14 @@ const VESSELS = {
   "baking-dish-florets": bakingDish(floret),
   "pot-beef": pot([-40, -20, 0, 20, 40].map((x, i) => [x, i % 2 ? -23 : -20, crumb])),
   "pot-beef-vegetables": pot([[-41, -21, carrotChunk], [-20, -21, crumb], [0, -22, onionSlice], [20, -21, crumb], [41, -21, carrotChunk]]),
+  "pot-chicken-vegetables": pot([[-20, -22, poachedThigh], [20, -22, poachedThigh], [-42, -21, carrotChunk], [0, -21, celerySlice], [42, -21, onionSlice]]),
+  "pot-roux": pot([[0, 0, sauce]]),
+  "pot-roux-vegetables": pot([[-38, -20, onionSlice], [-13, -21, carrotChunk], [13, -20, celerySlice], [38, -21, carrotChunk], [0, 0, sauce]]),
+  "pot-filling": pot([[-40, -17, pea], [-26, -19, carrotChunk], [-9, -17, pimentoDice], [7, -18, pea], [23, -18, celerySlice], [40, -17, pimentoDice], [0, 0, sauce]]),
+  "pot-filling-chicken": pot([[-39, -20, chickenShred], [-19, -18, pea], [0, -21, chickenShred], [19, -18, pimentoDice], [39, -20, chickenShred], [0, 0, sauce]]),
+  "bowl-crumbs": bowl([-38, -13, 13, 38].map((x, i) => at(x, i % 3 ? -23 : -18, crumb)).join("")),
+  "bowl-dough": bowl(path("M-46-12C-50-27-34-34-24-30C-16-42 4-42 10-34C24-42 40-32 38-25C48-24 50-16 46-12Z") + open("M-26-22q6-5 12-2M4-27q7-4 13 1")),
+  "baking-dish-biscuits": bakingDish(at(0, -4, biscuit, 0.9)),
   "pot-stew": pot([[-39, -22, potatoChunk], [-18, -21, crumb], [2, -22, potatoChunk], [22, -22, carrotChunk], [41, -21, crumb]]),
 };
 const oven = ({ time, temp }) =>
@@ -147,6 +180,7 @@ const svg = (w, h, alt, body, left = 0) => `<svg viewBox="${left} 0 ${w} ${h}" r
 
 const half = (s) => Math.max(((s.items.length - 1) / 2) * PITCH + (s.items.length > 5 ? 42 : 34), 70);
 const stations = (s) => (s.oven ? 2 : 1);
+const lineStations = (steps) => steps.reduce((n, s) => n + stations(s), 0);
 // Between neighbours on the main line.
 const gapFor = (steps) => steps.slice(1).reduce((gap, s, i) => Math.max(gap, (half(steps[i]) + half(s) + 24) / stations(steps[i])), 192);
 
@@ -156,7 +190,7 @@ function drawWide(steps, shared) {
   let gap = shared?.gap ?? gapFor(steps);
   const drop = prepRoom(steps.flatMap((s) => s.items));
   const main = (steps.some((s) => s.top) ? MAIN : MAIN - 30) + drop;
-  let cx = shared?.start ?? half(steps[0]) + 8, vx = cx, width = 0, body = "";
+  let cx = shared ? shared.start + ((shared.stations - lineStations(steps)) * gap) / 2 : half(steps[0]) + 8, vx = cx, width = 0, body = "";
   // A long first row would leave a hole under its left end: start the main
   // line near the left edge instead and stretch it to the same right end.
   if (!shared && cx > 200) {
@@ -175,7 +209,7 @@ function drawWide(steps, shared) {
   return svg(w, main + footRoom(steps), steps.map((s) => s.alt).join(" "), body, shared ? shared.left : 0);
 }
 
-// Several lines get the same columns and the same scale, centred.
+// Several lines get the same spacing and the same scale, each one centred.
 function shareColumns(lines) {
   if (lines.length < 2) return;
   const start = Math.max(...lines.map(([s]) => half(s))) + 8, gap = Math.max(...lines.map(gapFor));
@@ -184,7 +218,7 @@ function shareColumns(lines) {
     return Math.max(vx + half(last) + 8, last.oven ? vx + gap + 64 : 0);
   }));
   const width = Math.max(end, 700);
-  return { start, gap, width, left: (end - width) / 2 };
+  return { start, gap, width, left: (end - width) / 2, stations: Math.max(...lines.map(lineStations)) };
 }
 
 // Phones: one row per step. Six ingredients stand in two rows of three.
