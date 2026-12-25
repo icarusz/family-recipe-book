@@ -1,0 +1,21 @@
+[
+  {
+    "alt": "Soak the potatoes in salted water for about 1 hour. Change the water, bring to a boil over medium-high and cook 45 min.",
+    "items": [
+      { "icon": "potato", "qty": "4 large", "name": "potatoes", "prep": "soaked 1 hr" },
+      { "icon": "water", "name": "fresh water" }
+    ],
+    "vessel": "pot-potatoes",
+    "stove": { "time": "45 min", "heat": "medium-high" }
+  },
+  {
+    "alt": "Mix the sour cream, softened butter, salt and pepper in a stand mixer with two of the peeled potatoes, then add the rest one at a time.",
+    "items": [
+      { "icon": "sour-cream", "qty": "1 cup", "name": "sour cream" },
+      { "icon": "butter", "qty": "1½ sticks", "name": "butter", "prep": "softened" },
+      { "icon": "salt-pepper" },
+      { "icon": "potato", "qty": "1 at a time", "name": "potatoes", "prep": "peeled" }
+    ],
+    "vessel": "mixer"
+  }
+]

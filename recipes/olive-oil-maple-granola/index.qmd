@@ -11,6 +11,7 @@ image-alt: "Granola with pecans, seeds and coconut chips"
 time: 55 min
 servings: About 7 cups
 categories: [Breakfast, S tier]
+visual: visual.html
 ingredients:
   - { qty: "3 cups", item: "old-fashioned rolled oats" }
   - { qty: "1¼ cups", item: "raw pecans", note: "whole or coarsely chopped" }
