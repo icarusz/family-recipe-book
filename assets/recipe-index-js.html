@@ -10,9 +10,7 @@
     var el = document.querySelector(".quarto-listing-category .category.active");
     // Quarto stores the category name URI-encoded, then base64.
     var tag = el ? decodeURIComponent(atob(el.getAttribute("data-category") || "")) : "";
-    // The board has no button for tier tags ("S tier"), so those open it with everything.
-    var hash = !tag ? "" : /^[SABC] tier$/i.test(tag) ? "#all" : "#tags=" + encodeURIComponent(tag);
-    link.setAttribute("href", base + hash);
+    link.setAttribute("href", base + (tag ? "#tags=" + encodeURIComponent(tag) : ""));
   }
   // pointerdown covers "open in new tab"; click covers the keyboard.
   link.addEventListener("pointerdown", setHref);
