@@ -1,0 +1,26 @@
+[
+  {
+    "alt": "Toss small cauliflower florets with oil, salt and pepper. Roast 15 min at 450°F.",
+    "items": [
+      { "icon": "cauliflower", "qty": "1 large", "name": "cauliflower" },
+      { "icon": "oil", "qty": "3 tbsp", "name": "olive oil" },
+      { "icon": "salt-pepper" }
+    ],
+    "vessel": "sheet-pan-florets",
+    "oven": { "time": "15", "temp": "450°F" }
+  },
+  {
+    "alt": "Stir Cheddar, cream, garlic, cayenne, salt and pepper into the cauliflower in an 8-inch dish. Top with the last of the Cheddar. Roast 15 to 20 min at 450°F.",
+    "items": [
+      { "icon": "cheese", "qty": "1¼ cups", "name": "Cheddar" },
+      { "icon": "carton", "qty": "1 cup", "name": "cream" },
+      { "icon": "garlic", "qty": "1 clove", "name": "garlic" },
+      { "icon": "chili", "qty": "¼ tsp", "name": "cayenne" },
+      { "icon": "salt-pepper" }
+    ],
+    "vessel": "baking-dish-florets",
+    "size": "8 in",
+    "top": { "qty": "¼ cup", "name": "Cheddar on top" },
+    "oven": { "time": "15–20", "temp": "450°F" }
+  }
+]
