@@ -13,6 +13,7 @@ recipes/<slug>/index.qmd one folder per recipe; put its photo in the same folder
 filters/recipe.lua       turns recipe front matter into the page layout
 theme/prep-list*.scss    "Prep List" design (light + dark)
 tier-list.qmd            Tier list page (drag recipes between S/A/B/C)
+scripts/visual-recipe.mjs draws a recipe's Visual tab from its visual.json
 assets/                  listing templates, recipe page + tier list JS, placeholder image
 ```
 
@@ -93,13 +94,15 @@ vinegar, common dried spices...). `staple: false` keeps an item on the To buy
 list. A group whose name says "pick one", "choose one" or "optional" is listed
 on its own so the alternatives aren't all copied.
 
-Visual tab (optional, `#visual`): `visual: visual.html` shows line drawings from
-a file in the recipe's folder. It holds inline SVG in two layouts: `.rb-vis-wide`
-(iPad and wider, one line) and `.rb-vis-narrow` (phones, one `<li>` per step).
-Copy `recipes/cauliflower-mac-and-cheese/visual.html` as the starting point; the
-`v-*` classes are styled in `theme/prep-list.scss`. Keep it terse:
+Visual tab (optional, `#visual`): `visual: visual.html` shows line drawings of
+the recipe. Describe the steps in `recipes/<slug>/visual.json`, then run
+`node scripts/visual-recipe.mjs <slug>` to write `visual.html`, and commit both.
+The icons, vessels, layout and JSON fields are in that script; add new icons
+there. iPad and wider gets one line (up to two steps per line), phones get one
+row per step. Keep it terse:
 
-- Pans and ovens sit on one horizontal line, joined by arrows; ingredients feed in from above.
+- Pans and ovens sit evenly spaced on one horizontal line, joined by arrows.
+- Ingredients stand in one row above; one red line gathers them and one arrow drops them in.
 - The oven has the time in its window and the temperature underneath.
 - Words are only amounts and ingredient names, no captions.
 - Never draw preheating, moving food between pans, resting or serving.
