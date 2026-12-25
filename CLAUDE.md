@@ -14,7 +14,7 @@ filters/recipe.lua       turns recipe front matter into the page layout
 theme/prep-list*.scss    "Prep List" design (light + dark)
 tier-list.qmd            Tier list page (drag recipes between S/A/B/C)
 scripts/visual-recipe.mjs draws a recipe's Visual tab from its visual.json
-assets/                  listing templates, recipe page + tier list JS, placeholder image
+assets/                  listing templates, recipe page + comments + tier list JS, placeholder image
 ```
 
 Preview locally with `quarto preview`.
@@ -135,6 +135,28 @@ data:
 Steps: one string per step, rewritten concisely in our own words. Markdown is
 allowed. Durations like `5 min`, `40–45 minutes`, `1 hour` are highlighted
 automatically.
+
+## Comments
+
+Every recipe page ends with a **Comment** button and the comments, newest first,
+under all tabs. They live in `recipes/<slug>/comments.json`, created by the first
+comment. Keep that file when a recipe is edited, and move it along if the folder
+is renamed:
+
+```json
+[
+  { "date": "2026-12-25T22:10:00.000Z", "text": "Doubled the garlic. Better." }
+]
+```
+
+Submit commits to `main` with the same family code as the Tier list (asked once
+per device). The page shows the comments it was built with, then fetches the file
+from GitHub so new ones appear before the site republishes. To edit or delete a
+comment, change the file. **Speak** uses the browser's speech recognition and is
+hidden where there is none. The repo is public, so comments are too.
+
+`assets/comments-js.html` is the page script; `assets/family-save-js.html` holds
+the key unlocking and GitHub calls shared with the Tier list.
 
 ## Tier list
 

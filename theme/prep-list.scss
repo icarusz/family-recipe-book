@@ -256,6 +256,40 @@ body { -webkit-text-size-adjust: 100%; }
   .rb-vis-narrow { display: none; }
 }
 
+// ---------- Comments (assets/comments-js.html) ----------
+.rb-comments {
+  border-top: 1px solid var(--rb-line); padding-top: 22px; margin-top: 10px; max-width: 720px;
+  [hidden] { display: none !important; }
+  button {
+    font: 600 .92rem/1 var(--bs-body-font-family); color: var(--rb-fg); background: none;
+    border: 1px solid var(--rb-line); border-radius: 2px; min-height: 44px; padding: 0 16px;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    &:focus-visible { outline: 2px solid var(--rb-accent); outline-offset: 2px; }
+    &:disabled { opacity: .5; cursor: default; }
+  }
+  .rb-comment-open, button[type=submit] { background: var(--rb-accent); border-color: var(--rb-accent); color: var(--rb-on-accent); }
+  textarea, input {
+    width: 100%; font: 400 1rem/1.5 var(--bs-body-font-family); padding: 10px 12px;
+    border: 1px solid var(--rb-muted); border-radius: 2px; background: var(--rb-bg); color: var(--rb-fg);
+    &:focus-visible { outline: 2px solid var(--rb-accent); outline-offset: -1px; }
+  }
+  textarea { display: block; resize: vertical; min-height: 100px; }
+}
+.rb-comment-code { margin-top: 10px; p { margin: 0 0 8px; font-size: .92rem; } input { max-width: 320px; } }
+.rb-comment-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.rb-comment-mic {
+  display: inline-flex; align-items: center; gap: 8px;
+  svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .rb-comments &[aria-pressed="true"] { color: var(--rb-accent); border-color: var(--rb-accent); }
+}
+.rb-comment-msg { margin: 10px 0 0; font-size: .88rem; color: var(--rb-muted); &:empty { display: none; } }
+.rb-comment-list {
+  list-style: none; margin: 18px 0 0; padding: 0;
+  li { border-top: 1px solid var(--rb-line); padding: 12px 0 14px; }
+  time { font-family: var(--rb-mono); font-size: .78rem; color: var(--rb-muted); }
+  p { margin: 4px 0 0; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+
 // iPad and wider: ingredients beside steps
 .rb-top, .rb-body { display: flex; flex-direction: column; gap: 22px; }
 .rb-body { gap: 28px; }
@@ -271,7 +305,7 @@ body { -webkit-text-size-adjust: 100%; }
 }
 
 @media print {
-  .rb-wake, .navbar, .rb-tabs, .rb-sec h2 button { display: none !important; }
+  .rb-wake, .navbar, .rb-tabs, .rb-sec h2 button, .rb-comments button { display: none !important; }
 }
 
 // ---------- Tier list ----------
