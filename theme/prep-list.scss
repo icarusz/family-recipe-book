@@ -93,6 +93,12 @@ body { -webkit-text-size-adjust: 100%; }
 .quarto-listing-category {
   .category { font-size: .85rem; border-radius: 0; }
   .category.active { color: var(--rb-accent); font-weight: 600; }
+  // Tier tags belong to the Tier list page, so keep them out of this list.
+  // Quarto stores the names URI-encoded, then base64: S tier, A tier, B tier, C tier.
+  .category[data-category="UyUyMHRpZXI="],
+  .category[data-category="QSUyMHRpZXI="],
+  .category[data-category="QiUyMHRpZXI="],
+  .category[data-category="QyUyMHRpZXI="] { display: none; }
 }
 #quarto-margin-sidebar .quarto-listing-category-title,
 .quarto-listing-category-title {
