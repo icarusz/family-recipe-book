@@ -1,0 +1,28 @@
+[
+  {
+    "alt": "Boil the water in a large saucepan. Add the asparagus, lower stalks peeled, in one layer. Cover and cook over high heat about 6 min.",
+    "items": [
+      { "icon": "asparagus", "qty": "2 dozen", "name": "asparagus", "prep": "ends peeled" },
+      { "icon": "water", "qty": "½ cup", "name": "water" }
+    ],
+    "vessel": "pot-covered",
+    "stove": { "time": "6 min", "heat": "high" }
+  },
+  {
+    "alt": "Meanwhile, heat the butter in a skillet until lightly browned.",
+    "items": [{ "icon": "butter", "qty": "6 tbsp", "name": "butter" }],
+    "vessel": "skillet-butter",
+    "stove": { "heat": "until brown" },
+    "separate": true
+  },
+  {
+    "alt": "Put the asparagus on a platter, season with the salt and pepper, pour the hot butter over and top with the chopped parsley.",
+    "items": [
+      { "icon": "salt", "qty": "½ tsp", "name": "salt" },
+      { "icon": "pepper", "qty": "¾ tsp", "name": "pepper" },
+      { "icon": "parsley", "qty": "2 tbsp", "name": "parsley", "prep": "chopped" }
+    ],
+    "vessel": "platter-asparagus",
+    "join": true
+  }
+]
