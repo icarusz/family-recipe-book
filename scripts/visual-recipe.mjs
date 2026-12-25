@@ -324,11 +324,27 @@ const stations = (s) => (s.oven ? 2 : 1);
 const lineStations = (steps) => steps.reduce((n, s) => n + stations(s), 0);
 // Between neighbours on the main line.
 const gapFor = (steps) => steps.slice(1).reduce((gap, s, i) => Math.max(gap, (half(steps[i]) + half(s) + 24) / stations(steps[i])), steps.some((s) => s.join) ? 235 : 192);
+// Four on one line (two in a row, then a pan from the other side): ingredients
+// stand closer, and may reach over a join step that has none of its own.
+const TIGHT = 72;
+const rowHalf = ({ items }) => ((items.length - 1) / 2) * TIGHT + 38;
+const tightGap = (steps) => {
+  let gap = 235, at = 0, last;
+  for (const s of steps) {
+    if (s.items) {
+      if (last) gap = Math.max(gap, (last.half + rowHalf(s) + 24) / (at - last.at));
+      last = { at, half: rowHalf(s) };
+    }
+    at += stations(s);
+  }
+  return gap;
+};
 
 // iPad and wider: up to two steps on one continuous line, evenly spaced.
 // shared: { start, gap } when there are several lines, so they line up.
 function drawWide(steps, shared) {
-  let gap = shared?.gap ?? gapFor(steps);
+  const tight = steps.length > 3;
+  let gap = shared?.gap ?? (tight ? tightGap(steps) : gapFor(steps));
   const drop = prepRoom(steps.flatMap((s) => s.items ?? []));
   const main = (steps.some((s) => s.top) ? MAIN : MAIN - 30) + drop;
   let cx = shared?.start ?? half(steps[0]) + 8, vx = cx, width = 0, body = "";
@@ -346,7 +362,7 @@ function drawWide(steps, shared) {
       else if (!s.separate) body += right(vx - gap / 2 - 8, main);
       cx = vx;
     }
-    body += drawStep(s, { cx, vx, ox, main, gather: GATHER + drop });
+    body += drawStep(s, { cx, vx, ox, main, gather: GATHER + drop, pitch: tight ? TIGHT : PITCH });
     width = Math.max(width, vx + half(s) + 8, s.oven ? ox + (s.oven.note ? 76 : 64) : 0);
     vx += gap * stations(s);
   });
@@ -408,7 +424,8 @@ steps.forEach((s, i) => {
 });
 const lines = [];
 for (let i = 0; i < steps.length;) {
-  if (steps[i + 2]?.join && !steps[i + 1].row) { lines.push([steps[i], steps[i + 2], steps[i + 1]]); i += 3; } // into the middle from both sides
+  if (steps[i + 3]?.join && !steps[i + 1].row && !steps[i + 2].row) { lines.push([steps[i], steps[i + 1], steps[i + 3], steps[i + 2]]); i += 4; }
+  else if (steps[i + 2]?.join && !steps[i + 1].row) { lines.push([steps[i], steps[i + 2], steps[i + 1]]); i += 3; } // into the middle from both sides
   else { const n = steps[i + 1]?.row ? 1 : 2; lines.push(steps.slice(i, i + n)); i += n; }
 }
 writeFileSync(dir + "visual.html", `<!-- Generated from visual.json by scripts/visual-recipe.mjs. Edit those, not this file. -->
