@@ -15,6 +15,8 @@
 //   oven    optional { time, temp }: "15" (minutes) and "450°F"
 //   stove   optional { time, heat }: flames under the vessel, "30 min" and
 //           "simmer"; leave out time when there is none
+//   separate  optional, true when the step starts a new component in its own
+//           pan (biscuit dough after the filling): no arrow leads into it
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -117,6 +119,7 @@ const TOPPINGS = {
   shreds: open("M-40-39l7-4M-20-41l7 4M-3-39l7-4M14-42l7 4M33-39l7-4"),
   rings: [[-36, -40], [-13, -43], [12, -43], [35, -40]].map(([x, y]) => dot(x, y, 4)).join(""),
 };
+ICONS.filling = at(0, -16, pot([[-30, -20, chickenShred], [-8, -18, pea], [10, -20, chickenShred], [32, -18, pimentoDice], [0, 0, sauce]]), 0.5);
 const VESSELS = {
   "sheet-pan-florets": sheetPan(floret),
   "sheet-pan-chicken-gnocchi": emptySheetPan + chickenAndGnocchi,
@@ -163,7 +166,7 @@ function drawStep({ items, vessel, size, top, oven: bake, stove: burner }, { cx,
   const x = (i) => cx + (i - (items.length - 1) / 2) * pitch;
   let s = drawItems(items, x);
   const end = pitch * 0.36, tip = main - 60;
-  if (items.length > 1) s += flow(`M${x(0) - end} ${gather}H${x(items.length - 1) + end}`);
+  if (items.length > 1) s += flow(`M${Math.min(x(0) - end, vx)} ${gather}H${x(items.length - 1) + end}`);
   s += flow(`M${vx} ${gather}V${tip}M${vx - 7} ${tip - 8}L${vx} ${tip}L${vx + 7} ${tip - 8}`);
   s += at(vx, main, pick(VESSELS, vessel) + (top ? pick(TOPPINGS, top.drawing ?? "shreds") : ""));
   if (top) {
@@ -179,18 +182,19 @@ function drawStep({ items, vessel, size, top, oven: bake, stove: burner }, { cx,
 const svg = (w, h, alt, body, left = 0) => `<svg viewBox="${left} 0 ${w} ${h}" role="img" aria-label="${esc(alt)}">\n${body}</svg>`;
 
 const half = (s) => Math.max(((s.items.length - 1) / 2) * PITCH + (s.items.length > 5 ? 42 : 34), 70);
+const altOf = (steps) => steps.map((s) => s.alt).join(" ");
 const stations = (s) => (s.oven ? 2 : 1);
 const lineStations = (steps) => steps.reduce((n, s) => n + stations(s), 0);
 // Between neighbours on the main line.
 const gapFor = (steps) => steps.slice(1).reduce((gap, s, i) => Math.max(gap, (half(steps[i]) + half(s) + 24) / stations(steps[i])), 192);
 
 // iPad and wider: up to two steps on one continuous line, evenly spaced.
-// shared: { start, gap, width } when there are several lines, so they line up.
+// shared: { start, gap } when there are several lines, so they line up.
 function drawWide(steps, shared) {
   let gap = shared?.gap ?? gapFor(steps);
   const drop = prepRoom(steps.flatMap((s) => s.items));
   const main = (steps.some((s) => s.top) ? MAIN : MAIN - 30) + drop;
-  let cx = shared ? shared.start + ((shared.stations - lineStations(steps)) * gap) / 2 : half(steps[0]) + 8, vx = cx, width = 0, body = "";
+  let cx = shared?.start ?? half(steps[0]) + 8, vx = cx, width = 0, body = "";
   // A long first row would leave a hole under its left end: start the main
   // line near the left edge instead and stretch it to the same right end.
   if (!shared && cx > 200) {
@@ -200,25 +204,39 @@ function drawWide(steps, shared) {
   }
   steps.forEach((s, i) => {
     const ox = vx + gap;
-    if (i) { body += right(vx - gap / 2 - 8, main); cx = vx; }
+    if (i) { if (!s.separate) body += right(vx - gap / 2 - 8, main); cx = vx; }
     body += drawStep(s, { cx, vx, ox, main, gather: GATHER + drop });
     width = Math.max(width, vx + half(s) + 8, s.oven ? ox + 64 : 0);
     vx += gap * stations(s);
   });
-  const w = shared?.width ?? width;
-  return svg(w, main + footRoom(steps), steps.map((s) => s.alt).join(" "), body, shared ? shared.left : 0);
+  return { w: width, h: main + footRoom(steps), main, body };
 }
 
-// Several lines get the same spacing and the same scale, each one centred.
-function shareColumns(lines) {
-  if (lines.length < 2) return;
+// Several lines share one drawing, with the same spacing and scale, and shorter
+// lines centred. A red arrow
+// always carries the main line from the end of one line to the start of the next.
+function drawLines(lines) {
+  if (lines.length < 2) return lines.map((line) => { const { w, h, body } = drawWide(line); return svg(w, h, altOf(line), body); }).join("");
   const start = Math.max(...lines.map(([s]) => half(s))) + 8, gap = Math.max(...lines.map(gapFor));
-  const end = Math.max(...lines.map((line) => {
-    const last = line.at(-1), vx = start + gap * line.slice(0, -1).reduce((n, s) => n + stations(s), 0);
-    return Math.max(vx + half(last) + 8, last.oven ? vx + gap + 64 : 0);
-  }));
-  const width = Math.max(end, 700);
-  return { start, gap, width, left: (end - width) / 2, stations: Math.max(...lines.map(lineStations)) };
+  const longest = Math.max(...lines.map(lineStations));
+  const shift = (line) => ((longest - lineStations(line)) * gap) / 2;
+  const lastStation = (line) => start + shift(line) + gap * (lineStations(line) - 1);
+  const turnLeft = -26, r = 12;
+  let y = 0, body = "", edge = 0, from;
+  for (const line of lines) {
+    const { w, h, main, body: drawn } = drawWide(line, { start: start + shift(line), gap });
+    if (from && !line[0].separate) {
+      const tip = start + shift(line) - 78, turn = turnLeft + shift(line);
+      body += flow(`M${from.x} ${from.y}H${from.turn - r}q${r} 0 ${r} ${r}V${from.mid - r}q0 ${r} ${-r} ${r}H${turn + r}q${-r} 0 ${-r} ${r}V${y + main - r}q0 ${r} ${r} ${r}H${tip}M${tip - 8} ${y + main - 7}L${tip} ${y + main}L${tip - 8} ${y + main + 7}`);
+    }
+    body += at(0, y, drawn);
+    const x = lastStation(line) + (line.at(-1).oven ? 62 : 79);
+    from = { x, y: y + main, turn: x + 34, mid: y + h + 14 };
+    edge = Math.max(edge, w, line === lines.at(-1) ? 0 : from.turn + 4);
+    y += h + 26;
+  }
+  const left = turnLeft - 4, width = Math.max(edge - left, 700);
+  return svg(width, y - 26, altOf(lines.flat()), body, (left + edge - width) / 2);
 }
 
 // Phones: one row per step. Six ingredients stand in two rows of three.
@@ -247,13 +265,12 @@ steps.forEach((s, i) => {
 });
 const lines = [];
 for (let i = 0; i < steps.length; i += 2) lines.push(steps.slice(i, i + 2));
-const shared = shareColumns(lines);
 writeFileSync(dir + "visual.html", `<!-- Generated from visual.json by scripts/visual-recipe.mjs. Edit those, not this file. -->
 <div class="rb-vis-wide">
-${lines.map((line) => drawWide(line, shared)).join("\n")}
+${drawLines(lines)}
 </div>
 <ol class="rb-vis-narrow">
-${steps.map((s) => `<li>${drawNarrow(s)}</li>`).join("\n")}
+${steps.map((s) => `<li${s.separate ? ' class="v-separate"' : ""}>${drawNarrow(s)}</li>`).join("\n")}
 </ol>
 `);
 console.log(`wrote recipes/${slug}/visual.html`);

@@ -237,10 +237,15 @@ body { -webkit-text-size-adjust: 100%; }
 .rb-vis-narrow {
   list-style: none; margin: 0; padding: 0;
   li { max-width: 500px; margin: 0 auto; }
-  li + li { border-top: 1px solid var(--rb-line); margin-top: 20px; padding-top: 20px; }
+  // a red arrow carries each step down to the next
+  li + li::before {
+    content: ""; display: block; width: 18px; height: 40px; margin: 14px auto 22px; background: var(--rb-accent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 40' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 2V38M2 30L9 38L16 30'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  li.v-separate::before { background: none; }
 }
 @media (min-width: 700px) {
-  .rb-vis-wide { display: block; max-width: 1120px; svg + svg { margin-top: 32px; } }
+  .rb-vis-wide { display: block; max-width: 1120px; }
   .rb-vis-narrow { display: none; }
 }
 
