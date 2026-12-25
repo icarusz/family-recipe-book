@@ -1,0 +1,85 @@
+<script>
+// Saving from the browser, shared by the Tier list page and recipe comments.
+// Pages save straight to GitHub. The GitHub key is stored in the repo only
+// locked (AES-GCM) with a key derived from the family code, in
+// assets/tier-save-key.json. Typing the code once per device unlocks it in the
+// browser. Viewing never needs the code. Set up or change it at
+// tier-list.html#setup.
+window.rbSave = (function () {
+  var REPO = "icarusz/family-recipe-book", BRANCH = "main";
+  var KEY_FILE = "assets/tier-save-key.json";
+  var CODE_KEY = "rb-family-code";
+  var locked = null, token = null;
+  function getCode() { try { return localStorage.getItem(CODE_KEY); } catch (e) { return null; } }
+  function setCode(v) { try { if (v) localStorage.setItem(CODE_KEY, v); else localStorage.removeItem(CODE_KEY); } catch (e) {} }
+
+  // Load the locked key. root: path from this page to the site root. Gives true if saving is set up.
+  function ready(root) {
+    if (locked) return Promise.resolve(true);
+    return fetch(root + KEY_FILE, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (k) { if (k && k.ct && window.crypto && crypto.subtle) locked = k; return !!locked; })
+      .catch(function () { return false; });
+  }
+
+  // -- crypto helpers
+  function b64(bytes) { var s = ""; bytes = new Uint8Array(bytes); for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); }
+  function unb64(s) { var bin = atob(s), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+  function normCode(c) { return String(c || "").trim().toLowerCase().replace(/\s+/g, " "); }
+  function deriveKey(code, salt, iter) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(normCode(code)), "PBKDF2", false, ["deriveKey"])
+      .then(function (base) {
+        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: iter, hash: "SHA-256" },
+          base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+      });
+  }
+  function unlock(code) {
+    return deriveKey(code, unb64(locked.salt), locked.iter)
+      .then(function (key) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(locked.iv) }, key, unb64(locked.ct)); })
+      .then(function (pt) { return new TextDecoder().decode(pt); });
+  }
+  function lock(secret, code) {
+    var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 600000;
+    return deriveKey(code, salt, iter)
+      .then(function (key) { return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(secret)); })
+      .then(function (ct) { return { v: 1, iter: iter, salt: b64(salt), iv: b64(iv), ct: b64(ct) }; });
+  }
+
+  // -- GitHub. tok may be null for public reads.
+  function api(tok, method, path, body) {
+    var headers = { Accept: "application/vnd.github+json" };
+    if (tok) headers.Authorization = "Bearer " + tok;
+    if (body) headers["Content-Type"] = "application/json";
+    return fetch("https://api.github.com/repos/" + REPO + path, {
+      method: method,
+      headers: headers,
+      body: body ? JSON.stringify(body) : undefined,
+      cache: "no-store"
+    }).then(function (res) {
+      if (!res.ok) { if (res.status === 401) token = null; var err = new Error("GitHub said " + res.status); err.status = res.status; throw err; }
+      return res.json();
+    });
+  }
+  function decodeText(s) { return new TextDecoder().decode(unb64(s.replace(/\s/g, ""))); }
+
+  // Unlock the GitHub key with a typed code, or with the one remembered on this
+  // device. A wrong code fails with err.badCode and is forgotten.
+  function signIn(typed) {
+    if (token) return Promise.resolve(token);
+    var code = typed || getCode();
+    return unlock(code).then(function (t) { token = t; setCode(code); return t; }, function () {
+      setCode(null);
+      var err = new Error("wrong family code"); err.badCode = true; throw err;
+    });
+  }
+
+  return {
+    REPO: REPO, BRANCH: BRANCH, KEY_FILE: KEY_FILE,
+    ready: ready, signIn: signIn, lock: lock, normCode: normCode, setCode: setCode,
+    hasCode: function () { return !!(token || getCode()); },
+    setToken: function (t) { token = t; },
+    api: api, decodeText: decodeText,
+    encodeText: function (s) { return b64(new TextEncoder().encode(s)); }
+  };
+})();
+</script>

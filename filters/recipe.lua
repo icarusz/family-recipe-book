@@ -385,6 +385,23 @@ local function visual_html(name)
   return html
 end
 
+-- ---------- Comments ----------
+-- comments.json in the recipe's folder: [{ "date": ISO time, "text": "..." }].
+-- The page (assets/comments-js.html) draws the list, adds newer comments from
+-- GitHub, and saves new ones back to that file.
+local function comments_html()
+  local dir = pandoc.path.directory(quarto.doc.input_file)
+  local json = "[]"
+  local f = io.open(pandoc.path.join({ dir, "comments.json" }), "r")
+  if f then
+    json = f:read("*a"):gsub("<", "\\u003c")
+    f:close()
+  end
+  return '<section class="rb-sec rb-comments" aria-label="Comments" data-file="recipes/'
+    .. esc(pandoc.path.filename(dir)) .. '/comments.json">'
+    .. '<script type="application/json" class="rb-comments-data">' .. json .. "</script></section>"
+end
+
 function Pandoc(doc)
   local m = doc.meta
   if m.ingredients == nil and m.steps == nil then return doc end
@@ -481,7 +498,9 @@ function Pandoc(doc)
     blocks[#blocks + 1] = pandoc.RawBlock("html", "</div></section>")
   end
   for _, b in ipairs(quarto_divs) do blocks[#blocks + 1] = b end
-  blocks[#blocks + 1] = pandoc.RawBlock("html", "</div></article>") -- closes the recipe panel
+  blocks[#blocks + 1] = pandoc.RawBlock("html", "</div>") -- closes the recipe panel
+  -- Below the panels, so it shows under every tab
+  blocks[#blocks + 1] = pandoc.RawBlock("html", comments_html() .. "\n</article>")
 
   doc.blocks = blocks
   return doc

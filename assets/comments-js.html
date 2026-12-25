@@ -1,0 +1,192 @@
+<script>
+// Comments at the bottom of every recipe page, newest first. They are stored in
+// recipes/<slug>/comments.json and saved with the family code (family-save-js.html).
+(function () {
+  var box = document.querySelector(".rb-comments");
+  if (!box) return;
+  var fam = window.rbSave, file = box.getAttribute("data-file");
+  var ROOT = "../../"; // recipes/<slug>/ to the site root
+  var DRAFT = "rb-comment-draft:" + file, SENT = "rb-comment-sent:" + file;
+
+  function read(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
+  function write(k, v) { try { if (v) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (e) {} }
+  function parse(text) {
+    var list = JSON.parse(text);
+    if (!Array.isArray(list)) throw new Error("comments.json is not a list");
+    return list;
+  }
+
+  var data = box.querySelector(".rb-comments-data");
+  var ui = document.createElement("div");
+  ui.innerHTML =
+    '<button type="button" class="rb-comment-open">Comment</button>' +
+    '<form class="rb-comment-form" hidden>' +
+      '<textarea rows="4" aria-label="Your comment" placeholder="How did it turn out?"></textarea>' +
+      '<div class="rb-comment-code" hidden><p>Type the family code to post. You only need it once on this device.</p>' +
+        '<input type="password" autocomplete="current-password" autocapitalize="none" aria-label="Family code" placeholder="Family code"></div>' +
+      '<div class="rb-comment-actions"><button type="submit">Submit</button>' +
+        '<button type="button" class="rb-comment-mic" aria-pressed="false" hidden>' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Speak</span></button>' +
+        '<button type="button" class="rb-comment-cancel">Cancel</button></div>' +
+    '</form><p class="rb-comment-msg" role="status"></p><ol class="rb-comment-list"></ol>';
+  box.appendChild(ui);
+  function $(s) { return ui.querySelector(s); }
+  var openBtn = $(".rb-comment-open"), form = $("form"), text = $("textarea"), codeBox = $(".rb-comment-code"),
+    code = $("input"), submit = $("[type=submit]"), mic = $(".rb-comment-mic"), cancel = $(".rb-comment-cancel"),
+    msg = $(".rb-comment-msg"), listEl = $(".rb-comment-list");
+
+  // ---- The list
+  var comments = [];
+  try { comments = parse(data.textContent); } catch (e) {}
+
+  // Comments posted from this device stay visible until the site has rebuilt with them.
+  function withSent(list) {
+    var sent = read(SENT, []).filter(function (c) { return Date.now() - Date.parse(c.date) < 30 * 60 * 1000; });
+    return list.concat(sent.filter(function (s) {
+      return !list.some(function (c) { return c.date === s.date && c.text === s.text; });
+    }));
+  }
+  function when(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? String(iso || "") : d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+  }
+  function draw() {
+    listEl.textContent = "";
+    withSent(comments).sort(function (a, b) { return (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0); }).forEach(function (c) {
+      var li = document.createElement("li"), t = document.createElement("time"), p = document.createElement("p");
+      t.dateTime = c.date; t.textContent = when(c.date);
+      p.textContent = c.text;
+      li.appendChild(t); li.appendChild(p); listEl.appendChild(li);
+    });
+    listEl.hidden = !listEl.children.length;
+  }
+  draw();
+
+  // Newest version from GitHub. A missing file means no comments yet.
+  function fetchFile(tok) {
+    return fam.api(tok, "GET", "/contents/" + file + "?ref=" + fam.BRANCH).then(function (f) {
+      return { sha: f.sha, list: parse(fam.decodeText(f.content)) };
+    }, function (err) {
+      if (err.status === 404) return { sha: null, list: [] };
+      throw err;
+    });
+  }
+  var posted = false;
+  fetchFile(null).then(function (f) { if (!posted) { comments = f.list; draw(); } }, function () {}); // offline or busy: keep the built-in list
+
+  // ---- Writing one
+  function open(on) {
+    form.hidden = !on; openBtn.hidden = on;
+    if (on) { text.value = read(DRAFT, ""); text.focus(); }
+  }
+  openBtn.addEventListener("click", function () { msg.textContent = ""; open(true); });
+  cancel.addEventListener("click", function () {
+    stopMic(); write(DRAFT, null); codeBox.hidden = true; msg.textContent = ""; open(false); openBtn.focus();
+  });
+  function keepDraft() { write(DRAFT, text.value); }
+  text.addEventListener("input", function () { stopMic(); keepDraft(); });
+
+  function save(tok, c, tries) {
+    return fetchFile(tok).then(function (f) {
+      var list = f.list.concat([c]);
+      var body = {
+        message: "Comment on " + file.split("/")[1] + "\n\nPosted from the recipe page.",
+        branch: fam.BRANCH, content: fam.encodeText(JSON.stringify(list, null, 2) + "\n")
+      };
+      if (f.sha) body.sha = f.sha;
+      return fam.api(tok, "PUT", "/contents/" + file, body).then(function () { return list; });
+    }).catch(function (err) {
+      // Someone else saved at the same moment: read the file again and retry.
+      if ((err.status === 409 || err.status === 422) && tries > 1) return save(tok, c, tries - 1);
+      throw err;
+    });
+  }
+  function askCode(why) {
+    codeBox.hidden = false; code.value = ""; msg.textContent = why || ""; code.focus();
+  }
+  var busy = false;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    stopMic();
+    var body = text.value.trim();
+    if (busy) return;
+    if (!body) { text.focus(); return; }
+    var typed = codeBox.hidden ? "" : code.value;
+    if (!fam.hasCode() && !fam.normCode(typed)) { askCode(); return; }
+    busy = true; [submit, mic, cancel].forEach(function (b) { b.disabled = true; }); text.readOnly = true;
+    msg.textContent = "Saving…";
+    var c = { date: new Date().toISOString(), text: body };
+    fam.ready(ROOT)
+      .then(function (ok) { if (!ok) throw new Error("no connection, or saving isn't set up"); return fam.signIn(typed); })
+      .then(function (tok) { return save(tok, c, 4); })
+      .then(function (list) {
+        posted = true; comments = list;
+        write(SENT, read(SENT, []).concat([c]).slice(-20));
+        write(DRAFT, null); codeBox.hidden = true;
+        draw(); open(false);
+        msg.textContent = "Saved.";
+        setTimeout(function () { if (msg.textContent === "Saved.") msg.textContent = ""; }, 4000);
+      })
+      .catch(function (err) {
+        if (err.badCode) askCode(typed ? "That code didn't work. Try again." : "The family code changed. Type the new one.");
+        else if (err.status === 401) msg.textContent = "The saving key has expired. Ask Andrew to renew it.";
+        else msg.textContent = "Couldn't save (" + err.message + "). Your comment is kept; try again.";
+      })
+      .then(function () {
+        busy = false; [submit, mic, cancel].forEach(function (b) { b.disabled = false; }); text.readOnly = false;
+      });
+  });
+
+  // ---- Speak: the browser's own speech recognition. Hidden where there is none;
+  // the phone keyboard's microphone still works there.
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
+  function micUI(on) {
+    mic.setAttribute("aria-pressed", String(on));
+    mic.querySelector("span").textContent = on ? "Stop" : "Speak";
+  }
+  function stopMic() {
+    if (!rec) return;
+    var r = rec; rec = null;
+    r.onresult = r.onerror = r.onend = null;
+    try { r.abort(); } catch (e) {}
+    micUI(false);
+  }
+  // Join the pieces heard so far. Android repeats earlier words in later pieces, so
+  // a piece that starts with the one before it replaces it.
+  function heard(results) {
+    var parts = [];
+    for (var i = 0; i < results.length; i++) {
+      var t = results[i][0].transcript.trim(), last = parts[parts.length - 1];
+      if (!t) continue;
+      if (last && (t + " ").toLowerCase().indexOf(last.toLowerCase() + " ") === 0) parts.pop();
+      parts.push(t);
+    }
+    return parts.join(" ");
+  }
+  if (SR) {
+    mic.hidden = false;
+    mic.addEventListener("click", function () {
+      if (rec) { stopMic(); return; }
+      msg.textContent = "";
+      var before = text.value.replace(/\s+$/, "");
+      var r = rec = new SR();
+      r.lang = navigator.language || "en-US";
+      r.continuous = true; r.interimResults = true;
+      r.onresult = function (e) {
+        var t = heard(e.results);
+        text.value = before + (before && t ? " " : "") + t;
+        text.scrollTop = text.scrollHeight;
+        keepDraft();
+      };
+      r.onerror = function (e) {
+        if (e.error === "no-speech" || e.error === "aborted") return;
+        msg.textContent = e.error === "not-allowed"
+          ? "The microphone is blocked. Allow it for this site, or use the microphone on your keyboard."
+          : "Speech isn't working here. Use the microphone on your keyboard instead.";
+      };
+      r.onend = function () { if (rec === r) { rec = null; micUI(false); } };
+      try { r.start(); micUI(true); } catch (e) { stopMic(); }
+    });
+  }
+})();
+</script>
