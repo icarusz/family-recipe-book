@@ -18,8 +18,8 @@
 //           show: a different pan ("9 in springform") or stirring
 //   stove   optional { time, heat, note }: flames under the vessel, "30 min" and
 //           "simmer"; leave out time when there is none. note as for the oven
-//   row     optional, true to start a new row here on iPad and wider, when two
-//           steps side by side would get too wide
+//   row     optional, true to start a new row here on iPad and wider. Rows then
+//           start only at these steps, so a row can hold one step or three
 //   separate  optional, true when the step starts a new component in its own
 //           pan (biscuit dough after the filling): no arrow leads into it
 //   join    optional, true when the two steps before it, each in its own pan,
@@ -324,10 +324,11 @@ const stations = (s) => (s.oven ? 2 : 1);
 const lineStations = (steps) => steps.reduce((n, s) => n + stations(s), 0);
 // Between neighbours on the main line.
 const gapFor = (steps) => steps.slice(1).reduce((gap, s, i) => Math.max(gap, (half(steps[i]) + half(s) + 24) / stations(steps[i])), steps.some((s) => s.join) ? 235 : 192);
-// Four on one line (two in a row, then a pan from the other side): ingredients
-// stand closer, and may reach over a join step that has none of its own.
+// Three or more steps on one line: ingredients stand closer, and may reach over
+// an oven or a join step that has none of its own.
 const TIGHT = 72;
 const rowHalf = ({ items }) => ((items.length - 1) / 2) * TIGHT + 38;
+const isTight = (steps) => steps.filter((s) => !s.join).length > 2;
 const tightGap = (steps) => {
   let gap = 235, at = 0, last;
   for (const s of steps) {
@@ -341,9 +342,9 @@ const tightGap = (steps) => {
 };
 
 // iPad and wider: up to two steps on one continuous line, evenly spaced.
-// shared: { start, gap } when there are several lines, so they line up.
+// shared: { start, gap, tight } when there are several lines, so they line up.
 function drawWide(steps, shared) {
-  const tight = steps.length > 3;
+  const tight = shared?.tight ?? isTight(steps);
   let gap = shared?.gap ?? (tight ? tightGap(steps) : gapFor(steps));
   const drop = prepRoom(steps.flatMap((s) => s.items ?? []));
   const main = (steps.some((s) => s.top) ? MAIN : MAIN - 30) + drop;
@@ -374,14 +375,14 @@ function drawWide(steps, shared) {
 // always carries the main line from the end of one line to the start of the next.
 function drawLines(lines) {
   if (lines.length < 2) return lines.map((line) => { const { w, h, body } = drawWide(line), width = Math.max(w, 700); return svg(width, h, altOf(line), body, (w - width) / 2); }).join("");
-  const start = Math.max(...lines.map(([s]) => half(s))) + 8, gap = Math.max(...lines.map(gapFor));
+  const start = Math.max(...lines.map(([s]) => half(s))) + 8, tight = lines.some(isTight), gap = Math.max(...lines.map(tight ? tightGap : gapFor));
   const longest = Math.max(...lines.map(lineStations));
   const shift = (line) => ((longest - lineStations(line)) * gap) / 2;
   const lastStation = (line) => start + shift(line) + gap * (lineStations(line) - 1);
   const turnLeft = -26, r = 12;
   let y = 0, body = "", edge = 0, from;
   for (const line of lines) {
-    const { w, h, main, body: drawn } = drawWide(line, { start: start + shift(line), gap });
+    const { w, h, main, body: drawn } = drawWide(line, { start: start + shift(line), gap, tight });
     if (from && !line[0].separate) {
       const tip = start + shift(line) - 78, bend = turnLeft + shift(line);
       body += turn(`M${from.x} ${from.y}H${from.turn - r}q${r} 0 ${r} ${r}V${from.mid - r}q0 ${r} ${-r} ${r}H${bend + r}q${-r} 0 ${-r} ${r}V${y + main - r}q0 ${r} ${r} ${r}H${tip}M${tip - 8} ${y + main - 7}L${tip} ${y + main}L${tip - 8} ${y + main + 7}`);
@@ -423,10 +424,12 @@ steps.forEach((s, i) => {
   if (!s.items?.length || s.items.length > 6) throw new Error(`step ${i + 1}: needs 1 to 6 items, has ${s.items?.length ?? 0}`);
 });
 const lines = [];
-for (let i = 0; i < steps.length;) {
-  if (steps[i + 3]?.join && !steps[i + 1].row && !steps[i + 2].row) { lines.push([steps[i], steps[i + 1], steps[i + 3], steps[i + 2]]); i += 4; }
-  else if (steps[i + 2]?.join && !steps[i + 1].row) { lines.push([steps[i], steps[i + 2], steps[i + 1]]); i += 3; } // into the middle from both sides
-  else { const n = steps[i + 1]?.row ? 1 : 2; lines.push(steps.slice(i, i + n)); i += n; }
+if (steps.some((s) => s.row)) {
+  for (const s of steps) s.row || !lines.length ? lines.push([s]) : lines.at(-1).push(s);
+} else for (let i = 0; i < steps.length;) {
+  if (steps[i + 3]?.join) { lines.push([steps[i], steps[i + 1], steps[i + 3], steps[i + 2]]); i += 4; }
+  else if (steps[i + 2]?.join) { lines.push([steps[i], steps[i + 2], steps[i + 1]]); i += 3; } // into the middle from both sides
+  else { lines.push(steps.slice(i, i + 2)); i += 2; }
 }
 writeFileSync(dir + "visual.html", `<!-- Generated from visual.json by scripts/visual-recipe.mjs. Edit those, not this file. -->
 <div class="rb-vis-wide">
