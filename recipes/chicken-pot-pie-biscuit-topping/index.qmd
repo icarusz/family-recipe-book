@@ -14,7 +14,7 @@ ingredients:
   - group: For the chicken and stock
     items:
       - { qty: "2 qt", item: "low-sodium chicken stock" }
-      - { qty: "4½ lb", item: "bone-in, skin-on chicken pieces", note: "legs, thighs and breasts" }
+      - { qty: "4½ lb", item: "bone-in, skin-on chicken", note: "legs, thighs and breasts" }
       - { qty: "1 large", item: "onion", note: "diced, about 2 cups" }
       - { qty: "2 large", item: "carrots", note: "diced, about 1⅓ cups" }
       - { qty: "2 large", item: "celery ribs", note: "diced, about ¾ cup" }
@@ -33,7 +33,7 @@ ingredients:
       - { qty: "1 large", item: "celery rib", note: "diced, about ¾ cup" }
       - { qty: "½ cup", item: "dry white wine" }
       - { qty: "1 heaping cup", item: "frozen peas", note: "5 oz" }
-      - { qty: "½ cup", item: "pimento peppers", note: "drained and diced, 3 oz" }
+      - { qty: "½ cup", item: "pimentos", note: "drained and diced, 3 oz" }
       - { qty: "1¾ tsp", item: "Diamond Crystal kosher salt", note: "half as much if table salt", staple: true }
       - { qty: "1 tsp", item: "fresh thyme leaves", note: "¼ oz" }
       - { qty: "1 tsp", item: "black pepper", staple: true }
@@ -44,15 +44,15 @@ ingredients:
       - { qty: "2 tbsp", item: "sugar", staple: true }
       - { qty: "1 tbsp", item: "baking powder", staple: true }
       - { qty: "1½ tsp", item: "Diamond Crystal kosher salt", note: "half as much if table salt", staple: true }
-      - { qty: "16 tbsp", item: "cold unsalted butter", note: "8 oz, in ½-inch cubes" }
+      - { qty: "16 tbsp", item: "cold unsalted butter", note: "8 oz, in ½-inch cubes", staple: false }
       - { qty: "1 cup", item: "cold lowfat buttermilk or kefir", note: "8 oz" }
 steps:
-  - "**Poach the chicken.** Put the stock, chicken pieces, large onion, 2 carrots, 2 celery ribs, garlic, herb sprigs and bay leaf in a 5-quart pot. Cover and warm over medium-high until the stock reaches 150°F."
+  - "**Poach.** Put the stock, chicken, large onion, 2 carrots, 2 celery ribs, garlic, thyme, parsley and rosemary sprigs and bay leaf in a 5-quart pot. Cover and warm over medium-high until the stock reaches 150°F."
   - "Hold the stock within 10°F of that until the thickest piece of chicken reads 135°F, about 1 hour. It finishes cooking in the oven. Set the chicken aside, loosely covered. Strain the stock, throw out the solids and let it cool."
   - "**Make the filling.** Whisk the gelatin into ¼ cup of the cooled stock until smooth. In the 5-quart pot, melt 8 tbsp butter over medium-low, whisk in the 4 oz flour and stir until blond and nutty, about 5 min. Add the diced medium onion, carrot and celery rib and stir until they start to soften, about 7 min."
-  - "Stir in the wine and 1 quart of the stock until smooth. Bring to a boil over medium-high, stirring the whole time, then take it off the heat right away. Stir in the peas, pimentos and gelatin mixture, then 1¾ tsp salt, the thyme leaves, pepper and Worcestershire. Stir until the gelatin melts, then taste."
-  - "Shred or dice the chicken without the skin and bones (about 4 cups) and stir it in. Pour into a 2-quart baking dish (about 7 by 11 inches) or 6 single-serving ovenproof dishes, set on a lined baking sheet."
-  - "**Top and bake.** Heat the oven to 400°F. Whisk the 2 cups flour, sugar, baking powder and 1½ tsp salt. Toss in the 16 tbsp cold butter, then smash and rub it with your fingers into cereal-flake-size pieces. Stir in the buttermilk and drop the dough over the filling by the tablespoon."
+  - "Stir in the wine and 1 quart of the stock until smooth. Bring to a boil over medium-high, stirring the whole time, then take it off the heat right away. Stir in the peas, pimentos and gelatin mixture, then 1¾ tsp salt, the thyme leaves, 1 tsp pepper and Worcestershire. Stir until the gelatin melts, then taste."
+  - "Shred or dice the chicken without the skin and bones (about 4 cups) and stir it in. Pour into a 2-quart ovenproof dish (about 7 by 11 inches) or 6 single-serving ones, set on a lined sheet pan."
+  - "**Top and bake.** Heat the oven to 400°F. Whisk the 2 cups flour, 2 tbsp sugar, 1 tbsp baking powder and 1½ tsp salt. Toss in the 16 tbsp cold butter, then smash and rub it with your fingers until it looks like cereal flakes. Stir in the buttermilk and drop the dough over the filling by the tablespoon."
   - "Bake until the biscuits are golden brown and the filling bubbles, 45–60 min (longer if the filling was chilled). Cool at least 30 min so the filling thickens."
 ---
 
