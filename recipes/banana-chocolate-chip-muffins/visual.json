@@ -1,0 +1,24 @@
+[
+  {
+    "alt": "Whisk the flour, sugar, baking powder and salt in a large bowl.",
+    "items": [
+      { "icon": "flour", "qty": "1½ cups", "name": "flour" },
+      { "icon": "sugar", "qty": "⅔ cup", "name": "sugar" },
+      { "icon": "baking-powder", "qty": "1½ tsp", "name": "baking", "prep": "powder" },
+      { "icon": "salt", "qty": "¼ tsp", "name": "salt" }
+    ],
+    "vessel": "bowl-flour"
+  },
+  {
+    "alt": "Whisk the mashed bananas, egg, melted butter and milk, then stir into the dry ingredients until just combined. Stir in the chocolate. Fill a lined 12-cup muffin tin and bake about 32 min at 350°F.",
+    "items": [
+      { "icon": "bananas", "qty": "2 large", "name": "bananas", "prep": "mashed" },
+      { "icon": "egg", "qty": "1 large", "name": "egg", "prep": "room temp" },
+      { "icon": "butter", "qty": "1 stick", "name": "butter", "prep": "melted" },
+      { "icon": "carton", "qty": "¼ cup", "name": "milk", "prep": "room temp" },
+      { "icon": "chocolate-chips", "qty": "¾ cup", "name": "chocolate", "prep": "chips" }
+    ],
+    "vessel": "bowl-banana-batter",
+    "oven": { "time": "32", "temp": "350°F", "note": ["in a lined", "12-cup muffin tin"] }
+  }
+]

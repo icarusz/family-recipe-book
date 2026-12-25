@@ -1,0 +1,21 @@
+[
+  {
+    "alt": "Toss the broccoli on a lined sheet pan with the oil, salt and pepper, cut sides down. Roast on the bottom rack without flipping, 15 to 20 min at 425°F.",
+    "items": [
+      { "icon": "broccoli", "qty": "1½ lb", "name": "broccoli", "prep": "florets" },
+      { "icon": "oil", "qty": "3 tbsp", "name": "olive oil" },
+      { "icon": "salt-pepper" }
+    ],
+    "vessel": "sheet-pan-broccoli",
+    "oven": { "time": "15–20", "temp": "425°F", "note": ["bottom rack,", "don’t flip"] }
+  },
+  {
+    "alt": "Toss with the chopped garlic, scatter the grated Cheddar over and roast 6 to 9 min at 425°F.",
+    "items": [
+      { "icon": "garlic", "qty": "2 cloves", "name": "garlic", "prep": "chopped" },
+      { "icon": "cheese", "qty": "¾ cup", "name": "Cheddar", "prep": "grated" }
+    ],
+    "vessel": "sheet-pan-broccoli-cheddar",
+    "oven": { "time": "6–9", "temp": "425°F" }
+  }
+]

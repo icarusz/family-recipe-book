@@ -10,6 +10,7 @@ image-alt: "Giant almond croissant topped with sliced almonds and confectioners'
 time: 1 hr 30 min
 servings: 12
 categories: [Dessert, Baking, Breakfast, Sheet pan, S tier]
+visual: visual.html
 ingredients:
   - group: For the pastry and topping
     items:
