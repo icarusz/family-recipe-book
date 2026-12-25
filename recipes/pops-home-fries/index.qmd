@@ -10,6 +10,7 @@ image-alt: "Illustration of a skillet of paprika home fries"
 time: 1 hr 15 min
 servings: 4
 categories: [Side, Breakfast, Family, S tier]
+visual: visual.html
 ingredients:
   - { qty: "4 large", item: "Yukon Gold potatoes" }
   - { qty: "6 slices", item: "bacon" }

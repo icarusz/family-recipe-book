@@ -102,7 +102,7 @@ there. iPad and wider gets one line (up to two steps per line), phones get one
 row per step. Keep it terse:
 
 - Pans and ovens sit evenly spaced on one horizontal line, joined by arrows.
-- When a drawing wraps onto more rows, a thin, faded arrow always carries the line from the end of one row to the start of the next (phones: an arrow down between steps). The script draws these; `separate: true` leaves the arrow out for a step that starts a new component in its own pan.
+- When a drawing wraps onto more rows, a thin, faded arrow always carries the line from the end of one row to the start of the next (phones: an arrow down between steps). The script draws these; `row: true` starts a new row when two steps side by side get too wide; `separate: true` leaves the arrow out for a step that starts a new component in its own pan.
 - When two pans cook side by side and end up together, `join: true` on the last step draws it between them, with an arrow from each side. That step may leave out `items` (frosting and cake meeting).
 - Ingredients stand in one row above; one red line gathers them and one arrow drops them in.
 - The oven has the time in its window and the temperature underneath. Its `note` is only for what the drawing can't show: a different pan, the rack, or stirring.

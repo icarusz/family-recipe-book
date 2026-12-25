@@ -1,0 +1,41 @@
+[
+  {
+    "alt": "Microwave the bacon in two batches, 3 min each, and save the grease.",
+    "items": [
+      { "icon": "bacon", "qty": "6 slices", "name": "bacon", "prep": "keep the grease" }
+    ],
+    "vessel": "microwave-bacon",
+    "size": "3 min × 2"
+  },
+  {
+    "alt": "Cook the peeled, sliced potatoes in a covered nonstick skillet with the bacon grease, butter, salt and paprikas on low for at least 45 min, stirring every 10 min.",
+    "items": [
+      { "icon": "potato", "qty": "4 large", "name": "potatoes", "prep": "peeled, ¼ in" },
+      { "icon": "butter", "qty": "⅓ stick", "name": "butter" },
+      { "icon": "salt", "qty": "¼ tsp", "name": "salt" },
+      { "icon": "paprika", "qty": "1 tsp", "name": "paprika", "prep": "smoked" },
+      { "icon": "paprika", "qty": "½ tsp", "name": "paprika", "prep": "sweet" },
+      { "icon": "paprika", "qty": "¼ tsp", "name": "paprika", "prep": "hot" }
+    ],
+    "vessel": "skillet-covered",
+    "stove": { "time": "45+ min", "heat": "low", "note": "stir every 10 min" },
+    "row": true
+  },
+  {
+    "alt": "Meanwhile, cook the chopped onion in a second covered skillet with a drizzle of olive oil, butter and smoked paprika on low until soft and lightly browned.",
+    "items": [
+      { "icon": "onion", "qty": "1 large", "name": "onion", "prep": "chopped" },
+      { "icon": "oil", "qty": "drizzle", "name": "olive oil" },
+      { "icon": "butter", "qty": "⅓ stick", "name": "butter" },
+      { "icon": "paprika", "qty": "¼ tsp", "name": "paprika", "prep": "smoked" }
+    ],
+    "vessel": "skillet-covered",
+    "stove": { "time": "until soft", "heat": "low" },
+    "separate": true
+  },
+  {
+    "alt": "Combine the potatoes and onion.",
+    "vessel": "skillet-home-fries",
+    "join": true
+  }
+]

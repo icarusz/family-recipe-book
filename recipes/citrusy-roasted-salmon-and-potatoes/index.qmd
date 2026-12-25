@@ -10,6 +10,7 @@ image-alt: "Salmon fillet roasted on sliced potatoes with clementine rounds"
 time: 45 min
 servings: 4
 categories: [Seafood, One-pot]
+visual: visual.html
 ingredients:
   - { qty: "½ cup", item: "extra-virgin olive oil" }
   - { qty: "⅓ cup", item: "clementine or mandarin juice", note: "fresh, plus 1 fruit sliced into ¼-inch rounds", match: [citrus slices, clementine, mandarin] }
