@@ -102,6 +102,7 @@ there. iPad and wider gets one line (up to two steps per line), phones get one
 row per step. Keep it terse:
 
 - Pans and ovens sit evenly spaced on one horizontal line, joined by arrows.
+- When a drawing wraps onto more rows, an arrow always carries the line from the end of one row to the start of the next (phones: an arrow down between steps). The script draws these; `separate: true` leaves the arrow out for a step that starts a new component in its own pan.
 - Ingredients stand in one row above; one red line gathers them and one arrow drops them in.
 - The oven has the time in its window and the temperature underneath.
 - Stovetop steps get flames under the pot, with the time and the heat below (`stove`).
