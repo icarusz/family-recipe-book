@@ -15,8 +15,7 @@
       { "icon": "salt", "qty": "1 tsp", "name": "kosher salt" }
     ],
     "vessel": "bowl-creamed",
-    "separate": true,
-    "row": true
+    "separate": true
   },
   {
     "alt": "Whisk in the almond flour, egg, rum and almond extract.",

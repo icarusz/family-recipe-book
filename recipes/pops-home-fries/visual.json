@@ -2,7 +2,7 @@
   {
     "alt": "Microwave the bacon in two batches, 3 min each, and save the grease.",
     "items": [
-      { "icon": "bacon", "qty": "6 slices", "name": "bacon", "prep": "keep the grease" }
+      { "icon": "bacon", "qty": "6 slices", "name": "bacon", "prep": "save grease" }
     ],
     "vessel": "microwave-bacon",
     "size": "3 min × 2"
@@ -18,8 +18,7 @@
       { "icon": "paprika", "qty": "¼ tsp", "name": "paprika", "prep": "hot" }
     ],
     "vessel": "skillet-covered",
-    "stove": { "time": "45+ min", "heat": "low", "note": "stir every 10 min" },
-    "row": true
+    "stove": { "time": "45+ min", "heat": "low", "note": "stir every 10 min" }
   },
   {
     "alt": "Meanwhile, cook the chopped onion in a second covered skillet with a drizzle of olive oil, butter and smoked paprika on low until soft and lightly browned.",
