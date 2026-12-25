@@ -8,7 +8,7 @@ image: photo.jpg
 image-alt: "Charred miso-glazed chicken thighs over arugula with grapefruit pieces"
 time: 40 min
 servings: 4
-categories: [Chicken, Weeknight]
+categories: [Chicken, Weeknight, S tier]
 ingredients:
   - { qty: "1", item: "grapefruit" }
   - { qty: "3 tbsp", item: "unsalted butter", note: "melted" }
