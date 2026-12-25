@@ -26,6 +26,7 @@ const at = (x, y, s, k) => `<g transform="translate(${x} ${y})${k ? ` scale(${k}
 const path = (d, cls = "v-line") => `<path class="${cls}" d="${d}"/>`;
 const open = (d) => path(d, "v-line v-open"); // detail lines: no fill
 const flow = (d) => path(d, "v-flow"); // red arrows
+const turn = (d) => path(d, "v-flow v-turn"); // lighter: from one row to the next
 const dot = (x, y, r) => `<circle class="v-line" cx="${x}" cy="${y}" r="${r}"/>`;
 const text = (x, y, s, cls) =>
   `<text x="${x}" y="${y}" class="${cls}">${esc(s).replace(/[¼½¾⅓⅔⅛]/g, '<tspan class="v-frac">$&</tspan>')}</text>\n`;
@@ -177,7 +178,7 @@ function drawWide(steps, shared) {
   return { w: width, h: main + footRoom(steps), main, body };
 }
 
-// Several lines share one drawing, with the same columns and scale. A red arrow
+// Several lines share one drawing, with the same columns and scale. A light red arrow
 // always carries the main line from the end of one line to the start of the next.
 function drawLines(lines) {
   if (lines.length < 2) return lines.map((line) => { const { w, h, body } = drawWide(line); return svg(w, h, altOf(line), body); }).join("");
@@ -189,7 +190,7 @@ function drawLines(lines) {
     const { w, h, main, body: drawn } = drawWide(line, { start, gap });
     if (from && !line[0].separate) {
       const tip = start - 78;
-      body += flow(`M${from.x} ${from.y}H${from.turn - r}q${r} 0 ${r} ${r}V${from.mid - r}q0 ${r} ${-r} ${r}H${turnLeft + r}q${-r} 0 ${-r} ${r}V${y + main - r}q0 ${r} ${r} ${r}H${tip}M${tip - 8} ${y + main - 7}L${tip} ${y + main}L${tip - 8} ${y + main + 7}`);
+      body += turn(`M${from.x} ${from.y}H${from.turn - r}q${r} 0 ${r} ${r}V${from.mid - r}q0 ${r} ${-r} ${r}H${turnLeft + r}q${-r} 0 ${-r} ${r}V${y + main - r}q0 ${r} ${r} ${r}H${tip}M${tip - 8} ${y + main - 7}L${tip} ${y + main}L${tip - 8} ${y + main + 7}`);
     }
     body += at(0, y, drawn);
     const x = lastStation(line) + (line.at(-1).oven ? 62 : 79);
