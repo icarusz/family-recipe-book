@@ -112,6 +112,10 @@ row per step. Keep it terse:
 - Never draw preheating, moving food between pans, resting or serving.
 - When the written recipe's amounts, times or temperatures change, update the drawing too.
 
+Filter box (Recipes page): searches the title plus every ingredient's `item` and
+`note`. Several words must all match ("chicken lemon"). The text comes from the
+front matter through `assets/recipe-cards.ejs`, so new recipes need nothing extra.
+
 Tags (`categories`): reuse an existing tag where one fits, spelled exactly the
 same (`Sheet pan`, not `Sheet Pan`), so the filters don't split.
 

@@ -1,4 +1,12 @@
 <script>
+// The Filter box searches titles and ingredients (see recipe-cards.ejs), so say so.
+(function () {
+  var box = document.querySelector(".quarto-listing-filter input.search");
+  if (!box) return;
+  box.placeholder = "Title or ingredient";
+  box.setAttribute("aria-label", "Filter by title or ingredient");
+})();
+
 // Recipes page: when a category is picked, the navbar's "Tier list" link opens
 // the tier list with that same tag picked (tier-list.html#tags=Chicken).
 (function () {

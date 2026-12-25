@@ -10,7 +10,7 @@ listing:
   sort-ui: [title, date]
   filter-ui: true
   image-placeholder: assets/placeholder.svg
-  fields: [title, image, categories, date, time, servings]
+  fields: [title, image, categories, date, time, servings, ingredients]
 include-after-body: assets/recipe-index-js.html
 ---
 
