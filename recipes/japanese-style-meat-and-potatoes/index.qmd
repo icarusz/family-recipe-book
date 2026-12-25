@@ -1,0 +1,36 @@
+---
+title: "Japanese-Style Meat and Potatoes"
+short-title: "Japanese Beef Stew"
+date: 2026-12-25
+source:
+  name: The Splendid Table (Keepers, Kathy Brennan and Caroline Campion)
+  url: https://www.splendidtable.org/recipes/japanese-style-meat-and-potatoes
+image: photo.jpg
+image-alt: "Japanese-style stew of ground beef, potatoes and carrots"
+time: 45 min
+servings: 4
+categories: [Beef, One-pot, Weeknight]
+ingredients:
+  - { qty: "2 tbsp", item: "vegetable oil", staple: true }
+  - { qty: "¾ lb", item: "ground beef", note: "85% lean is best" }
+  - { qty: "1", item: "yellow onion", note: "halved lengthwise, thickly sliced" }
+  - { qty: "1 large", item: "carrot", note: "halved lengthwise, cut on the diagonal into 1-inch chunks" }
+  - { qty: "1½ tbsp", item: "fresh ginger", note: "peeled and minced" }
+  - { qty: "¼ cup", item: "dry white wine" }
+  - { qty: "1½ lb", item: "russet potatoes", note: "cut into 1-inch chunks" }
+  - { qty: "2 tbsp", item: "light brown sugar", note: "packed", staple: true }
+  - { qty: "1 cup", item: "low-sodium chicken broth" }
+  - { qty: "½ cup", item: "water", staple: true }
+  - { qty: "¼ cup", item: "soy sauce" }
+  - { item: "salt", staple: true }
+  - { qty: "2", item: "scallions", note: "thinly sliced on the diagonal, optional" }
+steps:
+  - "Heat the oil in a medium saucepan over medium-high until it shimmers. Cook the beef, stirring and breaking it up, just until no longer pink, about 2 min. Add the onion, carrot and ginger and cook, stirring often, about 2 min."
+  - "Add the wine and simmer briskly, scraping up the browned bits, until almost gone."
+  - "Stir in the potatoes, brown sugar, broth, water and soy sauce. The liquid won't quite cover everything. Bring to a boil, then lower the heat and simmer partly covered, stirring now and then, until the potatoes and carrot are tender, about 30 min."
+  - "Taste and add salt if needed. Serve hot or warm, topped with the scallions."
+---
+
+- **Meat swaps:** thinly sliced well-marbled beef such as rib eye, or ground or thinly sliced pork.
+- **Make ahead:** it reheats well and doubles easily for leftovers.
+- **Serve with:** steamed rice.
