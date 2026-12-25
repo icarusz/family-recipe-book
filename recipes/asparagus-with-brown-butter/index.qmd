@@ -10,6 +10,7 @@ image-alt: "Asparagus on a platter with brown butter and parsley"
 time: 30 min
 servings: 6
 categories: [Side, Vegetarian, S tier]
+visual: visual.html
 ingredients:
   - { qty: "2 dozen", item: "large asparagus", note: "about 1½ lb, firm tight tips" }
   - { qty: "½ cup", item: "water", staple: true }

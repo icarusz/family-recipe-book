@@ -17,6 +17,9 @@
 //           "simmer"; leave out time when there is none
 //   separate  optional, true when the step starts a new component in its own
 //           pan (biscuit dough after the filling): no arrow leads into it
+//   join    optional, true when the two steps before it, each in its own pan,
+//           both go into this one: iPad draws it between them, with an arrow
+//           from each side
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -39,7 +42,14 @@ const shaker = (x, letter) => at(x, 0, path("M-8-30H8L10 0H-10Z") + path("M-8-30
 const thigh = path("M10-13L20-5A4.5 4.5 0 1 1 24-1A4.5 4.5 0 1 1 17 0L6-8Z") +
   path("M-26-24C-27-37-15-45-3-43C10-41 17-31 17-20C17-10 9-4-1-5C-14-6-25-12-26-24Z") + open("M-17-25C-16-32-10-36-4-35");
 const gnocco = path("M-6-8H6A8 8 0 0 1 6 8H-6A8 8 0 0 1-6-8Z") + open("M-4-4V4M4-4V4");
+// lying to the right: tip at x=0, stalk back to x=-len
+const spear = (len) => path(`M${-len}-4H-17Q-8-7.5 0 0Q-8 7.5-17 4H${-len}Z`) + open("M-17-4Q-11-3-9 1M-12 5Q-8 3-5-3");
 const ICONS = {
+  asparagus: [-17, 17, 0].map((a) => `<g transform="rotate(${a}) translate(0 ${a ? -51 : -55}) rotate(-90)">${spear(a ? 51 : 55)}</g>`).join("") + path("M-11-21Q0-18 11-21L9-12Q0-9-9-12Z"),
+  butter: path("M-28-18L-16-30H28L16-18Z") + path("M-28-18H16V0H-28Z") + path("M16-18L28-30V-12L16 0Z") + open("M-13-18V-11M2-18V-11"),
+  parsley: open("M0 0V-28M0-10Q-10-16-14-26M0-10Q10-16 14-26") + [[-15, -28], [15, -28], [0, -39]].map(([x, y]) => at(x, y, path("M0 9Q-5 10-6 5Q-14 5-11-2Q-13-10-5-9Q0-16 5-9Q13-10 11-2Q14 5 6 5Q5 10 0 9Z"))).join(""),
+  salt: shaker(0, "S"),
+  pepper: shaker(0, "P"),
   cauliflower:
     path("M-22-20A11 11 0 0 1-23-39A12 12 0 0 1-10-52A12 12 0 0 1 10-52A12 12 0 0 1 23-39A11 11 0 0 1 22-20Z") +
     open("M-7-41a7 7 0 0 1 13-1M-15-28a6 6 0 0 1 11-1M5-29a6 6 0 0 1 11 1") +
@@ -77,6 +87,11 @@ const emptySheetPan = path("M-52-26H52L68 22Q69 27 64 27H-64Q-69 27-68 22Z") + o
 const sheetPan = (food) =>
   emptySheetPan +
   [[-19, -12], [19, -12], [-38, 5], [0, 5], [38, 5]].map(([x, y]) => at(x, y, food)).join("");
+const lid = path("M-54-16Q-50-34 0-34Q50-34 54-16Z") + dot(0, -39, 4.5);
+// Skillet from the side: shallow, one long handle.
+const skillet = (food) => food + path("M40 8L68 0Q74 0 73 6L42 17Z") + path("M-46 4H46L38 26Q36 30 31 30H-31Q-36 30-38 26Z");
+const platter = (food) =>
+  `<ellipse class="v-line" cx="0" cy="2" rx="68" ry="29"/><ellipse class="v-line" cx="0" cy="0" rx="57" ry="21"/>` + food;
 const bakingDish = (food) =>
   [-39, -13, 13, 39].map((x) => at(x, -14, food, 1.25)).join("") +
   path("M-54-3H-66Q-69 8-62 8H-52ZM54-3H66Q69 8 62 8H52Z") + path("M-56-10H56L50 22Q49 27 44 27H-44Q-49 27-50 22Z");
@@ -98,6 +113,9 @@ const TOPPINGS = {
 const VESSELS = {
   "sheet-pan-florets": sheetPan(floret),
   "sheet-pan-chicken-gnocchi": emptySheetPan + chickenAndGnocchi,
+  "pot-covered": pot([]) + lid,
+  "skillet-butter": skillet([[-30, 2, 4], [-17, 0, 6.5], [-3, 2, 5], [11, -1, 7], [26, 2, 5]].map(([x, y, r]) => dot(x, y, r)).join("")),
+  "platter-asparagus": platter([[29, -10], [36, -0.5], [31, 9]].map(([x, y]) => at(x, y, spear(64))).join("")),
   "baking-dish-florets": bakingDish(floret),
   "pot-beef": pot([-40, -20, 0, 20, 40].map((x, i) => [x, i % 2 ? -23 : -20, crumb])),
   "pot-beef-vegetables": pot([[-41, -21, carrotChunk], [-20, -21, crumb], [0, -22, onionSlice], [20, -21, crumb], [41, -21, carrotChunk]]),
@@ -120,6 +138,7 @@ const footRoom = (steps) => (steps.some((s) => s.stove?.time && s.stove.heat) ? 
 const prepRoom = (items) => (items.some((i) => i.prep) ? PREP : 0);
 
 const right = (x, y) => flow(`M${x - 17} ${y}H${x + 17}M${x + 9} ${y - 7}L${x + 17} ${y}L${x + 9} ${y + 7}`);
+const left = (x, y) => flow(`M${x + 17} ${y}H${x - 17}M${x - 9} ${y - 7}L${x - 17} ${y}L${x - 9} ${y + 7}`);
 const pick = (set, name) => {
   if (!set[name]) throw new Error(`unknown drawing "${name}". Have: ${Object.keys(set).join(", ")}`);
   return set[name];
@@ -152,7 +171,7 @@ const half = (s) => Math.max(((s.items.length - 1) / 2) * PITCH + (s.items.lengt
 const altOf = (steps) => steps.map((s) => s.alt).join(" ");
 const stations = (s) => (s.oven ? 2 : 1);
 // Between neighbours on the main line.
-const gapFor = (steps) => steps.slice(1).reduce((gap, s, i) => Math.max(gap, (half(steps[i]) + half(s) + 24) / stations(steps[i])), 192);
+const gapFor = (steps) => steps.slice(1).reduce((gap, s, i) => Math.max(gap, (half(steps[i]) + half(s) + 24) / stations(steps[i])), steps.some((s) => s.join) ? 235 : 192);
 
 // iPad and wider: up to two steps on one continuous line, evenly spaced.
 // shared: { start, gap } when there are several lines, so they line up.
@@ -170,7 +189,11 @@ function drawWide(steps, shared) {
   }
   steps.forEach((s, i) => {
     const ox = vx + gap;
-    if (i) { if (!s.separate) body += right(vx - gap / 2 - 8, main); cx = vx; }
+    if (i) {
+      if (steps[i - 1].join) body += left(vx - gap / 2 + 8, main);
+      else if (!s.separate) body += right(vx - gap / 2 - 8, main);
+      cx = vx;
+    }
     body += drawStep(s, { cx, vx, ox, main, gather: GATHER + drop });
     width = Math.max(width, vx + half(s) + 8, s.oven ? ox + 64 : 0);
     vx += gap * stations(s);
@@ -181,7 +204,7 @@ function drawWide(steps, shared) {
 // Several lines share one drawing, with the same columns and scale. A light red arrow
 // always carries the main line from the end of one line to the start of the next.
 function drawLines(lines) {
-  if (lines.length < 2) return lines.map((line) => { const { w, h, body } = drawWide(line); return svg(w, h, altOf(line), body); }).join("");
+  if (lines.length < 2) return lines.map((line) => { const { w, h, body } = drawWide(line), width = Math.max(w, 700); return svg(width, h, altOf(line), body, (w - width) / 2); }).join("");
   const start = Math.max(...lines.map(([s]) => half(s))) + 8, gap = Math.max(...lines.map(gapFor));
   const lastStation = (line) => start + gap * (line.reduce((n, s) => n + stations(s), 0) - 1);
   const turnLeft = -26, r = 12;
@@ -227,7 +250,10 @@ steps.forEach((s, i) => {
   if (!s.items?.length || s.items.length > 6) throw new Error(`step ${i + 1}: needs 1 to 6 items, has ${s.items?.length ?? 0}`);
 });
 const lines = [];
-for (let i = 0; i < steps.length; i += 2) lines.push(steps.slice(i, i + 2));
+for (let i = 0; i < steps.length;) {
+  if (steps[i + 2]?.join) { lines.push([steps[i], steps[i + 2], steps[i + 1]]); i += 3; } // into the middle from both sides
+  else { lines.push(steps.slice(i, i + 2)); i += 2; }
+}
 writeFileSync(dir + "visual.html", `<!-- Generated from visual.json by scripts/visual-recipe.mjs. Edit those, not this file. -->
 <div class="rb-vis-wide">
 ${drawLines(lines)}
