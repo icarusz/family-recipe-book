@@ -11,6 +11,7 @@ listing:
   filter-ui: true
   image-placeholder: assets/placeholder.svg
   fields: [title, image, categories, date, time, servings]
+include-after-body: assets/recipe-index-js.html
 ---
 
 ::: {.rb-index}

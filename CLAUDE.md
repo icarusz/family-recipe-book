@@ -136,7 +136,8 @@ automatically.
 `tier-list.qmd` (navbar "Tier list") ranks recipes S, A, B, C, plus "Not yet
 tiered". A recipe's tier is the `S tier`/`A tier`/`B tier`/`C tier` tag in its
 `categories`. The page starts empty; picking tags shows recipes that have every
-picked tag ("All" shows everything). Cards show the photo and `short-title`.
+picked tag ("All" shows everything). Opening it from the Recipes page with a
+category picked starts with that tag (`#tags=...`; a tier category opens "All"). Cards show the photo and `short-title`.
 
 Anyone can drag cards between tiers (touch: press and hold, then drag). Moves are
 kept in the browser until saved. **Save** asks for the shared family code once per
