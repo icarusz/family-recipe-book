@@ -6,7 +6,8 @@
 //
 // visual.json is a list of steps:
 //   alt     the step in words, for screen readers
-//   items   what goes in, left to right, at most 6: { icon, qty, name }
+//   items   what goes in, left to right, at most 6: { icon, qty, name, prep }
+//           prep is how it's cut, in a word or two ("grated", "chopped")
 //   vessel  what it goes into: a name from VESSELS
 //   size    optional, printed under the vessel ("8 in")
 //   top     optional { qty, name }: added last, on top
@@ -81,6 +82,8 @@ const MAIN = 286; // the main line: every vessel and oven is centred on it
 const ROW = 70; // ingredients stand here
 const GATHER = 128; // red line under the ingredients
 const PITCH = 78; // between ingredients
+const PREP = 15; // everything below moves down this much when there is a prep line
+const prepRoom = (items) => (items.some((i) => i.prep) ? PREP : 0);
 
 const right = (x, y) => flow(`M${x - 17} ${y}H${x + 17}M${x + 9} ${y - 7}L${x + 17} ${y}L${x + 9} ${y + 7}`);
 const pick = (set, name) => {
@@ -88,20 +91,20 @@ const pick = (set, name) => {
   return set[name];
 };
 
-const drawItems = (items, x) => items.map(({ icon, qty, name }, i) =>
-  at(x(i), ROW, pick(ICONS, icon)) + (qty ? text(x(i), 94, qty, "v-qty") : "") + (name ? text(x(i), 111, name, "v-name") : "")).join("");
+const drawItems = (items, x) => items.map(({ icon, qty, name, prep }, i) =>
+  at(x(i), ROW, pick(ICONS, icon)) + (qty ? text(x(i), 94, qty, "v-qty") : "") + (name ? text(x(i), 111, name, "v-name") : "") + (prep ? text(x(i), 127, prep, "v-prep") : "")).join("");
 
 // cx: middle of the ingredient row, vx: vessel, ox: oven
-function drawStep({ items, vessel, size, top, oven: bake }, { cx, vx, ox, pitch = PITCH, main = MAIN }) {
+function drawStep({ items, vessel, size, top, oven: bake }, { cx, vx, ox, pitch = PITCH, main = MAIN, gather = GATHER }) {
   const x = (i) => cx + (i - (items.length - 1) / 2) * pitch;
   let s = drawItems(items, x);
   const end = pitch * 0.36, tip = main - 60;
-  if (items.length > 1) s += flow(`M${x(0) - end} ${GATHER}H${x(items.length - 1) + end}`);
-  s += flow(`M${vx} ${GATHER}V${tip}M${vx - 7} ${tip - 8}L${vx} ${tip}L${vx + 7} ${tip - 8}`);
+  if (items.length > 1) s += flow(`M${x(0) - end} ${gather}H${x(items.length - 1) + end}`);
+  s += flow(`M${vx} ${gather}V${tip}M${vx - 7} ${tip - 8}L${vx} ${tip}L${vx + 7} ${tip - 8}`);
   s += at(vx, main, pick(VESSELS, vessel) + (top ? SHREDS : ""));
   if (top) {
-    s += text(vx + 64, GATHER + 37, top.qty, "v-qty") + text(vx + 64, GATHER + 54, top.name, "v-name");
-    s += flow(`M${vx + 62} ${GATHER + 63}Q${vx + 61} ${GATHER + 82} ${vx + 44} ${GATHER + 99}M${vx + 45} ${GATHER + 88}L${vx + 44} ${GATHER + 99}L${vx + 55} ${GATHER + 98}`);
+    s += text(vx + 64, gather + 37, top.qty, "v-qty") + text(vx + 64, gather + 54, top.name, "v-name");
+    s += flow(`M${vx + 62} ${gather + 63}Q${vx + 61} ${gather + 82} ${vx + 44} ${gather + 99}M${vx + 45} ${gather + 88}L${vx + 44} ${gather + 99}L${vx + 55} ${gather + 98}`);
   }
   if (size) s += text(vx, main + 76, size, "v-deg");
   if (bake) s += right((vx + ox) / 2 + 8, main) + at(ox, main, oven(bake));
@@ -116,7 +119,8 @@ function drawWide(steps) {
   let gap = 192; // between neighbours on the main line
   const stations = (s) => (s.oven ? 2 : 1);
   steps.slice(1).forEach((s, i) => { gap = Math.max(gap, (half(steps[i]) + half(s) + 24) / stations(steps[i])); });
-  const main = steps.some((s) => s.top) ? MAIN : MAIN - 30;
+  const drop = prepRoom(steps.flatMap((s) => s.items));
+  const main = (steps.some((s) => s.top) ? MAIN : MAIN - 30) + drop;
   let cx = half(steps[0]) + 8, vx = cx, width = 0, body = "";
   // A long first row would leave a hole under its left end: start the main
   // line near the left edge instead and stretch it to the same right end.
@@ -128,7 +132,7 @@ function drawWide(steps) {
   steps.forEach((s, i) => {
     const ox = vx + gap;
     if (i) { body += right(vx - gap / 2 - 8, main); cx = vx; }
-    body += drawStep(s, { cx, vx, ox, main });
+    body += drawStep(s, { cx, vx, ox, main, gather: GATHER + drop });
     width = Math.max(width, vx + half(s) + 8, s.oven ? ox + 64 : 0);
     vx += gap * stations(s);
   });
@@ -138,7 +142,7 @@ function drawWide(steps) {
 // Phones: one row per step. Six ingredients stand in two rows of three.
 function drawNarrow(s) {
   if (s.items.length > 5) {
-    const extra = 116, first = s.items.slice(0, 3), rest = { ...s, items: s.items.slice(3) };
+    const first = s.items.slice(0, 3), extra = 116 + prepRoom(first), rest = { ...s, items: s.items.slice(3) };
     const { h, body } = narrowBody(rest);
     return svg(360, h + extra, s.alt, drawItems(first, (i) => 180 + (i - 1) * 96) + at(0, extra, body));
   }
@@ -146,8 +150,8 @@ function drawNarrow(s) {
   return svg(360, h, s.alt, body);
 }
 function narrowBody(s) {
-  const main = s.top ? MAIN : MAIN - 40;
-  const spot = { cx: 180, pitch: s.items.length > 4 ? 72 : s.items.length > 3 ? 84 : 96, vx: s.oven ? 86 : 180, ox: 284, main };
+  const drop = prepRoom(s.items), main = (s.top ? MAIN : MAIN - 40) + drop;
+  const spot = { cx: 180, pitch: s.items.length > 4 ? 72 : s.items.length > 3 ? 84 : 96, vx: s.oven ? 86 : 180, ox: 284, main, gather: GATHER + drop };
   return { h: main + 86, body: drawStep(s, spot) };
 }
 

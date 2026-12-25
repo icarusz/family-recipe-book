@@ -104,7 +104,8 @@ row per step. Keep it terse:
 - Pans and ovens sit evenly spaced on one horizontal line, joined by arrows.
 - Ingredients stand in one row above; one red line gathers them and one arrow drops them in.
 - The oven has the time in its window and the temperature underneath.
-- Words are only amounts and ingredient names, no captions.
+- Words are only amounts, ingredient names and how each one is prepped, no captions.
+- Always say the prep (grated, chopped, sliced, melted...) under the name when the recipe has one.
 - Never draw preheating, moving food between pans, resting or serving.
 - When the written recipe's amounts, times or temperatures change, update the drawing too.
 

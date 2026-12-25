@@ -5,8 +5,8 @@
       { "icon": "chicken-thigh", "qty": "2½–3 lb", "name": "chicken thighs" },
       { "icon": "gnocchi", "qty": "2 pkg", "name": "gnocchi" },
       { "icon": "oil", "qty": "¼ cup", "name": "olive oil" },
-      { "icon": "garlic", "qty": "6 cloves", "name": "garlic" },
-      { "icon": "rosemary", "qty": "1 tbsp", "name": "rosemary" },
+      { "icon": "garlic", "qty": "6 cloves", "name": "garlic", "prep": "grated" },
+      { "icon": "rosemary", "qty": "1 tbsp", "name": "rosemary", "prep": "chopped" },
       { "icon": "salt-pepper", "qty": "1½ tsp", "name": "salt" }
     ],
     "vessel": "sheet-pan-chicken-gnocchi",
@@ -14,7 +14,7 @@
   },
   {
     "alt": "Finish with the zest and juice of half the lemon.",
-    "items": [{ "icon": "lemon", "qty": "½", "name": "lemon, zest + juice" }],
+    "items": [{ "icon": "lemon", "qty": "½", "name": "lemon", "prep": "zest + juice" }],
     "vessel": "sheet-pan-chicken-gnocchi"
   }
 ]
