@@ -10,6 +10,7 @@ image-alt: "Japanese-style stew of ground beef, potatoes and carrots"
 time: 45 min
 servings: 4
 categories: [Beef, One-pot, Weeknight]
+visual: visual.html
 ingredients:
   - { qty: "2 tbsp", item: "vegetable oil", staple: true }
   - { qty: "¾ lb", item: "ground beef", note: "85% lean is best" }

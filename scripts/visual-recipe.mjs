@@ -10,8 +10,11 @@
 //           prep is how it's cut, in a word or two ("grated", "chopped")
 //   vessel  what it goes into: a name from VESSELS
 //   size    optional, printed under the vessel ("8 in")
-//   top     optional { qty, name }: added last, on top
+//   top     optional { qty, name, drawing }: added last, on top. drawing is a
+//           name from TOPPINGS, "shreds" if left out
 //   oven    optional { time, temp }: "15" (minutes) and "450°F"
+//   stove   optional { time, heat }: flames under the vessel, "30 min" and
+//           "simmer"; leave out time when there is none
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -49,6 +52,16 @@ const ICONS = {
   "chicken-thigh": at(0, -6, thigh),
   gnocchi: at(-13, -9, gnocco) + at(13, -9, gnocco) + at(0, -25, gnocco),
   rosemary: open("M0 0V-50" + [[-7, 13], [-16, 14], [-25, 13], [-34, 11], [-42, 7]].map(([y, w]) => `M${-w} ${y - 13}Q${-w * 0.7} ${y - 3} 0 ${y}Q${w * 0.7} ${y - 3} ${w} ${y - 13}`).join("")),
+  "ground-beef": path("M-28-7C-31-17-24-20-21-22C-21-31-12-34-7-32C-3-40 9-39 11-31C19-32 24-26 22-20C30-18 31-8 26-4Q23 0 17 0H-19Q-26 0-28-7Z") +
+    open("M-14-22a5 5 0 0 1 9-1M3-25a5 5 0 0 1 9 2M-19-9a5 5 0 0 1 9-1M-3-12a5 5 0 0 1 9 0M12-9a5 5 0 0 1 9 0"),
+  onion: path("M-4-50C-3-43-5-40-11-38C-34-32-33-4-5-4H5C33-4 34-32 11-38C5-40 3-43 4-50Z") + open("M-5-38C-19-28-17-12-5-4M5-38C19-28 17-12 5-4M-5-4L-8 0M0-4V0M5-4L8 0"),
+  carrot: open("M15-39Q14-49 7-52M17-40Q21-48 20-55M20-37Q28-41 32-47") + path("M12-40Q20-42 23-33Q22-27 15-21L-26 0Q-29 0-27-4L3-33Q7-38 12-40Z") + open("M2-31L8-25M-8-21L-3-16"),
+  ginger: path("M-27-13C-29-22-20-26-13-23C-13-31-14-40-6-42C2-43 4-35 3-27C8-28 12-31 15-36C19-42 28-38 27-31C26-23 20-19 18-13C16-4 7 0-3-1C-13 0-25-3-27-13Z") + open("M-13-23Q-9-20-4-21M3-27Q7-23 12-23M-17-9Q-13-6-9-7"),
+  wine: path("M-14-52H14C17-34 12-23 0-23C-12-23-17-34-14-52Z") + open("M-14-39H14M0-23V0M-11 0H11"),
+  potato: path("M-28-17C-29-31-15-39 0-36C16-38 29-29 28-15C27-3 13 1-1 0C-16 1-27-5-28-17Z") + open("M-14-22l4 2M3-27l4-1M-4-10l4 1M15-15l3-3"),
+  sugar: path("M-19-25Q-11-41 0-41Q11-41 19-25Z") + path("M-26-25H26C26-9 16 0 8 0H-8C-16 0-26-9-26-25Z") + open("M-6-32h.1M4-34h.1M8-29h.1"),
+  water: path("M-15-44H15L11 0H-11Z") + open("M-14-31Q-7-35 0-31T14-31"),
+  "soy-sauce": path("M-5-42H5C5-33 16-29 16-14V0H-16V-14C-16-29-5-33-5-42Z") + path("M-7-51H7V-42H-7Z") + path("M-16-19H16V-6H-16Z"),
   chili: path("M-17-34Q-7-41 0-31Q7-12 26-5Q3 3-11-12Q-20-23-17-34Z") + open("M-13-37Q-14-44-21-46"),
 };
 
@@ -67,15 +80,32 @@ const bakingDish = (food) =>
 const chickenAndGnocchi =
   [[-45, 11], [-9, 11], [23, 11], [50, 10], [-17, -18], [15, -18], [40, -17]].map(([x, y]) => at(x, y, path("M-4-4.5H4A4.5 4.5 0 0 1 4 4.5H-4A4.5 4.5 0 0 1-4-4.5Z"))).join("") +
   [-31, 0, 31].map((x) => at(x, 7, thigh, 0.5)).join("");
-const SHREDS = open("M-40-39l7-4M-20-41l7 4M-3-39l7-4M14-42l7 4M33-39l7-4"); // drawn when a step has a topping
+// Pot: the food shows above the rim, like the baking dish.
+const crumb = path("M-8 5C-12-2-6-7-2-6C2-10 10-6 8 0C11 4 7 7 3 6Q-2 9-8 5Z");
+const carrotChunk = path("M-9 7L-3-8H9L3 7Z");
+const onionSlice = open("M-8 5C-8-9 8-9 8 5M-3 5C-3-3 3-3 3 5");
+const potatoChunk = path("M-11-5L2-11L12-4V8H-11Z") + open("M-11-5L1-1L12-4M1-1V8");
+const pot = (food) =>
+  food.map(([x, y, f]) => at(x, y, f)).join("") +
+  path("M-52-6H-62Q-67-6-67-1V3Q-67 8-62 8H-52ZM52-6H62Q67-6 67-1V3Q67 8 62 8H52Z") + path("M-54-16H54V20Q54 30 44 30H-44Q-54 30-54 20Z");
+const TOPPINGS = {
+  shreds: open("M-40-39l7-4M-20-41l7 4M-3-39l7-4M14-42l7 4M33-39l7-4"),
+  rings: [[-36, -40], [-13, -43], [12, -43], [35, -40]].map(([x, y]) => dot(x, y, 4)).join(""),
+};
 const VESSELS = {
   "sheet-pan-florets": sheetPan(floret),
   "sheet-pan-chicken-gnocchi": emptySheetPan + chickenAndGnocchi,
   "baking-dish-florets": bakingDish(floret),
+  "pot-beef": pot([-40, -20, 0, 20, 40].map((x, i) => [x, i % 2 ? -23 : -20, crumb])),
+  "pot-beef-vegetables": pot([[-41, -21, carrotChunk], [-20, -21, crumb], [0, -22, onionSlice], [20, -21, crumb], [41, -21, carrotChunk]]),
+  "pot-stew": pot([[-39, -22, potatoChunk], [-18, -21, crumb], [2, -22, potatoChunk], [22, -22, carrotChunk], [41, -21, crumb]]),
 };
 const oven = ({ time, temp }) =>
   path("M-50-50H50V50H-50Z") + open("M-50-31H50") + dot(-37, -40.5, 3) + dot(37, -40.5, 3) + open("M-14-40.5H14") +
   path("M-38-20H38V38H-38Z") + text(0, 11, time, "v-time") + text(0, 27, "min", "v-unit") + text(0, 76, temp, "v-deg");
+const flame = path("M1-12C2-6 9-3 8 3C7 10-7 10-8 3C-8-1-6-3-5-6C-4-3-3-2-1-3C-3-7-1-10 1-12Z", "v-flow");
+const stove = ({ time, heat }) =>
+  [-26, 0, 26].map((x) => at(x, 47, flame)).join("") + (time ? text(0, 80, time, "v-time") : "") + (heat ? text(0, time ? 101 : 80, heat, "v-deg") : "");
 
 // ---------- Layout ----------
 const MAIN = 286; // the main line: every vessel and oven is centred on it
@@ -83,6 +113,7 @@ const ROW = 70; // ingredients stand here
 const GATHER = 128; // red line under the ingredients
 const PITCH = 78; // between ingredients
 const PREP = 15; // everything below moves down this much when there is a prep line
+const footRoom = (steps) => (steps.some((s) => s.stove?.time && s.stove.heat) ? 108 : 86); // below the main line
 const prepRoom = (items) => (items.some((i) => i.prep) ? PREP : 0);
 
 const right = (x, y) => flow(`M${x - 17} ${y}H${x + 17}M${x + 9} ${y - 7}L${x + 17} ${y}L${x + 9} ${y + 7}`);
@@ -95,36 +126,40 @@ const drawItems = (items, x) => items.map(({ icon, qty, name, prep }, i) =>
   at(x(i), ROW, pick(ICONS, icon)) + (qty ? text(x(i), 94, qty, "v-qty") : "") + (name ? text(x(i), 111, name, "v-name") : "") + (prep ? text(x(i), 127, prep, "v-prep") : "")).join("");
 
 // cx: middle of the ingredient row, vx: vessel, ox: oven
-function drawStep({ items, vessel, size, top, oven: bake }, { cx, vx, ox, pitch = PITCH, main = MAIN, gather = GATHER }) {
+function drawStep({ items, vessel, size, top, oven: bake, stove: burner }, { cx, vx, ox, pitch = PITCH, main = MAIN, gather = GATHER }) {
   const x = (i) => cx + (i - (items.length - 1) / 2) * pitch;
   let s = drawItems(items, x);
   const end = pitch * 0.36, tip = main - 60;
   if (items.length > 1) s += flow(`M${x(0) - end} ${gather}H${x(items.length - 1) + end}`);
   s += flow(`M${vx} ${gather}V${tip}M${vx - 7} ${tip - 8}L${vx} ${tip}L${vx + 7} ${tip - 8}`);
-  s += at(vx, main, pick(VESSELS, vessel) + (top ? SHREDS : ""));
+  s += at(vx, main, pick(VESSELS, vessel) + (top ? pick(TOPPINGS, top.drawing ?? "shreds") : ""));
   if (top) {
     s += text(vx + 64, gather + 37, top.qty, "v-qty") + text(vx + 64, gather + 54, top.name, "v-name");
     s += flow(`M${vx + 62} ${gather + 63}Q${vx + 61} ${gather + 82} ${vx + 44} ${gather + 99}M${vx + 45} ${gather + 88}L${vx + 44} ${gather + 99}L${vx + 55} ${gather + 98}`);
   }
   if (size) s += text(vx, main + 76, size, "v-deg");
+  if (burner) s += at(vx, main, stove(burner));
   if (bake) s += right((vx + ox) / 2 + 8, main) + at(ox, main, oven(bake));
   return s;
 }
 
-const svg = (w, h, alt, body) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(alt)}">\n${body}</svg>`;
+const svg = (w, h, alt, body, left = 0) => `<svg viewBox="${left} 0 ${w} ${h}" role="img" aria-label="${esc(alt)}">\n${body}</svg>`;
+
+const half = (s) => Math.max(((s.items.length - 1) / 2) * PITCH + (s.items.length > 5 ? 42 : 34), 70);
+const stations = (s) => (s.oven ? 2 : 1);
+// Between neighbours on the main line.
+const gapFor = (steps) => steps.slice(1).reduce((gap, s, i) => Math.max(gap, (half(steps[i]) + half(s) + 24) / stations(steps[i])), 192);
 
 // iPad and wider: up to two steps on one continuous line, evenly spaced.
-function drawWide(steps) {
-  const half = (s) => Math.max(((s.items.length - 1) / 2) * PITCH + (s.items.length > 5 ? 42 : 34), 70);
-  let gap = 192; // between neighbours on the main line
-  const stations = (s) => (s.oven ? 2 : 1);
-  steps.slice(1).forEach((s, i) => { gap = Math.max(gap, (half(steps[i]) + half(s) + 24) / stations(steps[i])); });
+// shared: { start, gap, width } when there are several lines, so they line up.
+function drawWide(steps, shared) {
+  let gap = shared?.gap ?? gapFor(steps);
   const drop = prepRoom(steps.flatMap((s) => s.items));
   const main = (steps.some((s) => s.top) ? MAIN : MAIN - 30) + drop;
-  let cx = half(steps[0]) + 8, vx = cx, width = 0, body = "";
+  let cx = shared?.start ?? half(steps[0]) + 8, vx = cx, width = 0, body = "";
   // A long first row would leave a hole under its left end: start the main
   // line near the left edge instead and stretch it to the same right end.
-  if (cx > 200) {
+  if (!shared && cx > 200) {
     const n = steps.slice(0, -1).reduce((sum, s) => sum + stations(s), 0) || 1, last = cx + gap * n;
     vx = 120;
     gap = (last - vx) / n;
@@ -136,7 +171,20 @@ function drawWide(steps) {
     width = Math.max(width, vx + half(s) + 8, s.oven ? ox + 64 : 0);
     vx += gap * stations(s);
   });
-  return svg(width, main + 86, steps.map((s) => s.alt).join(" "), body);
+  const w = shared?.width ?? width;
+  return svg(w, main + footRoom(steps), steps.map((s) => s.alt).join(" "), body, shared ? shared.left : 0);
+}
+
+// Several lines get the same columns and the same scale, centred.
+function shareColumns(lines) {
+  if (lines.length < 2) return;
+  const start = Math.max(...lines.map(([s]) => half(s))) + 8, gap = Math.max(...lines.map(gapFor));
+  const end = Math.max(...lines.map((line) => {
+    const last = line.at(-1), vx = start + gap * line.slice(0, -1).reduce((n, s) => n + stations(s), 0);
+    return Math.max(vx + half(last) + 8, last.oven ? vx + gap + 64 : 0);
+  }));
+  const width = Math.max(end, 700);
+  return { start, gap, width, left: (end - width) / 2 };
 }
 
 // Phones: one row per step. Six ingredients stand in two rows of three.
@@ -152,7 +200,7 @@ function drawNarrow(s) {
 function narrowBody(s) {
   const drop = prepRoom(s.items), main = (s.top ? MAIN : MAIN - 40) + drop;
   const spot = { cx: 180, pitch: s.items.length > 4 ? 72 : s.items.length > 3 ? 84 : 96, vx: s.oven ? 86 : 180, ox: 284, main, gather: GATHER + drop };
-  return { h: main + 86, body: drawStep(s, spot) };
+  return { h: main + footRoom([s]), body: drawStep(s, spot) };
 }
 
 // ---------- Run ----------
@@ -164,10 +212,11 @@ steps.forEach((s, i) => {
   if (!s.items?.length || s.items.length > 6) throw new Error(`step ${i + 1}: needs 1 to 6 items, has ${s.items?.length ?? 0}`);
 });
 const lines = [];
-for (let i = 0; i < steps.length; i += 2) lines.push(drawWide(steps.slice(i, i + 2)));
+for (let i = 0; i < steps.length; i += 2) lines.push(steps.slice(i, i + 2));
+const shared = shareColumns(lines);
 writeFileSync(dir + "visual.html", `<!-- Generated from visual.json by scripts/visual-recipe.mjs. Edit those, not this file. -->
 <div class="rb-vis-wide">
-${lines.join("\n")}
+${lines.map((line) => drawWide(line, shared)).join("\n")}
 </div>
 <ol class="rb-vis-narrow">
 ${steps.map((s) => `<li>${drawNarrow(s)}</li>`).join("\n")}

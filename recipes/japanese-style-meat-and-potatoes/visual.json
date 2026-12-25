@@ -1,0 +1,40 @@
+[
+  {
+    "alt": "Cook the ground beef in the oil in a pot over medium-high, about 2 min.",
+    "items": [
+      { "icon": "oil", "qty": "2 tbsp", "name": "oil" },
+      { "icon": "ground-beef", "qty": "¾ lb", "name": "ground beef" }
+    ],
+    "vessel": "pot-beef",
+    "stove": { "time": "2 min", "heat": "medium-high" }
+  },
+  {
+    "alt": "Add the thickly sliced onion, carrot in 1-inch chunks and minced ginger. Cook about 2 min.",
+    "items": [
+      { "icon": "onion", "qty": "1", "name": "onion", "prep": "thick slices" },
+      { "icon": "carrot", "qty": "1 large", "name": "carrot", "prep": "1-in chunks" },
+      { "icon": "ginger", "qty": "1½ tbsp", "name": "ginger", "prep": "minced" }
+    ],
+    "vessel": "pot-beef-vegetables",
+    "stove": { "time": "2 min", "heat": "medium-high" }
+  },
+  {
+    "alt": "Add the white wine and reduce until almost gone.",
+    "items": [{ "icon": "wine", "qty": "¼ cup", "name": "white wine" }],
+    "vessel": "pot-beef-vegetables",
+    "stove": { "heat": "reduce" }
+  },
+  {
+    "alt": "Add the potatoes in 1-inch chunks, brown sugar, chicken broth, water and soy sauce. Simmer partly covered about 30 min. Top with sliced scallions.",
+    "items": [
+      { "icon": "potato", "qty": "1½ lb", "name": "potatoes", "prep": "1-in chunks" },
+      { "icon": "sugar", "qty": "2 tbsp", "name": "brown sugar", "prep": "packed" },
+      { "icon": "carton", "qty": "1 cup", "name": "broth" },
+      { "icon": "water", "qty": "½ cup", "name": "water" },
+      { "icon": "soy-sauce", "qty": "¼ cup", "name": "soy sauce" }
+    ],
+    "vessel": "pot-stew",
+    "top": { "qty": "2", "name": "sliced scallions", "drawing": "rings" },
+    "stove": { "time": "30 min", "heat": "simmer" }
+  }
+]

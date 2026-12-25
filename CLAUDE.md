@@ -104,6 +104,7 @@ row per step. Keep it terse:
 - Pans and ovens sit evenly spaced on one horizontal line, joined by arrows.
 - Ingredients stand in one row above; one red line gathers them and one arrow drops them in.
 - The oven has the time in its window and the temperature underneath.
+- Stovetop steps get flames under the pot, with the time and the heat below (`stove`).
 - Words are only amounts, ingredient names and how each one is prepped, no captions.
 - Always say the prep (grated, chopped, sliced, melted...) under the name when the recipe has one.
 - Never draw preheating, moving food between pans, resting or serving.
