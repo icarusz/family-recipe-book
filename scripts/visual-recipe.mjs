@@ -226,8 +226,8 @@ function drawLines(lines) {
   for (const line of lines) {
     const { w, h, main, body: drawn } = drawWide(line, { start: start + shift(line), gap });
     if (from && !line[0].separate) {
-      const tip = start + shift(line) - 78, turn = turnLeft + shift(line);
-      body += flow(`M${from.x} ${from.y}H${from.turn - r}q${r} 0 ${r} ${r}V${from.mid - r}q0 ${r} ${-r} ${r}H${turn + r}q${-r} 0 ${-r} ${r}V${y + main - r}q0 ${r} ${r} ${r}H${tip}M${tip - 8} ${y + main - 7}L${tip} ${y + main}L${tip - 8} ${y + main + 7}`);
+      const tip = start + shift(line) - 78, bend = turnLeft + shift(line);
+      body += flow(`M${from.x} ${from.y}H${from.turn - r}q${r} 0 ${r} ${r}V${from.mid - r}q0 ${r} ${-r} ${r}H${bend + r}q${-r} 0 ${-r} ${r}V${y + main - r}q0 ${r} ${r} ${r}H${tip}M${tip - 8} ${y + main - 7}L${tip} ${y + main}L${tip - 8} ${y + main + 7}`);
     }
     body += at(0, y, drawn);
     const x = lastStation(line) + (line.at(-1).oven ? 62 : 79);
