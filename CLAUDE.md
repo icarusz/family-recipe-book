@@ -153,7 +153,9 @@ Submit commits to `main` with the same family code as the Tier list (asked once
 per device). The page shows the comments it was built with, then fetches the file
 from GitHub so new ones appear before the site republishes. To edit or delete a
 comment, change the file. **Speak** uses the browser's speech recognition and is
-hidden where there is none. The repo is public, so comments are too.
+hidden where there is none. The repo is public, so comments are too. The code is
+asked for in its own form with the comment box hidden, so password autofill can't
+fill the wrong box, and a comment containing the code is refused.
 
 `assets/comments-js.html` is the page script; `assets/family-save-js.html` holds
 the key unlocking and GitHub calls shared with the Tier list.

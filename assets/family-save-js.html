@@ -77,6 +77,8 @@ window.rbSave = (function () {
     REPO: REPO, BRANCH: BRANCH, KEY_FILE: KEY_FILE,
     ready: ready, signIn: signIn, lock: lock, normCode: normCode, setCode: setCode,
     hasCode: function () { return !!(token || getCode()); },
+    // True if the text contains the code remembered on this device (any case or spacing).
+    hasCodeIn: function (s) { var c = normCode(getCode()); return !!c && normCode(s).indexOf(c) !== -1; },
     setToken: function (t) { token = t; },
     api: api, decodeText: decodeText,
     encodeText: function (s) { return b64(new TextEncoder().encode(s)); }

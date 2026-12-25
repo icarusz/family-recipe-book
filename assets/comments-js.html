@@ -21,19 +21,23 @@
   ui.innerHTML =
     '<button type="button" class="rb-comment-open">Comment</button>' +
     '<form class="rb-comment-form" hidden>' +
-      '<textarea rows="4" aria-label="Your comment" placeholder="How did it turn out?"></textarea>' +
-      '<div class="rb-comment-code" hidden><p>Type the family code to post. You only need it once on this device.</p>' +
-        '<input type="password" autocomplete="current-password" autocapitalize="none" aria-label="Family code" placeholder="Family code"></div>' +
+      '<textarea rows="4" name="comment" autocomplete="off" aria-label="Your comment" placeholder="How did it turn out?"></textarea>' +
       '<div class="rb-comment-actions"><button type="submit">Submit</button>' +
         '<button type="button" class="rb-comment-mic" aria-pressed="false" hidden>' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Speak</span></button>' +
         '<button type="button" class="rb-comment-cancel">Cancel</button></div>' +
+    '</form>' +
+    // The code has its own form, shown instead of the comment, so a phone's password
+    // autofill has no comment box to fill by mistake.
+    '<form class="rb-comment-code" hidden><p>Type the family code to post your comment. You only need it once on this device.</p>' +
+      '<input type="password" autocomplete="current-password" autocapitalize="none" aria-label="Family code" placeholder="Family code">' +
+      '<div class="rb-comment-actions"><button type="submit">Post comment</button><button type="button" class="rb-comment-back">Back</button></div>' +
     '</form><p class="rb-comment-msg" role="status"></p><ol class="rb-comment-list"></ol>';
   box.appendChild(ui);
   function $(s) { return ui.querySelector(s); }
-  var openBtn = $(".rb-comment-open"), form = $("form"), text = $("textarea"), codeBox = $(".rb-comment-code"),
-    code = $("input"), submit = $("[type=submit]"), mic = $(".rb-comment-mic"), cancel = $(".rb-comment-cancel"),
-    msg = $(".rb-comment-msg"), listEl = $(".rb-comment-list");
+  var openBtn = $(".rb-comment-open"), form = $(".rb-comment-form"), text = $("textarea"), codeBox = $(".rb-comment-code"),
+    code = $("input"), submit = $(".rb-comment-form [type=submit]"), mic = $(".rb-comment-mic"), cancel = $(".rb-comment-cancel"),
+    post = $(".rb-comment-code [type=submit]"), back = $(".rb-comment-back"), msg = $(".rb-comment-msg"), listEl = $(".rb-comment-list");
 
   // ---- The list
   var comments = [];
@@ -81,7 +85,7 @@
   }
   openBtn.addEventListener("click", function () { msg.textContent = ""; open(true); });
   cancel.addEventListener("click", function () {
-    stopMic(); write(DRAFT, null); codeBox.hidden = true; msg.textContent = ""; open(false); openBtn.focus();
+    stopMic(); write(DRAFT, null); msg.textContent = ""; open(false); openBtn.focus();
   });
   function keepDraft() { write(DRAFT, text.value); }
   text.addEventListener("input", function () { stopMic(); keepDraft(); });
@@ -102,40 +106,59 @@
     });
   }
   function askCode(why) {
-    codeBox.hidden = false; code.value = ""; msg.textContent = why || ""; code.focus();
+    form.hidden = true; codeBox.hidden = false; code.value = ""; msg.textContent = why || ""; code.focus();
   }
+  function backToText() { codeBox.hidden = true; code.value = ""; form.hidden = false; }
+  back.addEventListener("click", function () { msg.textContent = ""; backToText(); text.focus(); });
   var busy = false;
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     stopMic();
+    if (!text.value.trim()) { text.focus(); return; }
+    if (fam.hasCode()) send(""); else askCode();
+  });
+  codeBox.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (fam.normCode(code.value)) send(code.value); else code.focus();
+  });
+
+  function send(typed) {
     var body = text.value.trim();
     if (busy) return;
-    if (!body) { text.focus(); return; }
-    var typed = codeBox.hidden ? "" : code.value;
-    if (!fam.hasCode() && !fam.normCode(typed)) { askCode(); return; }
-    busy = true; [submit, mic, cancel].forEach(function (b) { b.disabled = true; }); text.readOnly = true;
+    busy = true; [submit, mic, cancel, post, back].forEach(function (b) { b.disabled = true; }); text.readOnly = true;
     msg.textContent = "Saving…";
     var c = { date: new Date().toISOString(), text: body };
     fam.ready(ROOT)
       .then(function (ok) { if (!ok) throw new Error("no connection, or saving isn't set up"); return fam.signIn(typed); })
-      .then(function (tok) { return save(tok, c, 4); })
+      .then(function (tok) {
+        // The repo is public: never post the code itself.
+        if (fam.hasCodeIn(body)) { var err = new Error("code in comment"); err.codeInText = true; throw err; }
+        return save(tok, c, 4);
+      })
       .then(function (list) {
         posted = true; comments = list;
         write(SENT, read(SENT, []).concat([c]).slice(-20));
-        write(DRAFT, null); codeBox.hidden = true;
+        write(DRAFT, null); backToText();
         draw(); open(false);
         msg.textContent = "Saved.";
         setTimeout(function () { if (msg.textContent === "Saved.") msg.textContent = ""; }, 4000);
       })
       .catch(function (err) {
         if (err.badCode) askCode(typed ? "That code didn't work. Try again." : "The family code changed. Type the new one.");
-        else if (err.status === 401) msg.textContent = "The saving key has expired. Ask Andrew to renew it.";
-        else msg.textContent = "Couldn't save (" + err.message + "). Your comment is kept; try again.";
+        else {
+          backToText();
+          if (err.codeInText) {
+            write(DRAFT, null); text.value = "";
+            msg.textContent = "That was the family code, so it wasn't posted. Type your comment again.";
+            text.focus();
+          } else if (err.status === 401) msg.textContent = "The saving key has expired. Ask Andrew to renew it.";
+          else msg.textContent = "Couldn't save (" + err.message + "). Your comment is kept; try again.";
+        }
       })
       .then(function () {
-        busy = false; [submit, mic, cancel].forEach(function (b) { b.disabled = false; }); text.readOnly = false;
+        busy = false; [submit, mic, cancel, post, back].forEach(function (b) { b.disabled = false; }); text.readOnly = false;
       });
-  });
+  }
 
   // ---- Speak: the browser's own speech recognition. Hidden where there is none;
   // the phone keyboard's microphone still works there.
