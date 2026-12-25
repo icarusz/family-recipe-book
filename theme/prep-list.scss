@@ -216,6 +216,35 @@ body { -webkit-text-size-adjust: 100%; }
   border: 1px solid var(--rb-accent); border-radius: 999px; color: var(--rb-accent);
 }
 
+// ---------- Visual tab: line drawings ----------
+.rb-panel-visual {
+  svg { display: block; width: 100%; height: auto; }
+  text { text-anchor: middle; fill: var(--rb-fg); }
+  .v-line, .v-flow { stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .v-line { fill: var(--rb-bg); stroke: var(--rb-fg); stroke-width: 2.4; }
+  .v-open { fill: none; }
+  .v-flow { fill: none; stroke: var(--rb-accent); stroke-width: 3; }
+  .v-dot { fill: var(--rb-fg); }
+  .v-qty { font: 700 15px var(--rb-mono); }
+  .v-frac { font: 700 20px var(--bs-body-font-family); }
+  .v-name { font: 400 13.5px var(--bs-body-font-family); fill: var(--rb-muted); }
+  .v-note { font: 600 13.5px var(--bs-body-font-family); fill: var(--rb-accent); }
+  .v-time { font: 700 32px var(--rb-mono); fill: var(--rb-accent); }
+  .v-unit { font: 500 17px var(--rb-mono); fill: var(--rb-accent); }
+  .v-deg { font: 700 28px var(--rb-mono); }
+}
+.rb-vis-wide { display: none; }
+.rb-vis-narrow {
+  list-style: none; margin: 0; padding: 0; counter-reset: vis;
+  li { counter-increment: vis; max-width: 500px; padding-bottom: 22px; }
+  li + li { border-top: 1px solid var(--rb-line); padding-top: 14px; }
+  li::before { content: counter(vis, decimal-leading-zero); font: 500 1.1rem var(--rb-mono); color: var(--rb-accent); }
+}
+@media (min-width: 700px) {
+  .rb-vis-wide { display: block; max-width: 1120px; }
+  .rb-vis-narrow { display: none; }
+}
+
 // iPad and wider: ingredients beside steps
 .rb-top, .rb-body { display: flex; flex-direction: column; gap: 22px; }
 .rb-body { gap: 28px; }
