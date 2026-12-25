@@ -42,6 +42,7 @@ image-alt: "Bowl of white bean soup with kale"   # optional
 time: 45 min
 servings: 4                 # a number becomes "Serves 4"; text is shown as is
 categories: [Soup, Vegetarian]   # add "S tier" / "A tier" / "B tier" / "C tier" to rank it
+# visual: visual.html      # optional line drawings, adds a "Visual" tab (see below)
 ingredients:                # flat list, or groups (see below)
   - { qty: "3 tbsp", item: "olive oil", staple: true }
   - { qty: "1", item: "yellow onion", note: "diced" }
@@ -91,6 +92,18 @@ item is a staple if it has `staple: true` or its name matches the pantry list in
 vinegar, common dried spices...). `staple: false` keeps an item on the To buy
 list. A group whose name says "pick one", "choose one" or "optional" is listed
 on its own so the alternatives aren't all copied.
+
+Visual tab (optional, `#visual`): `visual: visual.html` shows line drawings from
+a file in the recipe's folder. It holds inline SVG in two layouts: `.rb-vis-wide`
+(iPad and wider, one line) and `.rb-vis-narrow` (phones, one `<li>` per step).
+Copy `recipes/cauliflower-mac-and-cheese/visual.html` as the starting point; the
+`v-*` classes are styled in `theme/prep-list.scss`. Keep it terse:
+
+- Pans and ovens sit on one horizontal line, joined by arrows; ingredients feed in from above.
+- The oven has the time in its window and the temperature underneath.
+- Words are only amounts and ingredient names, no captions.
+- Never draw preheating, moving food between pans, resting or serving.
+- When the written recipe's amounts, times or temperatures change, update the drawing too.
 
 Tags (`categories`): reuse an existing tag where one fits, spelled exactly the
 same (`Sheet pan`, not `Sheet Pan`), so the filters don't split.

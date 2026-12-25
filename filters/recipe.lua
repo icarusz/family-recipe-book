@@ -372,6 +372,19 @@ local function shopping_html(list)
   return table.concat(h, "\n")
 end
 
+-- ---------- Visual tab ----------
+-- `visual: visual.html` names a file in the recipe's folder that holds the
+-- line drawings (inline SVG, so they follow light and dark mode).
+local function visual_html(name)
+  local dir = pandoc.path.directory(quarto.doc.input_file)
+  local path = pandoc.path.join({ dir, name })
+  local f = io.open(path, "r")
+  if not f then error("visual recipe file not found: " .. path) end
+  local html = f:read("*a")
+  f:close()
+  return html
+end
+
 function Pandoc(doc)
   local m = doc.meta
   if m.ingredients == nil and m.steps == nil then return doc end
@@ -416,10 +429,18 @@ function Pandoc(doc)
 
   add('<div class="rb-tabs" role="tablist" aria-label="Recipe views">')
   add('<button type="button" role="tab" id="rb-tab-recipe" aria-controls="rb-panel-recipe" aria-selected="true">Recipe</button>')
+  if m.visual then
+    add('<button type="button" role="tab" id="rb-tab-visual" aria-controls="rb-panel-visual" aria-selected="false" tabindex="-1">Visual</button>')
+  end
   if m.ingredients then
     add('<button type="button" role="tab" id="rb-tab-shop" aria-controls="rb-panel-shop" aria-selected="false" tabindex="-1">Shopping list</button>')
   end
   add("</div>")
+  if m.visual then
+    add('<div class="rb-panel rb-panel-visual" id="rb-panel-visual" role="tabpanel" aria-labelledby="rb-tab-visual" hidden>')
+    add(visual_html(str(m.visual)))
+    add("</div>")
+  end
   if m.ingredients then
     add('<div class="rb-panel rb-panel-shop" id="rb-panel-shop" role="tabpanel" aria-labelledby="rb-tab-shop" hidden>')
     add(shopping_html(m.ingredients))
