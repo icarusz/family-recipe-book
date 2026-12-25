@@ -9,7 +9,7 @@ image: photo.jpg
 image-alt: "Fried chicken sandwich with pickles and slaw on a brioche bun"
 time: 45 min, plus 1 hr brining
 servings: "4 sandwiches"
-categories: [Sandwiches, Chicken]
+categories: [Sandwiches, Chicken, A tier]
 ingredients:
   - { qty: "4", item: "boneless, skinless chicken thighs", note: "about 4 oz each" }
   - { qty: "24", item: "dill pickle coins", note: "about ¾ packed cup, plus ½ cup pickle brine", match: [pickles, pickle brine, brine] }
