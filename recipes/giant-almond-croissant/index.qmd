@@ -1,0 +1,48 @@
+---
+title: "Giant Almond Croissant"
+short-title: "Giant Croissant"
+date: 2026-12-25
+source:
+  name: Sohla El-Waylly, NYT Cooking
+  url: https://cooking.nytimes.com/recipes/1023722-giant-almond-croissant
+image: photo.jpg
+image-alt: "Giant almond croissant topped with sliced almonds and confectioners' sugar"
+time: 1 hr 30 min
+servings: 12
+categories: [Dessert, Baking, Breakfast, Sheet pan]
+ingredients:
+  - group: For the pastry and topping
+    items:
+      - { qty: "1 sheet", item: "frozen puff pastry", note: "all-butter if possible, any size, thawed but still cold", match: [puff pastry, pastry] }
+      - { qty: "½ cup", item: "sliced almonds", note: "45 g" }
+      - { item: "flaky salt", staple: true }
+      - { item: "confectioners' sugar", note: "for dusting", staple: true }
+  - group: For the almond filling
+    items:
+      - { qty: "½ cup", item: "granulated sugar", note: "100 g", staple: true }
+      - { qty: "4 tbsp", item: "unsalted butter", note: "melted" }
+      - { qty: "1 tsp", item: "Diamond Crystal kosher salt", note: "or ½ tsp Morton", staple: true }
+      - { qty: "¾ cup", item: "blanched almond flour", note: "108 g; not almond meal, which makes the filling dry", staple: false }
+      - { qty: "1 large", item: "egg" }
+      - { qty: "1 tbsp", item: "dark rum", note: "or 1 tsp vanilla extract" }
+      - { qty: "1½ tsp", item: "almond extract", staple: false }
+steps:
+  - "**First bake:** Heat the oven to 425°F with a rack in the center. Unfold the puff pastry on a parchment-lined rimmed sheet pan and bake until puffed and brown, about 10 min."
+  - "Lower the oven to 350°F and keep baking, rotating the pan once, until dry, crisp and deeply browned, 20–30 min. Let cool enough to handle."
+  - "**Make the filling:** Stir the granulated sugar, melted butter and kosher salt until creamy. Whisk in the almond flour, egg, rum and almond extract."
+  - "**Assemble:** With the oven at 350°F, split the pastry horizontally with a long serrated knife, like a bagel. The rim of the sheet pan helps keep the knife level."
+  - "Spread two-thirds of the filling over the bottom half, right to the edges. Put the top back on, spread with the rest of the filling, then scatter with the sliced almonds and a little flaky salt."
+  - "Bake until the nuts are toasted and the top is brown, rotating the pan once, 20–25 min."
+  - "Cool slightly, slide onto a cutting board using the parchment, and dust with confectioners' sugar. Slice and serve warm or at room temperature."
+---
+
+**Two more versions**, from Sohla's video, [Giant Croissants 3 Ways](https://www.youtube.com/watch?v=wvt0TkhO1CI). She doesn't give amounts there except where noted. Bake and split the pastry the same way.
+
+- **Chocolate hazelnut:** Grind raw hazelnuts with the sugar and salt until very fine, in place of the almond flour. Mix in the egg, butter, vanilla and 1 tbsp whiskey (no more, or it tastes off). Skip the almond extract. Fill as above, adding chocolate over the filling inside. Top with the remaining filling, chopped hazelnuts and flaky salt. Bake at 350°F for about 20 min.
+- **Ham and cheese:** Spread the bottom half with a thin layer of Dijon, right to the edges. Add a layer of thinly sliced ham and a thin layer of shredded Gruyère (or Emmental or another Swiss-style cheese). Put the top on, add a little more cheese, and bake until golden and melted.
+
+**Tips**
+
+- Make ahead: the baked pastry keeps 3 days covered at room temperature, and the filling 3 days airtight in the fridge. Assemble and bake just before serving.
+- Thaw the pastry overnight in the fridge. If it gets warm, chill it again so it keeps its layers.
+- Several NYT commenters make extra filling (1.5 to 2 times) and use less salt.
