@@ -1,0 +1,20 @@
+[
+  {
+    "alt": "Season the chicken thighs with salt and pepper. Toss on a sheet pan with the oil, garlic, rosemary and gnocchi, chicken on top, skin side up. Roast 35 to 40 min at 450°F.",
+    "items": [
+      { "icon": "chicken-thigh", "qty": "2½–3 lb", "name": "chicken thighs" },
+      { "icon": "gnocchi", "qty": "2 pkg", "name": "gnocchi" },
+      { "icon": "oil", "qty": "¼ cup", "name": "olive oil" },
+      { "icon": "garlic", "qty": "6 cloves", "name": "garlic" },
+      { "icon": "rosemary", "qty": "1 tbsp", "name": "rosemary" },
+      { "icon": "salt-pepper", "qty": "1½ tsp", "name": "salt" }
+    ],
+    "vessel": "sheet-pan-chicken-gnocchi",
+    "oven": { "time": "35–40", "temp": "450°F" }
+  },
+  {
+    "alt": "Finish with the zest and juice of half the lemon.",
+    "items": [{ "icon": "lemon", "qty": "½", "name": "lemon, zest + juice" }],
+    "vessel": "sheet-pan-chicken-gnocchi"
+  }
+]
