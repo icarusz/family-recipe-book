@@ -1,3 +1,16 @@
+<%
+// Every ingredient of a recipe as one line of text, for the Filter box. Quarto
+// searches the "listing-ingredients" element of each card; it is never shown.
+// Accented words are repeated without accents, so "jalapeno" finds "jalapeño".
+const ingredientText = (list) => {
+  const text = (list || [])
+    .flatMap((entry) => entry.items || [entry])
+    .map((ing) => typeof ing === "string" ? ing : [ing.item, ing.note].filter(Boolean).join(" "))
+    .join(", ");
+  const plain = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return plain === text.normalize("NFC") ? text : text + ", " + plain;
+};
+%>
 ```{=html}
 <div class="rb-cards list">
 <% for (const item of items) { %>
@@ -9,6 +22,7 @@
       <% if (item.time) { %><span><%= item.time %></span><% } %>
       <% if (item.servings) { %><span><%= /^\d+$/.test(String(item.servings)) ? "Serves " + item.servings : item.servings %></span><% } %>
     </span>
+    <span class="listing-ingredients" hidden><%= ingredientText(item.ingredients) %></span>
   </a>
 <% } %>
 </div>
