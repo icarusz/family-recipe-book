@@ -44,6 +44,12 @@ const thigh = path("M10-13L20-5A4.5 4.5 0 1 1 24-1A4.5 4.5 0 1 1 17 0L6-8Z") +
 const gnocco = path("M-6-8H6A8 8 0 0 1 6 8H-6A8 8 0 0 1-6-8Z") + open("M-4-4V4M4-4V4");
 // lying to the right: tip at x=0, stalk back to x=-len
 const spear = (len) => path(`M${-len}-4H-17Q-8-7.5 0 0Q-8 7.5-17 4H${-len}Z`) + open("M-17-4Q-11-3-9 1M-12 5Q-8 3-5-3");
+// scored on top, a small knot at each end
+const sausage = path("M-28-29L-34-34M28-29L34-34") + path("M-27-32C-34-29-33-20-28-14C-14 3 14 3 28-14C33-20 34-29 27-32C22-34 19-28 15-24C7-17-7-17-15-24C-19-28-22-34-27-32Z") + open("M-17-20L-20-11M-1-17V-7M15-20L18-11");
+const mushroom = path("M-8-22C-7-12-11-5-9 0H9C11-5 7-12 8-22Z") + path("M-27-22C-28-39-14-48 0-48C14-48 28-39 27-22Q0-15-27-22Z") + open("M-15-32Q-11-39-4-40");
+const leaf = path("M0-54C10-54 13-44 7-39C18-42 21-31 8-26C18-26 17-15 4-14L0-11L-4-14C-17-15-18-26-8-26C-21-31-18-42-7-39C-13-44-10-54 0-54Z") + open("M0 0V-44M0-20L-8-25M0-20L8-25M0-30L-8-35M0-30L8-35");
+// Dressing seen a little from above, so the liquid shows.
+const dressing = path("M-60-14C-58 12-38 30-18 30H18C38 30 58 12 60-14Z") + `<ellipse class="v-line" cx="0" cy="-14" rx="60" ry="13"/>`;
 const ICONS = {
   asparagus: [-17, 17, 0].map((a) => `<g transform="rotate(${a}) translate(0 ${a ? -51 : -55}) rotate(-90)">${spear(a ? 51 : 55)}</g>`).join("") + path("M-11-21Q0-18 11-21L9-12Q0-9-9-12Z"),
   cauliflower:
@@ -87,6 +93,12 @@ const ICONS = {
   pepper: shaker(0, "P"),
   "baking-powder": path("M-17-40H17V0H-17Z") + path("M-19-48H19V-40H-19Z") + path("M-17-30H17V-11H-17Z") + text(0, -16.5, "BP", "v-sp"),
   "biscuit-dough": path("M-24 0C-32-9-25-19-18-19C-18-31-5-36 1-31C11-37 22-28 19-19C29-17 30-5 23 0Z") + open("M-13-16q4-5 9-3M4-23q5-2 8 2M3-8q5-3 9 0"),
+  sausage,
+  mushroom,
+  arugula: leaf,
+  vinegar: open("M8-33C27-37 28-12 15-11") + path("M-5-44H5V-34C5-27 17-24 17-12C17-4 11 0 5 0H-5C-11 0-17-4-17-12C-17-24-5-27-5-34Z") + dot(0, -49, 5) + open("M-16-15H16"),
+  bread: path("M-30-13C-31-29-15-38 2-38C19-38 31-28 30-13C30-4 24 0 15 0H-15C-24 0-30-4-30-13Z") + open("M-17-30Q-10-25-9-16M-3-34Q4-28 5-19M11-33Q18-27 19-18"),
+  dressing: at(0, -15, dressing + dot(-20, -14, 3) + dot(8, -11, 3) + dot(26, -17, 3), 0.5),
   chili: path("M-17-34Q-7-41 0-31Q7-12 26-5Q3 3-11-12Q-20-23-17-34Z") + open("M-13-37Q-14-44-21-46"),
 };
 
@@ -127,14 +139,22 @@ const sauce = path("M-54-10Q-40-18-27-12T0-12T27-12T54-10V0H-54Z");
 // Mixing bowl: the food shows above the rim.
 const bowl = (food) => food + path("M-60-16H60C58 12 38 30 18 30H-18C-38 30-58 12-60-16Z") + open("M-53-8H53");
 const biscuit = path("M-15 9C-20 1-15-6-10-6C-8-14 3-15 6-10C14-12 19-2 15 9Z") + open("M-6-4q4-3 7-1");
+const crouton = path("M-11-5L-3-10L9-8L12 2L5 9L-8 8L-13 2Z") + open("M-4-2h.1M3 2h.1M4-4h.1");
+const onPan = (food) => emptySheetPan + food.map(([x, y, f, k]) => at(x, y, f, k)).join("");
+const spoon = `<g transform="translate(14 -10) rotate(38)">${path("M-2-24H2V-60H-2Z") + path("M0 0C-10-2-11-23 0-24C11-23 10-2 0 0Z")}</g>`;
 const TOPPINGS = {
   shreds: open("M-40-39l7-4M-20-41l7 4M-3-39l7-4M14-42l7 4M33-39l7-4"),
+  "shreds-low": open("M-36-32l7-4M-17-34l7 4M-3-31l7-4M12-35l7 4M29-32l7-4"), // over a flat pan
   rings: [[-36, -40], [-13, -43], [12, -43], [35, -40]].map(([x, y]) => dot(x, y, 4)).join(""),
 };
 ICONS.filling = at(0, -16, pot([[-30, -20, chickenShred], [-8, -18, pea], [10, -20, chickenShred], [32, -18, pimentoDice], [0, 0, sauce]]), 0.5);
 const VESSELS = {
   "sheet-pan-florets": sheetPan(floret),
   "sheet-pan-chicken-gnocchi": emptySheetPan + chickenAndGnocchi,
+  "bowl-dressing": dressing + dot(-34, -14, 2.5) + dot(-18, -9, 2.5) + dot(38, -13, 2.5) + spoon,
+  "sheet-pan-sausages-mushrooms": onPan([[-30, -5, sausage, 0.5], [0, -5, mushroom, 0.3], [30, -5, sausage, 0.5], [-50, 13, mushroom, 0.3], [-28, 13, mushroom, 0.3], [0, 14, sausage, 0.5], [28, 13, mushroom, 0.3], [50, 13, mushroom, 0.3]]),
+  "sheet-pan-bread": onPan([[-34, -13, crouton], [0, -14, crouton], [34, -13, crouton], [-48, 7, crouton], [-16, 6, crouton], [16, 7, crouton], [48, 6, crouton]]),
+  "sheet-pan-sausage-salad": onPan([[-40, -2, leaf, 0.38], [-20, -12, crouton, 0.7], [0, -5, mushroom, 0.32], [20, -12, crouton, 0.7], [40, -2, leaf, 0.38], [-51, 9, crouton, 0.7], [-20, 15, sausage, 0.5], [20, 15, sausage, 0.5], [51, 9, crouton, 0.7]]),
   "pot-covered": pot([]) + lid,
   "skillet-butter": skillet([[-30, 2, 4], [-17, 0, 6.5], [-3, 2, 5], [11, -1, 7], [26, 2, 5]].map(([x, y, r]) => dot(x, y, r)).join("")),
   "platter-asparagus": platter([[29, -10], [36, -0.5], [31, 9]].map(([x, y]) => at(x, y, spear(64))).join("")),
