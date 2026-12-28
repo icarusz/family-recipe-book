@@ -6,6 +6,7 @@ listing:
   contents: recipes/*/index.qmd
   template: assets/recipe-cards.ejs
   sort: "title"
+  page-size: 24   # divides evenly into 1, 2 or 3 columns, so full pages have no gaps
   categories: true
   sort-ui: [title, date]
   filter-ui: true
