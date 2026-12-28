@@ -76,6 +76,11 @@ const dotted = open("M-6-6h.1M1-9h.1M6-3h.1M-1-1h.1");
 const baconStrip = path("M-28-5Q-21-11-14-5T0-5T14-5T28-5V5Q21 11 14 5T0 5T-14 5T-28 5Z") + open("M-28 0Q-21-6-14 0T0 0T14 0T28 0");
 const chip = path("M0-8Q2-3 7 1Q8 5 0 5Q-8 5-7 1Q-2-3 0-8Z");
 const puffed = (h) => path(`M-50 0Q-55 ${-h / 2}-48 ${-h}Q-24 ${-h - 7} 0 ${-h - 3}T48 ${-h}Q55 ${-h / 2} 50 0Z`);
+// Curly kale: a ruffled outline, stalk and a few veins, standing on y=0
+const ruffle = (pts) => path(`M${pts[0].join(" ")}` + pts.slice(1).map(([x, y], i) => { const r = (Math.hypot(x - pts[i][0], y - pts[i][1]) * 0.56).toFixed(1); return `A${r} ${r} 0 0 1 ${x} ${y}`; }).join("") + "Z");
+const kaleLeaf = path("M-2.5 0L-2-20H2L2.5 0Z") + ruffle([[-3, -12], [-14, -10], [-21, -18], [-19, -28], [-22, -38], [-14, -46], [-7, -54], [4, -55], [13, -48], [21, -40], [19, -30], [22, -20], [15, -11], [3, -12]]) + open("M0-12V-44M0-20L-10-27M0-20L10-27M0-31L-8-38M0-31L8-38");
+// Elbow macaroni, opening downwards
+const elbow = path("M-12 6A12 12 0 0 1 12 6Q8.5 8.5 5 6A5 5 0 0 0-5 6Q-8.5 8.5-12 6Z") + open("M-12 6Q-8.5 3.5-5 6M5 6Q8.5 3.5 12 6");
 const ICONS = {
   "puff-pastry": path("M-28-8L-16-24H30L18-8Z") + path("M-28-8H18V0H-28Z") + path("M18-8L30-24V-16L18 0Z") + open("M-28-4H18L30-20"),
   "pastry-split": at(0, 0, puffed(9), 0.56) + at(0, -17, puffed(12), 0.56),
@@ -164,6 +169,10 @@ const ICONS = {
   vinegar: open("M8-33C27-37 28-12 15-11") + path("M-5-44H5V-34C5-27 17-24 17-12C17-4 11 0 5 0H-5C-11 0-17-4-17-12C-17-24-5-27-5-34Z") + dot(0, -49, 5) + open("M-16-15H16"),
   bread: path("M-30-13C-31-29-15-38 2-38C19-38 31-28 30-13C30-4 24 0 15 0H-15C-24 0-30-4-30-13Z") + open("M-17-30Q-10-25-9-16M-3-34Q4-28 5-19M11-33Q18-27 19-18"),
   dressing: at(0, -15, dressing + dot(-20, -14, 3) + dot(8, -11, 3) + dot(26, -17, 3), 0.5),
+  kale: kaleLeaf,
+  "tomato-paste": path("M-17-40V-3Q0 4 17-3V-40Z") + `<ellipse class="v-line" cx="0" cy="-40" rx="17" ry="5"/>` + path("M0-25C12-29 15-9 0-9C-15-9-12-29 0-25Z") + open("M0-25L-5-29M0-25L5-29M0-25V-31"),
+  macaroni: [[-15, -10, 0], [15, -10, 0], [0, -30, 0]].map(([x, y, a]) => turned(x, y, a, elbow, 1.1)).join(""),
+  "hot-sauce": path("M-4-46H4V-35C4-29 11-28 11-21V0H-11V-21C-11-28-4-29-4-35Z") + path("M-5-55H5V-46H-5Z") + path("M-11-20H11V-4H-11Z") + open("M-6-14Q-4-8 6-8Q3-14-3-16ZM-5-15L-7-17"),
   chili: path("M-17-34Q-7-41 0-31Q7-12 26-5Q3 3-11-12Q-20-23-17-34Z") + open("M-13-37Q-14-44-21-46"),
 };
 
@@ -221,6 +230,7 @@ const mixer = (food) =>
   path("M36 22V-28H58V22Z") + path("M-34-50Q-34-60-22-60H42Q60-60 60-44V-28H-22Q-34-28-34-40Z") + path("M-38 22H62Q66 22 66 30H-42Q-42 22-38 22Z");
 const cakeStand = path("M-62 16H62Q58 24 48 24H-48Q-58 24-62 16Z") + path("M-9 24H9L16 34H-16Z");
 const potatoSlices = [-32, -16, 0, 16, 32].map((x, i) => turned(x, 1, 0, `<ellipse class="v-line" cx="0" cy="0" rx="12" ry="${i % 2 ? 9 : 7}"/>`)).join("");
+const kaleBit = ruffle([[-9, 5], [-12, -3], [-6, -10], [2, -11], [10, -7], [11, 2], [6, 7]]) + open("M-5 1L5-5");
 const skilletLid = path("M-45 4Q-42-14 0-14Q42-14 45 4Z") + dot(0, -19, 4.5);
 const VESSELS = {
   "sheet-pan-pastry": emptySheetPan + path("M-40-17H40L48 9H-48Z") + open("M-20-10Q-14-13-8-10M10-2Q17-5 24-2M-28 2Q-22-1-16 2"),
@@ -270,6 +280,9 @@ const VESSELS = {
   "bowl-crumbs": bowl([-38, -13, 13, 38].map((x, i) => at(x, i % 3 ? -23 : -18, crumb)).join("")),
   "bowl-dough": bowl(path("M-46-12C-50-27-34-34-24-30C-16-42 4-42 10-34C24-42 40-32 38-25C48-24 50-16 46-12Z") + open("M-26-22q6-5 12-2M4-27q7-4 13 1")),
   "baking-dish-biscuits": bakingDish(at(0, -4, biscuit, 0.9)),
+  "pot-kale-onion": pot([[-39, -20, kaleBit], [-19, -20, onionSlice], [0, -21, kaleBit], [19, -20, onionSlice], [39, -20, kaleBit]]),
+  "pot-kale-sausage": pot([[-41, -21, crumb], [-21, -20, kaleBit], [0, -22, crumb], [21, -20, kaleBit], [41, -21, crumb]]),
+  "pot-sausage-kale-mac": pot([[-41, -20, elbow], [-21, -21, kaleBit], [0, -22, elbow], [21, -21, crumb], [41, -20, elbow], [0, 0, sauce]]),
   "pot-stew": pot([[-39, -22, potatoChunk], [-18, -21, crumb], [2, -22, potatoChunk], [22, -22, carrotChunk], [41, -21, crumb]]),
 };
 const oven = ({ time, temp, note }) =>
