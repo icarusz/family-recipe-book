@@ -22,7 +22,8 @@ ingredients:
   - { qty: "¼ cup", item: "neutral oil", note: "such as safflower" }
   - { qty: "12", item: "slider rolls", match: [buns] }
   - { item: "shredded cabbage", note: "green, napa or savoy, for serving" }
-  - { item: "sliced pickles and hot sauce", note: "optional, for serving", match: [pickles] }
+  - { item: "sliced pickles", note: "optional, for serving" }
+  - { item: "hot sauce", note: "optional, for serving" }
 steps:
   - "Finely chop a quarter of the shrimp to a coarse paste and put it in a bowl. Finely chop the rest and add it with the tofu, scallions, garlic, ginger and salt."
   - "Mash the miso, sesame oil and 2 tbsp of the mayonnaise until smooth, then whisk in the rest of the mayonnaise. Mix ¼ cup of this sesame mayo into the shrimp mixture; save the rest for the buns."

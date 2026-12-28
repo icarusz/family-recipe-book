@@ -274,7 +274,8 @@ end
 local pantry_words = {
   "salt", "black pepper", "peppercorns", "sugar", "flour", "butter", "garlic",
   "oil", "vinegar", "baking soda", "baking powder", "cornstarch", "vanilla",
-  "water", "eggs", "egg", "honey", "soy sauce", "red pepper flakes", "chili flakes",
+  "water", "eggs", "egg", "honey", "soy sauce", "hot sauce",
+  "red pepper flakes", "crushed red pepper", "chili flakes", "chile flakes",
   "cumin", "paprika", "cinnamon", "nutmeg", "chili powder", "cayenne",
   "oregano", "bay leaf", "bay leaves", "garlic powder", "onion powder",
 }
@@ -291,7 +292,10 @@ local not_protein = { "broth", "stock", "bouillon", "green beans", "string beans
 
 local function is_staple(ing, name)
   if ing.staple ~= nil then return truthy(ing.staple) end
+  name = name:gsub("%-", " ") -- "red-pepper flakes"
   if name == "pepper" then return true end
+  -- any chicken broth or stock, also "chicken or vegetable stock"
+  if has_word(name, "chicken") and has_any(name, { "broth", "stock" }) then return true end
   return has_any(name, pantry_words) and not has_any(name, not_pantry)
 end
 

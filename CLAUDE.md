@@ -90,7 +90,9 @@ straight to it with `#shopping`). It has a **To buy** list (protein first, with
 a Copy button) and a **Staples** list of things we probably have on hand. An
 item is a staple if it has `staple: true` or its name matches the pantry list in
 `filters/recipe.lua` (salt, pepper, sugar, flour, butter, eggs, garlic, oils,
-vinegar, common dried spices...). `staple: false` keeps an item on the To buy
+vinegar, common dried spices, hot sauce, chicken broth or stock, red pepper
+flakes...). Give a staple its own line ("salsa" and "hot sauce", not "salsa and
+hot sauce"), or the other item drops off the To buy list. `staple: false` keeps an item on the To buy
 list. A group whose name says "pick one", "choose one" or "optional" is listed
 on its own so the alternatives aren't all copied.
 
@@ -109,6 +111,7 @@ row per step. Keep it terse:
 - Stovetop steps get flames under the pot, with the time and the heat below (`stove`).
 - Words are only amounts, ingredient names and how each one is prepped, no captions.
 - Always say the prep (grated, chopped, sliced, melted...) under the name when the recipe has one.
+- Red pepper flakes are always the spice jar (`pepper-flakes`), whatever the recipe calls them.
 - Never draw preheating, moving food between pans, resting or serving.
 - When the written recipe's amounts, times or temperatures change, update the drawing too.
 

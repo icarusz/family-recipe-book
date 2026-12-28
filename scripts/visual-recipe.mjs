@@ -115,7 +115,8 @@ const ICONS = {
   "chicken-boneless": boneless,
   "chicken-sliced": [-21, -7, 7, 21].map((x) => turned(x, -17, 12, path("M-6-14Q0-19 6-14V13Q0 18-6 13Z"))).join(""),
   yeast: path("M-17-38H17Q20-38 20-34V-4Q20 0 16 0H-16Q-20 0-20-4V-34Q-20-38-17-38Z") + path("M-18-47H18V-38H-18Z") + at(0, -8, flakes),
-  "pepper-flakes": heap + open("M-14-6l5-3M-3-5l5 2M9-8l6 2M-7-14l5 2M3-15l4-3M17-3l3 0"),
+  // always this spice jar, never loose flakes
+  "pepper-flakes": path("M-13-36H13Q17-36 17-32V-3Q17 0 14 0H-14Q-17 0-17-3V-32Q-17-36-13-36Z") + path("M-15-47H15V-36H-15Z") + open("M-17-26H17M-6-41.5h.1M0-41.5h.1M6-41.5h.1") + at(0, -7, flakes),
   panko: heap + open("M-15-7h5v3M-2-5l3-4l3 4M10-9l5 2M-7-15l4 3M4-18l4 2"),
   guinness: path("M-15-52H15C18-34 12-24 11 0H-11C-12-24-18-34-15-52Z") + open("M-16-39H16"),
   cocoa: path("M-19-36H19V0H-19Z") + path("M-21-44H21V-36H-21Z") + path("M0-27C9-27 9-9 0-9C-9-9-9-27 0-27Z") + open("M1-27Q-4-18 0-9"),
