@@ -5,6 +5,8 @@ date: 2026-12-18
 source:
   name: NYT Cooking (Sarah Copeland)
   url: https://cooking.nytimes.com/recipes/1019587-cheddar-stuffed-turkey-burger-with-avocado
+image: photo.jpg
+image-alt: "Cheddar-stuffed turkey burger cut in half, with avocado, tomato and lettuce on a bun"
 time: 25 min
 servings: 4
 categories: [Burgers, Turkey]
