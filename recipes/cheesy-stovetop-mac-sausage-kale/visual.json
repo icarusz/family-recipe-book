@@ -1,0 +1,50 @@
+[
+  {
+    "alt": "Cook the diced onion, chopped kale leaves and salt in the oil in a large pot over medium-high until wilted, 4 to 5 min.",
+    "items": [
+      { "icon": "oil", "qty": "3 tbsp", "name": "olive oil" },
+      { "icon": "onion", "qty": "½", "name": "onion", "prep": "diced" },
+      { "icon": "kale", "qty": "1 bunch", "name": "kale leaves", "prep": "chopped" },
+      { "icon": "salt", "qty": "½ tsp", "name": "salt" }
+    ],
+    "vessel": "pot-kale-onion",
+    "stove": { "time": "4–5 min", "heat": "medium-high" }
+  },
+  {
+    "alt": "Add the minced garlic and tomato paste. Cook 1 to 3 min.",
+    "items": [
+      { "icon": "garlic", "qty": "3 cloves", "name": "garlic", "prep": "minced" },
+      { "icon": "tomato-paste", "qty": "2 tbsp", "name": "tomato paste" }
+    ],
+    "vessel": "pot-kale-onion",
+    "stove": { "time": "1–3 min", "heat": "medium-high" }
+  },
+  {
+    "alt": "Add the loose sausage and break it up. Cook 4 to 5 min.",
+    "items": [
+      { "icon": "ground-beef", "qty": "1 lb", "name": "Italian sausage", "prep": "loose, sweet" }
+    ],
+    "vessel": "pot-kale-sausage",
+    "stove": { "time": "4–5 min", "heat": "medium-high" }
+  },
+  {
+    "alt": "Add the red-pepper flakes, a sprinkle of salt, the broth and the pasta. Bring to a boil, then cover and cook on low about 10 min, stirring now and then.",
+    "items": [
+      { "icon": "pepper-flakes", "qty": "¼ tsp", "name": "red-pepper", "prep": "flakes" },
+      { "icon": "salt", "qty": "sprinkle", "name": "salt" },
+      { "icon": "carton", "qty": "6 cups", "name": "broth" },
+      { "icon": "macaroni", "qty": "1 lb", "name": "short pasta" }
+    ],
+    "vessel": "pot-covered",
+    "stove": { "time": "10 min", "heat": "boil, then low", "note": "stir now and then" },
+    "row": true
+  },
+  {
+    "alt": "Stir in the shredded Cheddar and hot sauce.",
+    "items": [
+      { "icon": "cheese", "qty": "2 cups", "name": "Cheddar", "prep": "shredded" },
+      { "icon": "hot-sauce", "qty": "1½ tsp", "name": "hot sauce" }
+    ],
+    "vessel": "pot-sausage-kale-mac"
+  }
+]

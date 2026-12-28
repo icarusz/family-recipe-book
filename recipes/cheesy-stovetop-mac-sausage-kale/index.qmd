@@ -10,6 +10,7 @@ image-alt: "Pot of cheesy pasta with sausage and kale"
 time: 30 min
 servings: "4 to 6"
 categories: [Pasta, One-pot]
+visual: visual.html
 ingredients:
   - { qty: "3 tbsp", item: "olive oil" }
   - { qty: "½", item: "white onion", note: "diced" }
