@@ -81,6 +81,8 @@ const ruffle = (pts) => path(`M${pts[0].join(" ")}` + pts.slice(1).map(([x, y], 
 const kaleLeaf = path("M-2.5 0L-2-20H2L2.5 0Z") + ruffle([[-3, -12], [-14, -10], [-21, -18], [-19, -28], [-22, -38], [-14, -46], [-7, -54], [4, -55], [13, -48], [21, -40], [19, -30], [22, -20], [15, -11], [3, -12]]) + open("M0-12V-44M0-20L-10-27M0-20L10-27M0-31L-8-38M0-31L8-38");
 // Elbow macaroni, opening downwards
 const elbow = path("M-12 6A12 12 0 0 1 12 6Q8.5 8.5 5 6A5 5 0 0 0-5 6Q-8.5 8.5-12 6Z") + open("M-12 6Q-8.5 3.5-5 6M5 6Q8.5 3.5 12 6");
+// Curled, head at the upper right, tail fan at the lower right
+const shrimp = path("M5-3Q13-13 24-13Q21-7 23-2Q12 2 5-3Z") + path("M20-29C22-41 10-48-3-47C-20-46-30-35-29-21C-28-7-13 2 5-1L8-9C-3-8-10-13-10-20C-10-28-3-30 4-28C10-26 17-24 20-29Z") + open("M-6-29L-14-44M-10-22L-28-29M-9-15L-24-7M-2-10L-7-1M10-38h.1");
 const ICONS = {
   "puff-pastry": path("M-28-8L-16-24H30L18-8Z") + path("M-28-8H18V0H-28Z") + path("M18-8L30-24V-16L18 0Z") + open("M-28-4H18L30-20"),
   "pastry-split": at(0, 0, puffed(9), 0.56) + at(0, -17, puffed(12), 0.56),
@@ -173,6 +175,9 @@ const ICONS = {
   "tomato-paste": path("M-17-40V-3Q0 4 17-3V-40Z") + `<ellipse class="v-line" cx="0" cy="-40" rx="17" ry="5"/>` + path("M0-25C12-29 15-9 0-9C-15-9-12-29 0-25Z") + open("M0-25L-5-29M0-25L5-29M0-25V-31"),
   macaroni: [[-15, -10, 0], [15, -10, 0], [0, -30, 0]].map(([x, y, a]) => turned(x, y, a, elbow, 1.1)).join(""),
   "hot-sauce": path("M-4-46H4V-35C4-29 11-28 11-21V0H-11V-21C-11-28-4-29-4-35Z") + path("M-5-55H5V-46H-5Z") + path("M-11-20H11V-4H-11Z") + open("M-6-14Q-4-8 6-8Q3-14-3-16ZM-5-15L-7-17"),
+  shrimp,
+  scallions: [[-9, -12], [9, 12], [0, 0]].map(([x, a]) => turned(x, 0, a, open("M-2-30L-9-54M0-30V-56M2-30L9-54") + path("M-3-32H3L4-7Q4 0 0 0Q-4 0-4-7Z") + open("M-4-12H4"))).join(""),
+  corn: path("M0-54C10-54 13-38 12-24C11-10 7-4 0-4C-7-4-11-10-12-24C-13-38-10-54 0-54Z") + open("M-4-52V-20M4-52V-20M-11-42H11M-12-32H12") + path("M0 0C-16 0-21-14-19-32C-9-28-2-16 0 0Z") + path("M0 0C16 0 21-14 19-32C9-28 2-16 0 0Z"),
   chili: path("M-17-34Q-7-41 0-31Q7-12 26-5Q3 3-11-12Q-20-23-17-34Z") + open("M-13-37Q-14-44-21-46"),
 };
 
@@ -216,9 +221,12 @@ const biscuit = path("M-15 9C-20 1-15-6-10-6C-8-14 3-15 6-10C14-12 19-2 15 9Z") 
 const crouton = path("M-11-5L-3-10L9-8L12 2L5 9L-8 8L-13 2Z") + open("M-4-2h.1M3 2h.1M4-4h.1");
 const onPan = (food) => emptySheetPan + food.map(([x, y, f, k]) => at(x, y, f, k)).join("");
 const spoon = `<g transform="translate(14 -10) rotate(38)">${path("M-2-24H2V-60H-2Z") + path("M0 0C-10-2-11-23 0-24C11-23 10-2 0 0Z")}</g>`;
+const kernel = path("M-4 5Q-7-5 0-6Q7-5 4 5Q0 7-4 5Z");
+const baconBit = path("M-8-4Q-3-8 1-4T9-4V4Q4 8 0 4T-8 4Z");
 const TOPPINGS = {
   shreds: open("M-40-39l7-4M-20-41l7 4M-3-39l7-4M14-42l7 4M33-39l7-4"),
   "shreds-low": open("M-36-32l7-4M-17-34l7 4M-3-31l7-4M12-35l7 4M29-32l7-4"), // over a flat pan
+  "bacon-scallions": [[-26, -43], [8, -45]].map(([x, y]) => at(x, y, baconBit, 0.75)).join("") + [[-41, -39], [-9, -40], [26, -40]].map(([x, y]) => dot(x, y, 4)).join(""),
   rings: [[-36, -40], [-13, -43], [12, -43], [35, -40]].map(([x, y]) => dot(x, y, 4)).join(""),
 };
 ICONS.filling = at(0, -16, pot([[-30, -20, chickenShred], [-8, -18, pea], [10, -20, chickenShred], [32, -18, pimentoDice], [0, 0, sauce]]), 0.5);
@@ -283,6 +291,11 @@ const VESSELS = {
   "pot-kale-onion": pot([[-39, -20, kaleBit], [-19, -20, onionSlice], [0, -21, kaleBit], [19, -20, onionSlice], [39, -20, kaleBit]]),
   "pot-kale-sausage": pot([[-41, -21, crumb], [-21, -20, kaleBit], [0, -22, crumb], [21, -20, kaleBit], [41, -21, crumb]]),
   "pot-sausage-kale-mac": pot([[-41, -20, elbow], [-21, -21, kaleBit], [0, -22, elbow], [21, -21, crumb], [41, -20, elbow], [0, 0, sauce]]),
+  "pot-bacon": pot([[-39, -20, baconBit], [-19, -22, baconBit], [1, -20, baconBit], [21, -22, baconBit], [40, -20, baconBit]]),
+  "pot-shrimp": pot([-34, 0, 34].map((x) => [x, -8, at(0, 0, shrimp, 0.55)])),
+  "pot-chowder-vegetables": pot([[-40, -21, potatoChunk], [-20, -20, kernel], [-3, -21, celerySlice], [15, -20, kernel], [37, -21, potatoChunk]]),
+  "pot-chowder": pot([[-38, -20, potatoChunk], [-18, -18, kernel], [0, -19, celerySlice], [18, -18, kernel], [38, -20, potatoChunk], [0, 0, sauce]]),
+  "pot-chowder-shrimp": pot([[-36, -7, at(0, 0, shrimp, 0.5)], [-14, -18, kernel], [4, -20, potatoChunk], [22, -18, kernel], [40, -7, at(0, 0, shrimp, 0.5)], [0, 0, sauce]]),
   "pot-stew": pot([[-39, -22, potatoChunk], [-18, -21, crumb], [2, -22, potatoChunk], [22, -22, carrotChunk], [41, -21, crumb]]),
 };
 const oven = ({ time, temp, note }) =>
