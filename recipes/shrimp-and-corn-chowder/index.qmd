@@ -1,0 +1,37 @@
+---
+title: "Shrimp and Corn Chowder"
+short-title: "Shrimp Chowder"
+date: 2026-12-28
+source:
+  name: NYT Cooking (Vivian Chan-Tam)
+  url: https://cooking.nytimes.com/recipes/1025304-shrimp-and-corn-chowder
+image: photo.jpg
+image-alt: "Bowl of creamy shrimp chowder with corn, red potatoes, bacon and scallions"
+time: 1 hour
+servings: 4
+categories: [Soup, Seafood]
+visual: visual.html
+ingredients:
+  - { qty: "6 strips", item: "bacon", note: "cut into ¼-inch pieces" }
+  - { qty: "1 lb", item: "medium to large shrimp", note: "shelled, deveined, tails removed" }
+  - { item: "salt", staple: true }
+  - { qty: "4 tbsp", item: "unsalted butter" }
+  - { qty: "¼ cup", item: "all-purpose flour", staple: true }
+  - { qty: "4", item: "scallions", note: "thinly sliced, whites and greens kept separate", match: [scallion] }
+  - { qty: "4 medium", item: "red potatoes", note: "about 1¼ lb, unpeeled, in ½-inch cubes" }
+  - { qty: "3", item: "celery stalks", note: "in ¼-inch cubes", match: [celery] }
+  - { qty: "2 tsp", item: "fresh thyme leaves", note: "from 2–4 sprigs", match: [thyme] }
+  - { qty: "1 (15.25-oz) can", item: "whole kernel corn", note: "drained" }
+  - { qty: "1 tbsp", item: "Worcestershire sauce" }
+  - { qty: "1 quart", item: "fish or chicken stock", match: [stock] }
+  - { qty: "2 cups", item: "whole milk" }
+  - { item: "hot sauce", note: "optional" }
+steps:
+  - "Cook the bacon in a large, wide pot over medium, stirring now and then, until crisp, about 6 min. Lift onto a paper towel, leaving the fat in the pot."
+  - "Meanwhile, pat the shrimp dry and toss with ½ tsp salt. Sear in the bacon fat until just opaque, about 30 seconds per side. Turn off the heat and move the shrimp to a bowl, leaving the fat behind."
+  - "Melt the butter in the same pot over medium. Whisk in the flour until golden brown and nutty, 1–2 min."
+  - "Add the scallion whites, potatoes, celery, thyme, corn and 1 tsp salt and stir to coat. Stir in the Worcestershire sauce, then 2 cups of the stock, scraping up the browned bits. Add the rest of the stock and bring to a rolling boil over high."
+  - "Lower the heat to medium and simmer uncovered, stirring now and then, until the potatoes are tender, about 5 min."
+  - "Stir in the milk and bring back to a gentle simmer. Return the shrimp and their juices and simmer until cooked through, about 1 min. Season with salt."
+  - "Serve topped with the scallion greens, bacon and a few dashes of hot sauce if you like."
+---

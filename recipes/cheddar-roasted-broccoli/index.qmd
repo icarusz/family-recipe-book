@@ -10,6 +10,7 @@ image-alt: "Roasted broccoli with crisp browned cheddar"
 time: 40 min
 servings: 4
 categories: [Side, Vegetarian]
+visual: visual.html
 ingredients:
   - { qty: "1½ lb", item: "broccoli", note: "1½- to 2-inch florets, stems sliced ¼ inch thick" }
   - { qty: "3 tbsp", item: "extra-virgin olive oil" }

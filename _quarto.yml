@@ -35,4 +35,7 @@ format:
           <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
           <link rel="preconnect" href="https://fonts.googleapis.com">
           <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    include-after-body: assets/recipe-js.html
+    include-after-body:
+      - assets/family-save-js.html
+      - assets/recipe-js.html
+      - assets/comments-js.html

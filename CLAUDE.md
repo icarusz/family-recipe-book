@@ -13,7 +13,8 @@ recipes/<slug>/index.qmd one folder per recipe; put its photo in the same folder
 filters/recipe.lua       turns recipe front matter into the page layout
 theme/prep-list*.scss    "Prep List" design (light + dark)
 tier-list.qmd            Tier list page (drag recipes between S/A/B/C)
-assets/                  listing templates, recipe page + tier list JS, placeholder image
+scripts/visual-recipe.mjs draws a recipe's Visual tab from its visual.json
+assets/                  listing templates, recipe page + comments + tier list JS, placeholder image
 ```
 
 Preview locally with `quarto preview`.
@@ -42,6 +43,7 @@ image-alt: "Bowl of white bean soup with kale"   # optional
 time: 45 min
 servings: 4                 # a number becomes "Serves 4"; text is shown as is
 categories: [Soup, Vegetarian]   # add "S tier" / "A tier" / "B tier" / "C tier" to rank it
+# visual: visual.html      # optional line drawings, adds a "Visual" tab (see below)
 ingredients:                # flat list, or groups (see below)
   - { qty: "3 tbsp", item: "olive oil", staple: true }
   - { qty: "1", item: "yellow onion", note: "diced" }
@@ -88,9 +90,34 @@ straight to it with `#shopping`). It has a **To buy** list (protein first, with
 a Copy button) and a **Staples** list of things we probably have on hand. An
 item is a staple if it has `staple: true` or its name matches the pantry list in
 `filters/recipe.lua` (salt, pepper, sugar, flour, butter, eggs, garlic, oils,
-vinegar, common dried spices...). `staple: false` keeps an item on the To buy
+vinegar, common dried spices, hot sauce, chicken broth or stock, red pepper
+flakes...). Give a staple its own line ("salsa" and "hot sauce", not "salsa and
+hot sauce"), or the other item drops off the To buy list. `staple: false` keeps an item on the To buy
 list. A group whose name says "pick one", "choose one" or "optional" is listed
 on its own so the alternatives aren't all copied.
+
+Visual tab (optional, `#visual`): `visual: visual.html` shows line drawings of
+the recipe. Describe the steps in `recipes/<slug>/visual.json`, then run
+`node scripts/visual-recipe.mjs <slug>` to write `visual.html`, and commit both.
+The icons, vessels, layout and JSON fields are in that script; add new icons
+there. iPad and wider gets one line where it fits (up to two steps per line), phones get one
+row per step. Keep it terse:
+
+- Pans and ovens sit evenly spaced on one horizontal line, joined by arrows.
+- When a drawing wraps onto more rows, a thin, faded arrow always carries the line from the end of one row to the start of the next (phones: an arrow down between steps). The script draws these; it normally puts two steps on a row, and `row: true` on a step sets where rows start instead (use as few rows as fit); `separate: true` leaves the arrow out for a step that starts a new component in its own pan.
+- When two pans cook side by side and end up together, `join: true` on the last step draws it between them, with an arrow from each side. One more step before the two pans still fits on the same line. The joined step may leave out `items` (frosting and cake meeting).
+- Ingredients stand in one row above; one red line gathers them and one arrow drops them in.
+- The oven has the time in its window and the temperature underneath. Its `note` is only for what the drawing can't show: a different pan, the rack, or stirring.
+- Stovetop steps get flames under the pot, with the time and the heat below (`stove`).
+- Words are only amounts, ingredient names and how each one is prepped, no captions.
+- Always say the prep (grated, chopped, sliced, melted...) under the name when the recipe has one.
+- Red pepper flakes are always the spice jar (`pepper-flakes`), whatever the recipe calls them.
+- Never draw preheating, moving food between pans, resting or serving.
+- When the written recipe's amounts, times or temperatures change, update the drawing too.
+
+Filter box (Recipes page): searches the title plus every ingredient's `item` and
+`note`. Several words must all match ("chicken lemon"). The text comes from the
+front matter through `assets/recipe-cards.ejs`, so new recipes need nothing extra.
 
 Tags (`categories`): reuse an existing tag where one fits, spelled exactly the
 same (`Sheet pan`, not `Sheet Pan`), so the filters don't split.
@@ -112,12 +139,37 @@ Steps: one string per step, rewritten concisely in our own words. Markdown is
 allowed. Durations like `5 min`, `40–45 minutes`, `1 hour` are highlighted
 automatically.
 
+## Comments
+
+Every recipe page ends with a **Comment** button and the comments, newest first,
+under all tabs. They live in `recipes/<slug>/comments.json`, created by the first
+comment. Keep that file when a recipe is edited, and move it along if the folder
+is renamed:
+
+```json
+[
+  { "date": "2026-12-25T22:10:00.000Z", "text": "Doubled the garlic. Better." }
+]
+```
+
+Submit commits to `main` with the same family code as the Tier list (asked once
+per device). The page shows the comments it was built with, then fetches the file
+from GitHub so new ones appear before the site republishes. To edit or delete a
+comment, change the file. **Speak** uses the browser's speech recognition and is
+hidden where there is none. The repo is public, so comments are too.
+
+`assets/comments-js.html` is the page script; `assets/family-save-js.html` holds
+the key unlocking and GitHub calls shared with the Tier list.
+
 ## Tier list
 
 `tier-list.qmd` (navbar "Tier list") ranks recipes S, A, B, C, plus "Not yet
 tiered". A recipe's tier is the `S tier`/`A tier`/`B tier`/`C tier` tag in its
 `categories`. The page starts empty; picking tags shows recipes that have every
-picked tag ("All" shows everything). Cards show the photo and `short-title`.
+picked tag ("All" shows everything). Opening it from the Recipes page with a
+category picked starts with that tag (`#tags=...`). The Recipes page's category
+list hides the tier tags (in `theme/prep-list.scss`). Cards show the photo and
+`short-title`.
 
 Anyone can drag cards between tiers (touch: press and hold, then drag). Moves are
 kept in the browser until saved. **Save** asks for the shared family code once per

@@ -31,7 +31,8 @@
     reset.addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); });
   }
 
-  // ---- Recipe / Shopping list tabs (#shopping in the URL opens the list)
+  // ---- Recipe / Visual / Shopping list tabs (#visual or #shopping in the URL opens that tab)
+  var hashes = { "rb-tab-visual": "#visual", "rb-tab-shop": "#shopping" };
   var tabs = Array.prototype.slice.call(page.querySelectorAll(".rb-tabs [role=tab]"));
   function show(tab, focus) {
     tabs.forEach(function (t) {
@@ -41,7 +42,7 @@
       document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
     });
     if (focus) tab.focus();
-    var hash = tab.id === "rb-tab-shop" ? "#shopping" : "";
+    var hash = hashes[tab.id] || "";
     if (location.hash !== hash) history.replaceState(null, "", location.pathname + location.search + hash);
   }
   tabs.forEach(function (t, i) {
@@ -51,8 +52,7 @@
       if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
     });
   });
-  var shopTab = document.getElementById("rb-tab-shop");
-  if (shopTab && location.hash === "#shopping") show(shopTab);
+  tabs.forEach(function (t) { if (hashes[t.id] && hashes[t.id] === location.hash) show(t); });
 
   // ---- Copy the "To buy" list as plain text, one item per line
   Array.prototype.slice.call(page.querySelectorAll(".rb-copy")).forEach(function (btn) {

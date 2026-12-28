@@ -9,6 +9,7 @@ image-alt: "Baking dish of roasted cauliflower in bubbling Cheddar cream"
 time: 35 min
 servings: "4 to 6"
 categories: [Side, Vegetarian, Casserole]
+visual: visual.html
 ingredients:
   - { qty: "1 large", item: "cauliflower", note: "2½ lb, cut into macaroni-size florets" }
   - { qty: "3 tbsp", item: "extra-virgin olive oil", match: [oil] }

@@ -263,62 +263,15 @@
     else done(false);
   });
 
-  // ---- Saving
-  // The page saves straight to GitHub. The GitHub key is stored in the repo only
-  // locked (AES-GCM) with a key derived from the family code, in
-  // assets/tier-save-key.json. Typing the code once per device unlocks it in the
-  // browser. Viewing never needs the code. Set up or change it at #setup.
-  var REPO = "icarusz/family-recipe-book", BRANCH = "main";
-  var KEY_FILE = "assets/tier-save-key.json";
-  var CODE_KEY = "rb-family-code";
-  var locked = null, token = null;
-  function getCode() { try { return localStorage.getItem(CODE_KEY); } catch (e) { return null; } }
-  function setCode(v) { try { if (v) localStorage.setItem(CODE_KEY, v); else localStorage.removeItem(CODE_KEY); } catch (e) {} }
-  var keyUrl = "./" + KEY_FILE;
+  // ---- Saving (key, family code and GitHub calls: assets/family-save-js.html)
+  var fam = window.rbSave, BRANCH = fam.BRANCH, KEY_FILE = fam.KEY_FILE;
+  var api = fam.api, normCode = fam.normCode, setCode = fam.setCode;
 
   saveBtn.hidden = true;
   var canSave = false;
-  fetch(keyUrl, { cache: "no-store" })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (k) { if (k && k.ct && window.crypto && crypto.subtle) { locked = k; canSave = true; saveBar(); } })
-    .catch(function () {});
-
-  // -- crypto helpers
-  function b64(bytes) { var s = ""; bytes = new Uint8Array(bytes); for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); }
-  function unb64(s) { var bin = atob(s), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
-  function normCode(c) { return String(c || "").trim().toLowerCase().replace(/\s+/g, " "); }
-  function deriveKey(code, salt, iter) {
-    return crypto.subtle.importKey("raw", new TextEncoder().encode(normCode(code)), "PBKDF2", false, ["deriveKey"])
-      .then(function (base) {
-        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: iter, hash: "SHA-256" },
-          base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
-      });
-  }
-  function unlock(code) {
-    return deriveKey(code, unb64(locked.salt), locked.iter)
-      .then(function (key) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(locked.iv) }, key, unb64(locked.ct)); })
-      .then(function (pt) { return new TextDecoder().decode(pt); });
-  }
-  function lock(secret, code) {
-    var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 600000;
-    return deriveKey(code, salt, iter)
-      .then(function (key) { return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(secret)); })
-      .then(function (ct) { return { v: 1, iter: iter, salt: b64(salt), iv: b64(iv), ct: b64(ct) }; });
-  }
+  fam.ready("./").then(function (ok) { canSave = ok; saveBar(); });
 
   // -- GitHub
-  function api(tok, method, path, body) {
-    return fetch("https://api.github.com/repos/" + REPO + path, {
-      method: method,
-      headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
-      body: body ? JSON.stringify(body) : undefined,
-      cache: "no-store"
-    }).then(function (res) {
-      if (!res.ok) { var err = new Error("GitHub said " + res.status); err.status = res.status; throw err; }
-      return res.json();
-    });
-  }
-  function decodeText(s) { return new TextDecoder().decode(unb64(s.replace(/\s/g, ""))); }
   // Rewrite the flow-style "categories: [..]" line: drop any tier tag, add the new one.
   function retier(text, tier) {
     var re = /^categories:[ \t]*\[(.*)\][ \t]*$/m;
@@ -341,7 +294,7 @@
       .then(function (c) {
         return Promise.all(list.map(function (ch) {
           return api(tok, "GET", "/contents/" + ch.r.file + "?ref=" + head).then(function (f) {
-            return { path: ch.r.file, mode: "100644", type: "blob", content: retier(decodeText(f.content), ch.tier) };
+            return { path: ch.r.file, mode: "100644", type: "blob", content: retier(fam.decodeText(f.content), ch.tier) };
           });
         })).then(function (tree) { return api(tok, "POST", "/git/trees", { base_tree: c.tree.sha, tree: tree }); });
       })
@@ -379,10 +332,8 @@
     input.value = ""; input.focus();
   }
   saveBtn.addEventListener("click", function () {
-    if (token) return commit(null);
-    var code = getCode();
-    if (!code) return askCode();
-    commit(code);
+    if (!fam.hasCode()) return askCode();
+    commit(null);
   });
 
   function commit(code, typed) {
@@ -390,10 +341,7 @@
     if (!list.length || busy) return;
     busy = true; saveBtn.disabled = true;
     msg.textContent = "Saving…";
-    var badCode = false;
-    (token ? Promise.resolve(token) : unlock(code).then(function (t) {
-      token = t; setCode(code); return t;
-    }, function () { badCode = true; throw new Error("code"); }))
+    fam.signIn(code)
       .then(function (tok) { return pushMoves(tok, list); })
       .then(function () {
         list.forEach(function (ch) { saved[ch.r.file] = { tier: ch.tier, t: Date.now() }; });
@@ -404,11 +352,9 @@
       })
       .catch(function (err) {
         note = "";
-        if (badCode) {
-          setCode(null);
+        if (err.badCode) {
           setTimeout(function () { askCode(typed ? "That code didn't work. Try again." : "The family code changed. Type the new one."); }, 0);
         } else if (err.status === 401) {
-          token = null;
           note = "The saving key has expired. Ask Andrew to renew it.";
         } else if (err.status === 409 || err.status === 422) {
           note = "Someone else saved at the same moment. Tap Save again.";
@@ -455,7 +401,7 @@
       api(tok, "GET", "/contents/" + KEY_FILE + "?ref=" + BRANCH).then(function (f) { current = f.sha; }, function (err) {
         if (err.status !== 404) throw err;
       })
-        .then(function () { out.textContent = "Locking…"; return lock(tok, code); })
+        .then(function () { out.textContent = "Locking…"; return fam.lock(tok, code); })
         .then(function (k) {
           var body = { message: "Tier list: update the locked saving key", branch: BRANCH,
             content: btoa(JSON.stringify(k, null, 2) + "\n") };
@@ -463,7 +409,7 @@
           return api(tok, "PUT", "/contents/" + KEY_FILE, body);
         })
         .then(function () {
-          setCode(code); token = tok;
+          setCode(code); fam.setToken(tok);
           out.textContent = "Done. Saving works on this device now, and everywhere else in about 2 minutes once the site rebuilds.";
           f.tok.value = "";
           canSave = true; saveBar();

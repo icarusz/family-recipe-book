@@ -1,0 +1,58 @@
+[
+  {
+    "alt": "Cook the bacon, cut into small pieces, in a large pot over medium until crisp, about 6 min. Take it out and leave the fat.",
+    "items": [{ "icon": "bacon", "qty": "6 strips", "name": "bacon", "prep": "¼ in pieces" }],
+    "vessel": "pot-bacon",
+    "stove": { "time": "6 min", "heat": "medium" }
+  },
+  {
+    "alt": "Sear the peeled shrimp, tossed with salt, in the bacon fat about 30 seconds per side. Take them out.",
+    "items": [
+      { "icon": "shrimp", "qty": "1 lb", "name": "shrimp", "prep": "peeled" },
+      { "icon": "salt", "qty": "½ tsp", "name": "salt" }
+    ],
+    "vessel": "pot-shrimp",
+    "stove": { "time": "30 sec", "heat": "medium", "note": "each side" }
+  },
+  {
+    "alt": "Melt the butter in the same pot and whisk in the flour until golden brown, 1 to 2 min.",
+    "items": [
+      { "icon": "butter", "qty": "4 tbsp", "name": "butter" },
+      { "icon": "flour", "qty": "¼ cup", "name": "flour" }
+    ],
+    "vessel": "pot-batter",
+    "stove": { "time": "1–2 min", "heat": "medium" }
+  },
+  {
+    "alt": "Stir in the sliced scallion whites, cubed potatoes, cubed celery, thyme leaves, drained corn and salt.",
+    "items": [
+      { "icon": "scallions", "qty": "4", "name": "scallions", "prep": "whites, sliced" },
+      { "icon": "thyme", "qty": "2 tsp", "name": "thyme", "prep": "leaves" },
+      { "icon": "potato", "qty": "4", "name": "red potato", "prep": "½ in cubes" },
+      { "icon": "corn", "qty": "1 can", "name": "corn", "prep": "drained" },
+      { "icon": "celery", "qty": "3 stalks", "name": "celery", "prep": "¼ in cubes" },
+      { "icon": "salt", "qty": "1 tsp", "name": "salt" }
+    ],
+    "vessel": "pot-chowder-vegetables",
+    "row": true
+  },
+  {
+    "alt": "Add the Worcestershire sauce and stock, bring to a boil over high, then simmer uncovered over medium about 5 min, until the potatoes are tender.",
+    "items": [
+      { "icon": "worcestershire", "qty": "1 tbsp", "name": "Worcestershire" },
+      { "icon": "carton", "qty": "1 quart", "name": "stock" }
+    ],
+    "vessel": "pot-chowder",
+    "stove": { "time": "5 min", "heat": "boil, then medium" }
+  },
+  {
+    "alt": "Stir in the milk, return the seared shrimp and simmer about 1 min. Top with the crisp bacon and sliced scallion greens, and hot sauce if you like.",
+    "items": [
+      { "icon": "carton", "qty": "2 cups", "name": "whole milk" },
+      { "icon": "shrimp", "name": "shrimp", "prep": "seared" }
+    ],
+    "vessel": "pot-chowder-shrimp",
+    "top": { "qty": "bacon", "name": "scallion greens", "drawing": "bacon-scallions" },
+    "stove": { "time": "1 min", "heat": "simmer" }
+  }
+]

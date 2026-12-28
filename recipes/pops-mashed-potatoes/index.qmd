@@ -10,6 +10,7 @@ image-alt: "Illustration of a bowl of buttery mashed potatoes"
 time: 2 hr
 servings: 6
 categories: [Side, Family, S tier]
+visual: visual.html
 ingredients:
   - { qty: "4 large", item: "baking potatoes" }
   - { qty: "1½ sticks", item: "butter", note: "softened, plus more to taste" }

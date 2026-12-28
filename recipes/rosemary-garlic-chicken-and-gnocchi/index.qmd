@@ -10,6 +10,7 @@ image-alt: "Sheet pan of crisp chicken thighs over browned gnocchi"
 time: 45 min
 servings: "4 to 6"
 categories: [Chicken, Sheet pan]
+visual: visual.html
 ingredients:
   - { qty: "2½–3 lb", item: "bone-in, skin-on chicken thighs", note: "6–8 pieces" }
   - { item: "kosher salt and black pepper", staple: true }

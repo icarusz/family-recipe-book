@@ -1,0 +1,39 @@
+[
+  {
+    "alt": "Mix the oil, clementine juice, lime juice, chopped cilantro, chopped shallot and grated garlic for the sauce.",
+    "items": [
+      { "icon": "oil", "qty": "½ cup", "name": "olive oil" },
+      { "icon": "clementine", "qty": "⅓ cup", "name": "clementine", "prep": "juice" },
+      { "icon": "lime", "qty": "¼ cup", "name": "lime", "prep": "juice" },
+      { "icon": "parsley", "qty": "¼ cup", "name": "cilantro", "prep": "chopped" },
+      { "icon": "shallot", "qty": "1", "name": "shallot", "prep": "chopped" },
+      { "icon": "garlic", "qty": "2 cloves", "name": "garlic", "prep": "grated" }
+    ],
+    "vessel": "bowl-dressing"
+  },
+  {
+    "alt": "Fan the sliced potatoes in a 12-inch ovenproof skillet. Season with salt, pepper and red-pepper flakes and spoon half the sauce over. Roast 20 min at 425°F.",
+    "items": [
+      { "icon": "potato", "qty": "2 large", "name": "potatoes", "prep": "¼ in slices" },
+      { "icon": "salt-pepper" },
+      { "icon": "pepper-flakes", "qty": "pinch", "name": "red pepper", "prep": "flakes" },
+      { "icon": "dressing", "qty": "half", "name": "sauce" }
+    ],
+    "vessel": "skillet-potatoes",
+    "size": "12 in",
+    "oven": { "time": "20", "temp": "425°F" },
+    "row": true
+  },
+  {
+    "alt": "Season the salmon and set it skin side down on the potatoes. Add red-pepper flakes, the rest of the sauce and the clementine slices. Roast 10 to 20 min at 425°F.",
+    "items": [
+      { "icon": "salmon", "qty": "1½ lb", "name": "salmon", "prep": "skin down" },
+      { "icon": "salt-pepper" },
+      { "icon": "pepper-flakes", "qty": "pinch", "name": "red pepper", "prep": "flakes" },
+      { "icon": "dressing", "qty": "the rest", "name": "sauce" },
+      { "icon": "clementine-sliced", "qty": "1", "name": "clementine", "prep": "sliced" }
+    ],
+    "vessel": "skillet-salmon",
+    "oven": { "time": "10–20", "temp": "425°F" }
+  }
+]

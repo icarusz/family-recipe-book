@@ -11,6 +11,7 @@ image-alt: "Banana chocolate chip muffins"
 time: 45 min
 servings: 12 muffins
 categories: [Breakfast, Baking]
+visual: visual.html
 ingredients:
   - { qty: "1½ cups", item: "all-purpose flour" }
   - { qty: "⅔ cup", item: "sugar" }

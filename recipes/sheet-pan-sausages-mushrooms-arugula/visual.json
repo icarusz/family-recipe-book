@@ -1,0 +1,44 @@
+[
+  {
+    "alt": "Mix 3 tbsp olive oil, the red wine vinegar, coarsely chopped garlic, salt and pepper into a dressing.",
+    "items": [
+      { "icon": "oil", "qty": "3 tbsp", "name": "olive oil" },
+      { "icon": "vinegar", "qty": "3 tbsp", "name": "wine vinegar" },
+      { "icon": "garlic", "qty": "1 clove", "name": "garlic", "prep": "chopped" },
+      { "icon": "salt-pepper" }
+    ],
+    "vessel": "bowl-dressing"
+  },
+  {
+    "alt": "Toss the scored sausages and quartered mushrooms on a sheet pan with 2 tbsp olive oil, salt and pepper. Roast 20 to 25 min at 450°F.",
+    "items": [
+      { "icon": "sausage", "qty": "1 lb", "name": "sausages", "prep": "scored" },
+      { "icon": "mushroom", "qty": "1 lb", "name": "mushrooms", "prep": "quartered" },
+      { "icon": "oil", "qty": "2 tbsp", "name": "olive oil" },
+      { "icon": "salt-pepper" }
+    ],
+    "vessel": "sheet-pan-sausages-mushrooms",
+    "oven": { "time": "20–25", "temp": "450°F" },
+    "separate": true
+  },
+  {
+    "alt": "Take the sausages and mushrooms off the pan, leaving the drippings. Toss the torn bread on the pan with 1 tsp of the dressing. Toast 5 to 10 min at 450°F.",
+    "items": [
+      { "icon": "bread", "qty": "4 cups", "name": "crusty bread", "prep": "torn" },
+      { "icon": "dressing", "qty": "1 tsp", "name": "dressing" }
+    ],
+    "vessel": "sheet-pan-bread",
+    "oven": { "time": "5–10", "temp": "450°F" }
+  },
+  {
+    "alt": "Toss the roasted mushrooms, arugula, chopped parsley and the rest of the dressing with the bread. Top with grated Parmesan and serve with the sausages.",
+    "items": [
+      { "icon": "mushroom", "qty": "all", "name": "mushrooms", "prep": "roasted" },
+      { "icon": "arugula", "qty": "2 cups", "name": "arugula" },
+      { "icon": "parsley", "qty": "½ cup", "name": "parsley", "prep": "chopped" },
+      { "icon": "dressing", "qty": "the rest", "name": "dressing" }
+    ],
+    "vessel": "sheet-pan-sausage-salad",
+    "top": { "qty": "Parmesan", "name": "grated, on top", "drawing": "shreds-low" }
+  }
+]

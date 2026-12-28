@@ -1,0 +1,24 @@
+[
+  {
+    "alt": "In a large bowl, mix the oats, pecans, pumpkin seeds, sunflower seeds and coconut chips.",
+    "items": [
+      { "icon": "oats", "qty": "3 cups", "name": "oats", "prep": "rolled" },
+      { "icon": "pecans", "qty": "1¼ cups", "name": "pecans", "prep": "raw" },
+      { "icon": "pumpkin-seeds", "qty": "1 cup", "name": "pumpkin", "prep": "seeds" },
+      { "icon": "sunflower-seeds", "qty": "1 cup", "name": "sunflower", "prep": "seeds" },
+      { "icon": "coconut", "qty": "1 cup", "name": "coconut", "prep": "chips" }
+    ],
+    "vessel": "bowl-granola-dry"
+  },
+  {
+    "alt": "Stir in the maple syrup, olive oil, brown sugar and salt. Spread on a sheet pan and bake about 45 min at 300°F, stirring every 10 to 15 min.",
+    "items": [
+      { "icon": "maple-syrup", "qty": "¾ cup", "name": "maple syrup" },
+      { "icon": "oil", "qty": "½ cup", "name": "olive oil" },
+      { "icon": "sugar", "qty": "½ cup", "name": "brown sugar", "prep": "packed" },
+      { "icon": "salt", "qty": "1 tsp", "name": "salt" }
+    ],
+    "vessel": "bowl-granola",
+    "oven": { "time": "45", "temp": "300°F", "note": ["on a sheet pan", "stir every 10–15 min"] }
+  }
+]

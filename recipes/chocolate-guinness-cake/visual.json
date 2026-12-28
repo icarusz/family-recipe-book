@@ -1,0 +1,46 @@
+[
+  {
+    "alt": "Warm the Guinness and butter in a large saucepan over medium-low until the butter melts.",
+    "items": [
+      { "icon": "guinness", "qty": "1 cup", "name": "Guinness" },
+      { "icon": "butter", "qty": "10 tbsp", "name": "butter" }
+    ],
+    "vessel": "pot-guinness-butter",
+    "stove": { "time": "until melted", "heat": "medium-low" }
+  },
+  {
+    "alt": "Off the heat, whisk in the cocoa and superfine sugar, then the sour cream, eggs and vanilla, mixed together first.",
+    "items": [
+      { "icon": "cocoa", "qty": "¾ cup", "name": "cocoa" },
+      { "icon": "sugar", "qty": "2 cups", "name": "sugar", "prep": "superfine" },
+      { "icon": "sour-cream", "qty": "¾ cup", "name": "sour cream" },
+      { "icon": "eggs", "qty": "2 large", "name": "eggs" },
+      { "icon": "vanilla", "qty": "1 tbsp", "name": "vanilla" }
+    ],
+    "vessel": "pot-batter"
+  },
+  {
+    "alt": "Whisk in the flour and baking soda. Pour into a buttered, lined 9-inch springform pan and bake 45 to 60 min at 350°F. Cool completely.",
+    "items": [
+      { "icon": "flour", "qty": "2 cups", "name": "flour" },
+      { "icon": "baking-soda", "qty": "2½ tsp", "name": "baking soda" }
+    ],
+    "vessel": "pot-batter",
+    "oven": { "time": "45–60", "temp": "350°F", "note": ["9 in springform,", "buttered + lined"] }
+  },
+  {
+    "alt": "Blend the confectioners' sugar and cream cheese until smooth, then the heavy cream.",
+    "items": [
+      { "icon": "sugar", "qty": "1¼ cups", "name": "sugar", "prep": "powdered" },
+      { "icon": "cream-cheese", "qty": "8 oz", "name": "cream cheese", "prep": "softened" },
+      { "icon": "carton", "qty": "½ cup", "name": "cream", "prep": "heavy" }
+    ],
+    "vessel": "bowl-frosting",
+    "separate": true
+  },
+  {
+    "alt": "Frost the top of the cooled cake.",
+    "vessel": "cake-frosted",
+    "join": true
+  }
+]

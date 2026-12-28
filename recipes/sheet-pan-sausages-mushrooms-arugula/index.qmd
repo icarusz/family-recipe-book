@@ -9,6 +9,7 @@ image-alt: "Roasted sausages and mushrooms with arugula and toasted bread on a s
 time: 40 min
 servings: 4
 categories: [Sausage, Sheet pan]
+visual: visual.html
 ingredients:
   - { qty: "1 lb", item: "hot or sweet Italian sausages" }
   - { qty: "1 lb", item: "mixed mushrooms", note: "shiitake, oyster, maitake or cremini, quartered" }

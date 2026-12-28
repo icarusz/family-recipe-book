@@ -1,0 +1,25 @@
+[
+  {
+    "alt": "Toss the cauliflower on a sheet pan with the oil, nutritional yeast, red-pepper flakes, salt and pepper. Roast 20 min at 450°F.",
+    "items": [
+      { "icon": "cauliflower", "qty": "2 lb", "name": "cauliflower", "prep": "small pieces" },
+      { "icon": "oil", "qty": "⅓ cup", "name": "olive oil" },
+      { "icon": "yeast", "qty": "1 tbsp", "name": "yeast", "prep": "nutritional" },
+      { "icon": "pepper-flakes", "qty": "¼ tsp", "name": "red pepper", "prep": "flakes" },
+      { "icon": "salt-pepper" }
+    ],
+    "vessel": "sheet-pan-florets",
+    "oven": { "time": "20", "temp": "450°F" }
+  },
+  {
+    "alt": "Mix the panko, nutritional yeast, oil, salt and pepper. Stir the cauliflower, sprinkle the panko over and roast 10 to 12 min at 450°F.",
+    "items": [
+      { "icon": "panko", "qty": "½ cup", "name": "panko" },
+      { "icon": "yeast", "qty": "3 tbsp", "name": "yeast", "prep": "nutritional" },
+      { "icon": "oil", "qty": "1 tbsp", "name": "olive oil" },
+      { "icon": "salt-pepper" }
+    ],
+    "vessel": "sheet-pan-florets-panko",
+    "oven": { "time": "10–12", "temp": "450°F" }
+  }
+]

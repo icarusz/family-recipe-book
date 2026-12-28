@@ -274,7 +274,8 @@ end
 local pantry_words = {
   "salt", "black pepper", "peppercorns", "sugar", "flour", "butter", "garlic",
   "oil", "vinegar", "baking soda", "baking powder", "cornstarch", "vanilla",
-  "water", "eggs", "egg", "honey", "soy sauce", "red pepper flakes", "chili flakes",
+  "water", "eggs", "egg", "honey", "soy sauce", "hot sauce",
+  "red pepper flakes", "crushed red pepper", "chili flakes", "chile flakes",
   "cumin", "paprika", "cinnamon", "nutmeg", "chili powder", "cayenne",
   "oregano", "bay leaf", "bay leaves", "garlic powder", "onion powder",
 }
@@ -291,7 +292,10 @@ local not_protein = { "broth", "stock", "bouillon", "green beans", "string beans
 
 local function is_staple(ing, name)
   if ing.staple ~= nil then return truthy(ing.staple) end
+  name = name:gsub("%-", " ") -- "red-pepper flakes"
   if name == "pepper" then return true end
+  -- any chicken broth or stock, also "chicken or vegetable stock"
+  if has_word(name, "chicken") and has_any(name, { "broth", "stock" }) then return true end
   return has_any(name, pantry_words) and not has_any(name, not_pantry)
 end
 
@@ -372,6 +376,36 @@ local function shopping_html(list)
   return table.concat(h, "\n")
 end
 
+-- ---------- Visual tab ----------
+-- `visual: visual.html` names a file in the recipe's folder that holds the
+-- line drawings (inline SVG, so they follow light and dark mode).
+local function visual_html(name)
+  local dir = pandoc.path.directory(quarto.doc.input_file)
+  local path = pandoc.path.join({ dir, name })
+  local f = io.open(path, "r")
+  if not f then error("visual recipe file not found: " .. path) end
+  local html = f:read("*a")
+  f:close()
+  return html
+end
+
+-- ---------- Comments ----------
+-- comments.json in the recipe's folder: [{ "date": ISO time, "text": "..." }].
+-- The page (assets/comments-js.html) draws the list, adds newer comments from
+-- GitHub, and saves new ones back to that file.
+local function comments_html()
+  local dir = pandoc.path.directory(quarto.doc.input_file)
+  local json = "[]"
+  local f = io.open(pandoc.path.join({ dir, "comments.json" }), "r")
+  if f then
+    json = f:read("*a"):gsub("<", "\\u003c")
+    f:close()
+  end
+  return '<section class="rb-sec rb-comments" aria-label="Comments" data-file="recipes/'
+    .. esc(pandoc.path.filename(dir)) .. '/comments.json">'
+    .. '<script type="application/json" class="rb-comments-data">' .. json .. "</script></section>"
+end
+
 function Pandoc(doc)
   local m = doc.meta
   if m.ingredients == nil and m.steps == nil then return doc end
@@ -413,10 +447,18 @@ function Pandoc(doc)
 
   add('<div class="rb-tabs" role="tablist" aria-label="Recipe views">')
   add('<button type="button" role="tab" id="rb-tab-recipe" aria-controls="rb-panel-recipe" aria-selected="true">Recipe</button>')
+  if m.visual then
+    add('<button type="button" role="tab" id="rb-tab-visual" aria-controls="rb-panel-visual" aria-selected="false" tabindex="-1">Visual</button>')
+  end
   if m.ingredients then
     add('<button type="button" role="tab" id="rb-tab-shop" aria-controls="rb-panel-shop" aria-selected="false" tabindex="-1">Shopping list</button>')
   end
   add("</div>")
+  if m.visual then
+    add('<div class="rb-panel rb-panel-visual" id="rb-panel-visual" role="tabpanel" aria-labelledby="rb-tab-visual" hidden>')
+    add(visual_html(str(m.visual)))
+    add("</div>")
+  end
   if m.ingredients then
     add('<div class="rb-panel rb-panel-shop" id="rb-panel-shop" role="tabpanel" aria-labelledby="rb-tab-shop" hidden>')
     add(shopping_html(m.ingredients))
@@ -457,7 +499,9 @@ function Pandoc(doc)
     blocks[#blocks + 1] = pandoc.RawBlock("html", "</div></section>")
   end
   for _, b in ipairs(quarto_divs) do blocks[#blocks + 1] = b end
-  blocks[#blocks + 1] = pandoc.RawBlock("html", "</div></article>") -- closes the recipe panel
+  blocks[#blocks + 1] = pandoc.RawBlock("html", "</div>") -- closes the recipe panel
+  -- Below the panels, so it shows under every tab
+  blocks[#blocks + 1] = pandoc.RawBlock("html", comments_html() .. "\n</article>")
 
   doc.blocks = blocks
   return doc
