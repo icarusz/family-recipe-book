@@ -18,6 +18,11 @@ $primary: $rb-accent;
 $link-color: $rb-accent;
 $text-muted: $rb-muted;
 $border-color: $rb-line;
+// Icon squares and arrow of the Recipes page's Order By and Filter boxes:
+// Bootstrap's defaults are a light gray square and a dark arrow, even in dark mode.
+$input-group-addon-bg: $rb-bg;
+$input-group-addon-color: $rb-muted;
+$form-select-indicator-color: $rb-muted;
 $navbar-bg: $rb-bg;
 $navbar-fg: $rb-fg;
 $navbar-hl: $rb-accent;
