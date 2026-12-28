@@ -21,7 +21,8 @@ ingredients:
   - { item: "olive oil", note: "for crisping", staple: true }
   - { qty: "8–10", item: "corn or flour tortillas", note: "5- to 6-inch" }
   - { qty: "6 oz", item: "queso Oaxaca, queso Chihuahua or Monterey Jack", note: "grated", match: [cheese] }
-  - { item: "lime wedges, hot sauce and salsa", note: "for serving" }
+  - { item: "lime wedges and salsa", note: "for serving", match: [lime, salsa] }
+  - { item: "hot sauce", note: "for serving" }
 steps:
   - "Melt the butter in a large skillet over medium-high. Cook the poblano and onion with a pinch of salt until softened, about 5 min. Stir in the garlic and Worcestershire; once fragrant, about 30 seconds, lower the heat to medium."
   - "Add the shrimp, season with salt and pepper, and cook, stirring, until just cooked through, 2–3 min. Move to a plate and wipe out the skillet."
