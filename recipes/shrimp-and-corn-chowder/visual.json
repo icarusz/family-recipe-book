@@ -33,8 +33,7 @@
       { "icon": "celery", "qty": "3 stalks", "name": "celery", "prep": "¼ in cubes" },
       { "icon": "salt", "qty": "1 tsp", "name": "salt" }
     ],
-    "vessel": "pot-chowder-vegetables",
-    "row": true
+    "vessel": "pot-chowder-vegetables"
   },
   {
     "alt": "Add the Worcestershire sauce and stock, bring to a boil over high, then simmer uncovered over medium about 5 min, until the potatoes are tender.",

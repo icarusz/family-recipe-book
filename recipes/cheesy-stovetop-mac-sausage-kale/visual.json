@@ -36,8 +36,7 @@
       { "icon": "macaroni", "qty": "1 lb", "name": "short pasta" }
     ],
     "vessel": "pot-covered",
-    "stove": { "time": "10 min", "heat": "boil, then low", "note": "stir now and then" },
-    "row": true
+    "stove": { "time": "10 min", "heat": "boil, then low", "note": "stir now and then" }
   },
   {
     "alt": "Stir in the shredded Cheddar and hot sauce.",

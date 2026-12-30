@@ -11,7 +11,7 @@
   {
     "alt": "Add the thickly sliced onion, carrot in 1-inch chunks and minced ginger. Cook about 2 min.",
     "items": [
-      { "icon": "onion", "qty": "1", "name": "onion", "prep": "thick slices" },
+      { "icon": "onion", "qty": "1", "name": "onion", "prep": "thick cut" },
       { "icon": "carrot", "qty": "1 large", "name": "carrot", "prep": "1-in chunks" },
       { "icon": "ginger", "qty": "1½ tbsp", "name": "ginger", "prep": "minced" }
     ],

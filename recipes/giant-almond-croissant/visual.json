@@ -36,8 +36,7 @@
       { "icon": "salt", "name": "flaky salt" }
     ],
     "vessel": "sheet-pan-croissant",
-    "oven": { "time": "20–25", "temp": "350°F" },
-    "row": true
+    "oven": { "time": "20–25", "temp": "350°F" }
   },
   {
     "alt": "Dust with confectioners' sugar.",

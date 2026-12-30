@@ -19,12 +19,13 @@
 //   stove   optional { time, heat, note }: flames under the vessel, "30 min" and
 //           "simmer"; leave out time when there is none. note as for the oven
 //   row     optional, true to start a new row here on iPad and wider. Rows then
-//           start only at these steps, so a row can hold one step or three
+//           start only at these steps. Leave it out: rows fill up on their own
 //   separate  optional, true when the step starts a new component in its own
 //           pan (biscuit dough after the filling): no arrow leads into it
 //   join    optional, true when the two steps before it, each in its own pan,
 //           both go into this one: iPad draws it between them, with an arrow
-//           from each side
+//           from each side (first on its row, the arrow from the row above is
+//           the left one)
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -332,6 +333,9 @@ const PREP = 15; // everything below moves down this much when there is a prep l
 const footRoom = (steps) => (steps.some((s) => s.stove?.note) ? 126 : steps.some((s) => s.oven?.note) ? 118 : steps.some((s) => s.stove?.time && s.stove.heat) ? 108 : 86); // below the main line
 const prepRoom = (items) => (items.some((i) => i.prep) ? PREP : 0);
 
+// A row holds up to four pans and ovens, and no more than this many units.
+const ROW_STATIONS = 4, ROW_WIDTH = 1260;
+
 const right = (x, y) => flow(`M${x - 17} ${y}H${x + 17}M${x + 9} ${y - 7}L${x + 17} ${y}L${x + 9} ${y + 7}`);
 const left = (x, y) => flow(`M${x + 17} ${y}H${x - 17}M${x - 9} ${y - 7}L${x - 17} ${y}L${x - 9} ${y + 7}`);
 const pick = (set, name) => {
@@ -385,7 +389,7 @@ const tightGap = (steps) => {
   return gap;
 };
 
-// iPad and wider: up to two steps on one continuous line, evenly spaced.
+// iPad and wider: the steps of one row on one continuous line, evenly spaced.
 // shared: { start, gap, tight } when there are several lines, so they line up.
 function drawWide(steps, shared) {
   const tight = shared?.tight ?? isTight(steps);
@@ -408,31 +412,31 @@ function drawWide(steps, shared) {
       cx = vx;
     }
     body += drawStep(s, { cx, vx, ox, main, gather: GATHER + drop, pitch: tight ? TIGHT : PITCH });
-    width = Math.max(width, vx + half(s) + 8, s.oven ? ox + (s.oven.note ? 76 : 64) : 0);
+    width = Math.max(width, vx + (tight && s.items ? Math.max(rowHalf(s), 70) : half(s)) + 8, s.oven ? ox + (s.oven.note ? 76 : 64) : 0);
     vx += gap * stations(s);
   });
   return { w: width, h: main + footRoom(steps), main, body };
 }
 
-// Several lines share one drawing, with the same spacing and scale, and shorter
-// lines centred. A light red arrow
+// Several lines share one drawing. They all start at the left, under each other,
+// with the same spacing unless that makes one too wide. A light red arrow
 // always carries the main line from the end of one line to the start of the next.
 function drawLines(lines) {
   if (lines.length < 2) return lines.map((line) => { const { w, h, body } = drawWide(line), width = Math.max(w, 700); return svg(width, h, altOf(line), body, (w - width) / 2); }).join("");
-  const start = Math.max(...lines.map(([s]) => half(s))) + 8, tight = lines.some(isTight), gap = Math.max(...lines.map(tight ? tightGap : gapFor));
-  const longest = Math.max(...lines.map(lineStations));
-  const shift = (line) => ((longest - lineStations(line)) * gap) / 2;
-  const lastStation = (line) => start + shift(line) + gap * (lineStations(line) - 1);
+  const start = Math.max(...lines.map(([s]) => half(s))) + 8, tight = lines.some(isTight);
+  const gaps = lines.map(tight ? tightGap : gapFor), widest = Math.max(...gaps);
+  const even = lines.every((line) => drawWide(line, { start, gap: widest, tight }).w <= ROW_WIDTH);
   const turnLeft = -26, r = 12;
   let y = 0, body = "", edge = 0, from;
-  for (const line of lines) {
-    const { w, h, main, body: drawn } = drawWide(line, { start: start + shift(line), gap, tight });
+  for (const [i, line] of lines.entries()) {
+    const gap = even ? widest : gaps[i];
+    const { w, h, main, body: drawn } = drawWide(line, { start, gap, tight });
     if (from && !line[0].separate) {
-      const tip = start + shift(line) - 78, bend = turnLeft + shift(line);
-      body += turn(`M${from.x} ${from.y}H${from.turn - r}q${r} 0 ${r} ${r}V${from.mid - r}q0 ${r} ${-r} ${r}H${bend + r}q${-r} 0 ${-r} ${r}V${y + main - r}q0 ${r} ${r} ${r}H${tip}M${tip - 8} ${y + main - 7}L${tip} ${y + main}L${tip - 8} ${y + main + 7}`);
+      const tip = start - 78;
+      body += turn(`M${from.x} ${from.y}H${from.turn - r}q${r} 0 ${r} ${r}V${from.mid - r}q0 ${r} ${-r} ${r}H${turnLeft + r}q${-r} 0 ${-r} ${r}V${y + main - r}q0 ${r} ${r} ${r}H${tip}M${tip - 8} ${y + main - 7}L${tip} ${y + main}L${tip - 8} ${y + main + 7}`);
     }
     body += at(0, y, drawn);
-    const x = lastStation(line) + (line.at(-1).oven ? 62 : 79);
+    const x = start + gap * (lineStations(line) - 1) + (line.at(-1).oven ? 62 : 79);
     from = { x, y: y + main, turn: x + 34, mid: y + h + 14 };
     edge = Math.max(edge, w, line === lines.at(-1) ? 0 : from.turn + 4);
     y += h + 26;
@@ -470,10 +474,15 @@ steps.forEach((s, i) => {
 const lines = [];
 if (steps.some((s) => s.row)) {
   for (const s of steps) s.row || !lines.length ? lines.push([s]) : lines.at(-1).push(s);
-} else for (let i = 0; i < steps.length;) {
-  if (steps[i + 3]?.join) { lines.push([steps[i], steps[i + 1], steps[i + 3], steps[i + 2]]); i += 4; }
-  else if (steps[i + 2]?.join) { lines.push([steps[i], steps[i + 2], steps[i + 1]]); i += 3; } // into the middle from both sides
-  else { lines.push(steps.slice(i, i + 2)); i += 2; }
+} else {
+  // Fill each row before starting the next, so the last one is the short one.
+  // A join step stands before the pan on its right, and the two stay together.
+  for (let i = 0; i < steps.length; i++) {
+    const unit = steps[i + 1]?.join ? [steps[i + 1], steps[i++]] : [steps[i]];
+    const longer = [...(lines.at(-1) ?? []), ...unit];
+    if (lines.length && lineStations(longer) <= ROW_STATIONS && drawWide(longer).w <= ROW_WIDTH) lines[lines.length - 1] = longer;
+    else lines.push(unit);
+  }
 }
 writeFileSync(dir + "visual.html", `<!-- Generated from visual.json by scripts/visual-recipe.mjs. Edit those, not this file. -->
 <div class="rb-vis-wide">
