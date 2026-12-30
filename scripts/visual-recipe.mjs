@@ -180,6 +180,15 @@ const ICONS = {
   scallions: [[-9, -12], [9, 12], [0, 0]].map(([x, a]) => turned(x, 0, a, open("M-2-30L-9-54M0-30V-56M2-30L9-54") + path("M-3-32H3L4-7Q4 0 0 0Q-4 0-4-7Z") + open("M-4-12H4"))).join(""),
   corn: path("M0-54C10-54 13-38 12-24C11-10 7-4 0-4C-7-4-11-10-12-24C-13-38-10-54 0-54Z") + open("M-4-52V-20M4-52V-20M-11-42H11M-12-32H12") + path("M0 0C-16 0-21-14-19-32C-9-28-2-16 0 0Z") + path("M0 0C16 0 21-14 19-32C9-28 2-16 0 0Z"),
   chili: path("M-17-34Q-7-41 0-31Q7-12 26-5Q3 3-11-12Q-20-23-17-34Z") + open("M-13-37Q-14-44-21-46"),
+  // whole smoked trout, head to the left
+  trout: path("M17-19L32-31Q29-19 32-7Z") + path("M-32-18C-22-33 2-33 20-20V-17C2-4-22-5-32-18Z") + open("M-19-27Q-14-18-19-10M-26-20h.1M-8-22h.1M0-24h.1M7-21h.1M-4-17h.1M4-16h.1"),
+  dill: open("M0 0Q2-14 0-34" + [[0, -34, 0, 1], [0, -26, -42, 1], [0, -26, 42, 1], [1, -12, -62, 0.95], [1, -12, 62, 0.95]].map(([x, y, a, k]) => {
+    const pt = (u, v) => { const r = (a * Math.PI) / 180; return `${(x + k * (u * Math.cos(r) - v * Math.sin(r))).toFixed(1)} ${(y + k * (u * Math.sin(r) + v * Math.cos(r))).toFixed(1)}`; };
+    return `M${pt(0, 0)}L${pt(0, -21)}M${pt(-6, -17)}L${pt(0, -9)}L${pt(6, -17)}`;
+  }).join("")),
+  chives: open([[-10, -17], [-6, -10], [-2, -3], [2, 4], [6, 11], [10, 18]].map(([x, t], i) => `M${x * 0.7} 0L${x * 0.5} -18L${t} ${i % 2 ? -54 : -49}`).join("")) + path("M-9-21H9V-14H-9Z"),
+  // prepared, in a jar with the root on its label
+  horseradish: path("M-17-36H17Q20-36 20-32V-3Q20 0 17 0H-17Q-20 0-20-3V-32Q-20-36-17-36Z") + path("M-18-46H18V-36H-18Z") + path("M-6-26H6Q5-13 0-5Q-5-13-6-26Z") + open("M-4-26L-7-32M0-26V-33M4-26L7-32M-4-18H1M-1-13H3"),
 };
 
 // ---------- Vessels ----------
@@ -241,7 +250,15 @@ const cakeStand = path("M-62 16H62Q58 24 48 24H-48Q-58 24-62 16Z") + path("M-9 2
 const potatoSlices = [-32, -16, 0, 16, 32].map((x, i) => turned(x, 1, 0, `<ellipse class="v-line" cx="0" cy="0" rx="12" ry="${i % 2 ? 9 : 7}"/>`)).join("");
 const kaleBit = ruffle([[-9, 5], [-12, -3], [-6, -10], [2, -11], [10, -7], [11, 2], [6, 7]]) + open("M-5 1L5-5");
 const skilletLid = path("M-45 4Q-42-14 0-14Q42-14 45 4Z") + dot(0, -19, 4.5);
+const troutFlake = path("M-15 1L-9-8L13-11L16-3L8 5L-10 7Z") + open("M-5-8L0-2L-4 6M5-10L9-4L5 5");
+const hash = [[-27, 0, potatoChunk], [28, 0, potatoChunk], [9, 0, potatoChunk], [-39, 1, onionSlice], [40, 1, onionSlice], [-10, -5, troutFlake], [20, -7, troutFlake]];
+const inSkillet = (food) => skillet(food.map(([x, y, f]) => at(x, y, f)).join(""));
+const dollop = path("M-15 6C-20-2-13-9-7-8C-6-15 3-18 5-12C13-13 19-3 14 6Q0 10-15 6Z") + open("M-6-2q5-4 10-1");
 const VESSELS = {
+  "skillet-potato-cubes": inSkillet([[-30, 0, potatoChunk], [0, 0, potatoChunk], [30, 0, potatoChunk], [-15, -5, potatoChunk], [15, -5, potatoChunk]]),
+  "skillet-potato-onion": inSkillet([[-29, -1, potatoChunk], [-11, -1, onionSlice], [6, -2, potatoChunk], [23, -1, onionSlice], [37, 0, onionSlice]]),
+  "skillet-trout-hash": inSkillet(hash),
+  "skillet-trout-hash-sauce": inSkillet([...hash, [4, -17, dollop]]),
   "sheet-pan-pastry": emptySheetPan + path("M-40-17H40L48 9H-48Z") + open("M-20-10Q-14-13-8-10M10-2Q17-5 24-2M-28 2Q-22-1-16 2"),
   "sheet-pan-croissant": at(0, 13, puffed(11)) + path("M-51 3Q-54-3-49-6Q-24-3 0-5T49-6Q54-3 51 3Q25 6 0 3T-51 3Z") + at(0, -5, puffed(15)) + open("M-36-12l7-3M-22-19l6 3M-8-11l7-3M6-18l6 3M20-11l7-3M32-17l6 3") + path("M-64 13H64L60 24H-60Z"),
   "board-croissant": at(0, 13, puffed(11)) + path("M-51 3Q-54-3-49-6Q-24-3 0-5T49-6Q54-3 51 3Q25 6 0 3T-51 3Z") + at(0, -5, puffed(15)) + path("M-66 13H66V22H-66Z") + open("M-40-16h.1M-30-19h.1M-20-16h.1M-10-19h.1M0-16h.1M10-18h.1M20-15h.1M30-17h.1M40-15h.1M-35-10h.1M-15-10h.1M5-10h.1M25-10h.1"),
