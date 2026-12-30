@@ -21,8 +21,7 @@
     ],
     "vessel": "skillet-potatoes",
     "size": "12 in",
-    "oven": { "time": "20", "temp": "425°F" },
-    "row": true
+    "oven": { "time": "20", "temp": "425°F" }
   },
   {
     "alt": "Season the salmon and set it skin side down on the potatoes. Add red-pepper flakes, the rest of the sauce and the clementine slices. Roast 10 to 20 min at 425°F.",
