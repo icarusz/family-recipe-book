@@ -1,0 +1,41 @@
+---
+title: "Smoked Trout Hash"
+short-title: "Trout Hash"
+date: 2026-12-30
+source:
+  name: Saveur
+  url: https://www.saveur.com/article/Recipes/Smoked-Trout-Hash-1000064758/
+image: photo.jpg
+image-alt: "Plate of crispy potato and smoked trout hash with horseradish crème fraîche, dill and a lemon wedge"
+time: 35 min
+servings: 2
+categories: [Breakfast, Fish]
+ingredients:
+  - group: For the hash
+    items:
+      - { qty: "4 tbsp", item: "unsalted butter", note: "divided", staple: true }
+      - { qty: "1 lb", item: "russet potatoes", note: "boiled, cooled, cut into ½-inch cubes (2¼ cups)" }
+      - { qty: "1 small", item: "yellow onion", note: "finely chopped (1½ cups)" }
+      - { qty: "¼ lb", item: "boneless smoked trout", note: "flaked into large chunks", protein: true }
+      - { qty: "¼ cup", item: "heavy cream" }
+      - { qty: "1 tbsp", item: "fresh dill", note: "finely chopped, plus more to serve" }
+      - { qty: "¼ tsp", item: "cayenne pepper", staple: true }
+      - { qty: "1 medium", item: "garlic clove", note: "finely chopped (1 tsp)", match: [garlic] }
+      - { item: "kosher salt and black pepper", staple: true }
+  - group: For the horseradish sauce
+    items:
+      - { qty: "3 tbsp", item: "crème fraîche" }
+      - { qty: "2 tsp", item: "prepared horseradish" }
+  - group: To serve
+    items:
+      - { item: "fresh chives", note: "finely chopped" }
+      - { item: "lemon", note: "cut into wedges" }
+steps:
+  - "Heat 3 tbsp butter in a large skillet over medium-high. When the foam starts to die down, add the potatoes and cook, stirring now and then, until lightly browned all over, 8–10 min."
+  - "Add the remaining 1 tbsp butter and the onion. Cook, stirring now and then, until the onion softens, about 10 min."
+  - "Stir in the trout, cream, dill, cayenne and garlic. Season with salt and pepper. Cook, turning the hash in big scoops and scraping up the browned bits, until the potatoes are crispy in places, about 12 min."
+  - "Meanwhile, stir together the crème fraîche and horseradish."
+  - "Divide between 2 plates. Top with dollops of the horseradish sauce, chives and more dill, and serve hot with lemon wedges."
+---
+
+The 35 minutes assumes the potatoes are already boiled and cooled. Boil them ahead, or the night before.
