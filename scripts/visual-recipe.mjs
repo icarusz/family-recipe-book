@@ -418,22 +418,28 @@ function drawWide(steps, shared) {
   return { w: width, h: main + footRoom(steps), main, body };
 }
 
-// Several lines share one drawing. They all start at the left, under each other,
-// with the same spacing unless that makes one too wide. A light red arrow
+// Several lines share one drawing. They start at the left, except the
+// last, which ends under the right end of the others. The spacing is the same
+// unless that makes one too wide. A light red arrow
 // always carries the main line from the end of one line to the start of the next.
 function drawLines(lines) {
   if (lines.length < 2) return lines.map((line) => { const { w, h, body } = drawWide(line), width = Math.max(w, 700); return svg(width, h, altOf(line), body, (w - width) / 2); }).join("");
-  const start = Math.max(...lines.map(([s]) => half(s))) + 8, tight = lines.some(isTight);
+  const room = lines.map(([s]) => half(s) + 8), tight = lines.some(isTight);
   const gaps = lines.map(tight ? tightGap : gapFor), widest = Math.max(...gaps);
-  const even = lines.every((line) => drawWide(line, { start, gap: widest, tight }).w <= ROW_WIDTH);
-  const turnLeft = -26, r = 12;
+  const even = lines.every((line, i) => drawWide(line, { start: room[i], gap: widest, tight }).w <= ROW_WIDTH);
+  const spacing = gaps.map((gap) => (even ? widest : gap)), reach = lines.map((line, i) => spacing[i] * (lineStations(line) - 1));
+  const last = lines.length - 1, first = Math.max(...room.slice(0, last));
+  const end = Math.max(...reach.map((n, i) => n + (i < last ? first : room[i])));
+  const starts = lines.map((_, i) => (i < last ? first : end - reach[i]));
+  const bends = starts.map((start, i) => start - room[i] - 26); // where the arrow from the row above comes down
+  const r = 12;
   let y = 0, body = "", edge = 0, from;
   for (const [i, line] of lines.entries()) {
-    const gap = even ? widest : gaps[i];
+    const gap = spacing[i], start = starts[i];
     const { w, h, main, body: drawn } = drawWide(line, { start, gap, tight });
     if (from && !line[0].separate) {
       const tip = start - 78;
-      body += turn(`M${from.x} ${from.y}H${from.turn - r}q${r} 0 ${r} ${r}V${from.mid - r}q0 ${r} ${-r} ${r}H${turnLeft + r}q${-r} 0 ${-r} ${r}V${y + main - r}q0 ${r} ${r} ${r}H${tip}M${tip - 8} ${y + main - 7}L${tip} ${y + main}L${tip - 8} ${y + main + 7}`);
+      body += turn(`M${from.x} ${from.y}H${from.turn - r}q${r} 0 ${r} ${r}V${from.mid - r}q0 ${r} ${-r} ${r}H${bends[i] + r}q${-r} 0 ${-r} ${r}V${y + main - r}q0 ${r} ${r} ${r}H${tip}M${tip - 8} ${y + main - 7}L${tip} ${y + main}L${tip - 8} ${y + main + 7}`);
     }
     body += at(0, y, drawn);
     const x = start + gap * (lineStations(line) - 1) + (line.at(-1).oven ? 62 : 79);
@@ -441,7 +447,7 @@ function drawLines(lines) {
     edge = Math.max(edge, w, line === lines.at(-1) ? 0 : from.turn + 4);
     y += h + 26;
   }
-  const left = turnLeft - 4, width = Math.max(edge - left, 700);
+  const left = Math.min(0, ...bends.filter((_, i) => i && !lines[i][0].separate).map((x) => x - 4)), width = Math.max(edge - left, 700);
   return svg(width, y - 26, altOf(lines.flat()), body, (left + edge - width) / 2);
 }
 
