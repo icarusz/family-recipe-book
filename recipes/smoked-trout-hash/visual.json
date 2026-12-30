@@ -1,0 +1,52 @@
+[
+  {
+    "alt": "Brown the boiled, cubed potatoes in 3 tbsp butter in a large skillet over medium-high, 8 to 10 min.",
+    "items": [
+      { "icon": "butter", "qty": "3 tbsp", "name": "butter" },
+      { "icon": "potato", "qty": "1 lb", "name": "potatoes", "prep": "boiled, ½ in" }
+    ],
+    "vessel": "skillet-potato-cubes",
+    "stove": { "time": "8–10 min", "heat": "medium-high" }
+  },
+  {
+    "alt": "Add the last 1 tbsp butter and the finely chopped onion and cook until soft, about 10 min.",
+    "items": [
+      { "icon": "butter", "qty": "1 tbsp", "name": "butter" },
+      { "icon": "onion", "qty": "1 small", "name": "onion", "prep": "chopped" }
+    ],
+    "vessel": "skillet-potato-onion",
+    "stove": { "time": "10 min", "heat": "medium-high" }
+  },
+  {
+    "alt": "Stir in the flaked trout, cream, chopped dill, cayenne, chopped garlic, salt and pepper. Cook until crispy in places, about 12 min, turning in big scoops.",
+    "items": [
+      { "icon": "trout", "qty": "¼ lb", "name": "trout", "prep": "flaked" },
+      { "icon": "carton", "qty": "¼ cup", "name": "cream" },
+      { "icon": "dill", "qty": "1 tbsp", "name": "dill", "prep": "chopped" },
+      { "icon": "chili", "qty": "¼ tsp", "name": "cayenne" },
+      { "icon": "garlic", "qty": "1 clove", "name": "garlic", "prep": "chopped" },
+      { "icon": "salt-pepper" }
+    ],
+    "vessel": "skillet-trout-hash",
+    "stove": { "time": "12 min", "heat": "medium-high" }
+  },
+  {
+    "alt": "Meanwhile, stir together the crème fraîche and horseradish.",
+    "items": [
+      { "icon": "sour-cream", "qty": "3 tbsp", "name": "crème", "prep": "fraîche" },
+      { "icon": "horseradish", "qty": "2 tsp", "name": "horseradish" }
+    ],
+    "vessel": "bowl-miso-butter",
+    "separate": true
+  },
+  {
+    "alt": "Top the hash with the horseradish sauce, chopped chives and dill, with lemon wedges for squeezing.",
+    "items": [
+      { "icon": "chives", "name": "chives", "prep": "chopped" },
+      { "icon": "dill", "name": "dill", "prep": "chopped" },
+      { "icon": "lemon", "name": "lemon", "prep": "wedges" }
+    ],
+    "vessel": "skillet-trout-hash-sauce",
+    "join": true
+  }
+]

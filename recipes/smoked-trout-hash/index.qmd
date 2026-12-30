@@ -10,6 +10,7 @@ image-alt: "Plate of crispy potato and smoked trout hash with horseradish crème
 time: 35 min
 servings: 2
 categories: [Breakfast, Fish]
+visual: visual.html
 ingredients:
   - group: For the hash
     items:
